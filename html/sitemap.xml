@@ -1,110 +1,141 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin-tuc</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty-tuyen-dung</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/chinh-sach/dieu-khoan</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/chinh-sach/bao-mat</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/chinh-sach/quy-che</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/chinh-sach/lien-he</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/tp-hcm</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/quan-1-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/quan-2-tp-thu-duc-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/quan-3-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin-tuc</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty-tuyen-dung</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/chinh-sach/dieu-khoan</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/chinh-sach/bao-mat</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/chinh-sach/quy-che</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/chinh-sach/lien-he</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/quan-1-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/quan-2-tp-thu-duc-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/quan-3-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/quan-7-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/quan-10-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/binh-thanh-tp-hcm</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/tan-binh-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/quan-10-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/binh-thanh-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/tan-binh-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/phu-nhuan-tp-hcm</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/tan-phu-tp-hcm</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/hoc-mon-tp-hcm</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/thu-duc-tp-hcm</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/thu-duc-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/quan-5-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/quan-11-tp-hcm</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/duc-hoa-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/binh-chanh-tp-hcm</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/ha-noi</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/cau-giay-ha-noi</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/dong-da-ha-noi</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/can-gio-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/ha-noi</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/cau-giay-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/dong-da-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/thanh-xuan-ha-noi</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/hai-ba-trung-ha-noi</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/long-bien-ha-noi</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/ba-dinh-ha-noi</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/long-bien-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/ba-dinh-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/ha-dong-ha-noi</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/binh-duong</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/thuan-an-binh-duong</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/di-an-binh-duong</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/dan-phuong-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/thanh-oai-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/binh-duong</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/thuan-an-binh-duong</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/di-an-binh-duong</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/thu-dau-mot-binh-duong</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/ben-cat-binh-duong</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/tan-uyen-binh-duong</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/tan-uyen-binh-duong</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/dong-nai</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/long-thanh-dong-nai</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/nhon-trach-dong-nai</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/bac-ninh</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/gia-binh-bac-ninh</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/bac-ninh</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/gia-binh-bac-ninh</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/da-nang</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/hai-chau-da-nang</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/son-tra-da-nang</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/ngu-hanh-son-da-nang</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-chung-cu</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-chung-cu-tp-hcm</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-chung-cu-ha-noi</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-chung-cu</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-chung-cu-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-chung-cu-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-chung-cu-binh-duong</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-chung-cu-bac-ninh</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-chung-cu-da-nang</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khu-cong-nghiep</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khu-cong-nghiep</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khu-cong-nghiep-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khu-cong-nghiep-binh-duong</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khu-cong-nghiep-binh-duong</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khu-cong-nghiep-dong-nai</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ngan-hang</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ngan-hang-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-truong-hoc-benh-vien</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-truong-hoc-benh-vien-tp-hcm</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-truong-hoc-benh-vien</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-truong-hoc-benh-vien-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-truong-hoc-benh-vien-binh-duong</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-dem</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-dem-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-dem-ha-noi</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-12-tieng</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-12-tieng-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-12-tieng-ha-noi</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-dem</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-dem-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-dem-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-12-tieng</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-12-tieng-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-12-tieng-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-12-tieng-binh-duong</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-12-tieng-dong-nai</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-8-tieng</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-8-tieng-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-8-tieng-ha-noi</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-8-tieng</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-8-tieng-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-8-tieng-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-8-tieng-binh-duong</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-8-tieng-dong-nai</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-bao-an-o</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-bao-an-o-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-bao-an-o-ha-noi</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-bao-an-o-binh-duong</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-bao-an-o</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-bao-an-o-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-bao-an-o-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-bao-an-o-binh-duong</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-bao-an-o-dong-nai</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-luong-cao</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-luong-cao-tp-hcm</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-luong-cao-ha-noi</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-luong-cao-binh-duong</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-luong-cao</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-luong-cao-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-luong-cao-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-luong-cao-binh-duong</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-luong-cao-dong-nai</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-luong-cao-bac-ninh</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-luong-cao-da-nang</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-tuyen-gap</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-tuyen-gap-tp-hcm</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khong-can-kinh-nghiem</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khong-can-kinh-nghiem-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khong-can-kinh-nghiem-ha-noi</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-noi-bo</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-noi-bo-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-noi-bo-ha-noi</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-tuyen-gap</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-tuyen-gap-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-tuyen-gap-binh-duong</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khong-can-kinh-nghiem</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khong-can-kinh-nghiem-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khong-can-kinh-nghiem-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khong-can-kinh-nghiem-binh-duong</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khong-can-kinh-nghiem-bac-ninh</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-noi-bo</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-noi-bo-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-noi-bo-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-noi-bo-binh-duong</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-giu-xe</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-giu-xe-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-giu-xe-ha-noi</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-giu-xe</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-giu-xe-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-giu-xe-ha-noi</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-sieu-thi</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-sieu-thi-tp-hcm</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-thoi-vu</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-thoi-vu-tp-hcm</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-lon-tuoi</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-lon-tuoi-tp-hcm</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-thoi-vu</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-thoi-vu-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-lon-tuoi</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-lon-tuoi-tp-hcm</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-lon-tuoi-da-nang</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-su-kien</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/tuyen-dung-bao-ve-tai-nha-may-vinh-tan-binh-thuan-144</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/bao-ve-phong-gym-cao-cap-ca-khoan-24-bao-nhan-143</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-an-ninh-khach-san-142</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-thu-nhap-toi-16-trieu-131</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-noi-bo-141</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bell-bao-ve-tuyen-gap-140</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-toa-nha-chung-cu-139</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/tuyen-bao-ve-benh-vien-co-com-ca-tan-binh-138</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-kiem-soat-xe-be-tong-137</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-ca-ngay-136</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-tai-vinhomes-riverside-long-bien-135</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/tuyen-bao-ve-lam-viec-tai-vsip-1-134</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-tai-gia-binh-bac-ninh-133</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-noi-bo-truong-viet-uc-132</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-toa-nha-130</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-noi-bo-du-an-vin-olympic-san-van-dong-trong-dong-129</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/tuyen-20-bao-ve-bvien-ung-buou-tp-hcm-128</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-vinhomes-wonder-city-dan-phuong-127</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/mien-nam-nhan-vien-bao-ve-noi-bo-vinhomes-126</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-vinhomes-metropolis-lieu-giai-125</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/doi-truong-bao-ve-quan-10-124</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/quan-3-nhan-vien-bao-ve-123</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/thu-kho-kiem-bao-ve-121</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/tuyen-dung-bao-ve-co-dong-tai-tphcm-120</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/tuyen-dung-bao-ve-toa-nha-119</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/cong-ty-bao-ve-becatech-118</loc><lastmod>2026-11-28</lastmod></url>
@@ -203,27 +234,31 @@
   <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/tuyen-3-nhan-vien-an-ninh-truong-hoc-pathway-school-quan-2-thu-duc-quan-12-10</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/tuyen-4-bao-ve-cong-trinh-kcn-long-duc-3-loc-an-long-thanh-mien-phi-nha-o-31</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-truong-hoc-tai-giang-vo-ba-dinh-27</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-di-lam-ngay-122</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-toa-nha-40</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/tin/nhan-vien-bao-ve-toa-nha-39</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/alagon-hotels-spa</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/bao-ve-phu-an-viet-nam</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/bao-ve-vincom</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/bao-ve-dai-truong-hai</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/benh-vien-ung-buou-tp-hcm-co-so-2</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/caravelle-hotel</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/chi-nhanh-cong-ty-co-phan-bong-sen-khach-san-p</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/seazen</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/le-thanh</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/dhc-services</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/dat-viet</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/4-oranges-co-ltd</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/hoang-long-2</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/an-ninh-canh-ve-2</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/binh-an-2</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/an-ninh-canh-ve-2</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/binh-an-2</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/nam-ky</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/tm-dv-bao-ve-ngay-dem</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/chuyen-nghiep-sao-viet</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/be-tong-hong-ha</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/cong-nghiep-y-my</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/an-ninh-canh-ve</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/an-ninh-dau-khi-viet-nam</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/an-ninh-dau-khi-viet-nam</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/chuyen-nghiep-an-phat</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/long-hai</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/ngan-hang</loc><lastmod>2026-11-24</lastmod></url>
@@ -236,38 +271,48 @@
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/thep-nam-kim</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/thuong-mai-va-dich-vu-an-ninh-ht</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/truyen-thong-luat-viet-nam</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/tap-doan-ha-duong</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/tap-doan-hateco</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/tap-doan-ha-duong</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/tap-doan-vang-bac-da-quy-doji</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/binh-an</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/cong-nghiep-bao-bi-visingpack</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/an-ninh-ba-mien</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/chuyen-nghiep-tap-doan-quang-minh</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/vincom</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/am-thuc-hoang-yen</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/am-thuc-hoang-yen</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/phat-trien-dich-vu-bao-ve-long-hai</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/tmdv-cong-ich-van-trung</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/thuong-mai-dich-vu-hang-hai-nam-viet</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/thuong-mai-dich-vu-hai-nhon</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/dau-tu-va-phat-trien-thien-phuc</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/an-ninh-thanh-an</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/binh-minh-bmc</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/thu-do</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/san-xuat-hang-tieu-dung-binh-tien-biti-s</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/4-oranges-co-ltd-2</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/hoang-ngoc-long</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/hoang-long</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/giao-duc-quoc-te-viet-uc</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/cpdvbv-long-hai</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/cptm-dvbv-ngay-dem-cn-song-han-da-nang</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/kinh-doanh-dich-vu-bao-ve-long-hai-2</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/dau-tu-long-bien</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/amanaki</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/tam-duc</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/binh-minh-bmc-2</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/trung-kien-24h</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/vincom-2</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/hoa-cuong</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/kurabe-industrial-viet-nam</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/hai-van-long</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/thuong-mai-dich-vu-hang-hai-nam-viet-2</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/sao-vang-fb</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/dai-truong-hai</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/ho-kinh-doanh-innovix</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/lighthouse-corporation</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/mr-tri-bao-ve-song-hoa-long</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/la-vela-saigon-hotel</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/luxeden-signature-hotel</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/mr-tri-bao-ve-song-hoa-long</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/nha-khach-quan-doi-army-hotel</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/nha-hang-esco-beach</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://vieclambaove.web100-vn.workers.dev/cong-ty/pathway-school-cong-ty-cp-giao-duc-lien-minh-b</loc><lastmod>2026-11-24</lastmod></url>
