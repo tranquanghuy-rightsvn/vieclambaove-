@@ -1,5 +1,6 @@
 import { V, $, $$, esc, icon, user, toast, deskNav, url, num, modal, closeModal, api, busy, syncMe, mono, uploadImage, hasLink } from '../core.js';
 import { go } from '../router.js';
+import { aiPageView, aiPageMount } from '../ai-page.js';
 
 const DAY = 864e5;
 const STAGES = [['new', 'Mới'], ['called', 'Đã gọi'], ['interview', 'Hẹn phỏng vấn'], ['hired', 'Đi làm'], ['rejected', 'Không phù hợp']];
@@ -37,12 +38,16 @@ export default async function ({ params: [tab = ''], query }) {
   }
   const { company: c, jobs, applications: apps, approveMode } = data;
   const newApps = apps.filter((a) => a.status === 'new').length;
-  const tabs = [['', 'Tổng quan', 'chart'], ['dang-tin', 'Đăng tin', 'plus'], ['tin-dang', 'Tin đã đăng', 'list', jobs.length || ''], ['ung-vien', 'Ứng viên', 'users', newApps || ''], ['tim-ung-vien', 'Tìm ứng viên', 'search'], ['xac-thuc', 'Xác thực công ty', 'shield'], ['cong-ty', 'Thông tin công ty', 'building']];
+  const tabs = [['', 'Tổng quan', 'chart'], ['dang-tin', 'Đăng tin', 'plus'], ['tin-dang', 'Tin đã đăng', 'list', jobs.length || ''], ['ung-vien', 'Ứng viên', 'users', newApps || ''], ['tim-ung-vien', 'Tìm ứng viên', 'search'], ['xac-thuc', 'Xác thực công ty', 'shield'], ['cong-ty', 'Thông tin công ty', 'building'], ['trang-cong-ty', 'Trang công ty bằng AI', 'bolt']];
   if (!tabs.some((t) => t[0] === tab)) return { redirect: '/trang-quan-ly-tuyen-dung' };
   // Tìm ứng viên: tải khi mở tab; lọc tỉnh ở máy chủ, các điều kiện khác lọc ngay trên trình duyệt
   let cands = [];
   if (tab === 'tim-ung-vien') {
     try { cands = (await api('/employer/candidates?tinh=' + encodeURIComponent(query.get('tinh') || ''))).items; } catch (e) { toast(e.message, 'alert'); }
+  }
+  let pg = null;
+  if (tab === 'trang-cong-ty') {
+    try { pg = await api('/employer/page'); } catch (e) { toast(e.message, 'alert'); }
   }
   const count = (s) => jobs.filter((j) => shown(j) === s).length;
   const statusCell = (j) => `<span class="${STATUS[shown(j)][0]}"><b>${STATUS[shown(j)][1]}</b></span>${j.status === 'rejected' || j.status === 'removed' ? `<br><small class="mute">${esc(j.rejectReason)}</small>` : j.status === 'pending' && j.risks.length ? `<br><small class="mute">${esc(j.risks[0])}</small>` : ''}`;
@@ -194,6 +199,8 @@ export default async function ({ params: [tab = ''], query }) {
         <div class="form-foot"><button class="btn btn-primary" type="submit">${c.verifyStatus === 'none' ? 'Gửi xác thực' : 'Gửi xác thực lại'}</button></div>
       </form>`,
 
+    'trang-cong-ty': () => aiPageView(c, pg),
+
     'cong-ty': () => `
       <div class="desk-title"><div><h1>Thông tin công ty</h1><p>Hiển thị trên trang công ty <a href="/cong-ty/${esc(c.id)}">/cong-ty/${esc(c.id)}</a>.</p></div></div>
       <form class="formcard" id="cf">
@@ -215,6 +222,8 @@ export default async function ({ params: [tab = ''], query }) {
 
   function mount(root) {
     const reload = () => go(location.pathname + location.search, { replace: true, keepScroll: true });
+
+    if (tab === 'trang-cong-ty' && pg) aiPageMount(root, c, pg, reload);
 
     /* Đăng / sửa tin */
     const jf = $('#jf', root);
@@ -364,7 +373,7 @@ function onboarding(u) {
   const mount = (root) => $('#ob', root).addEventListener('submit', async (e) => {
     e.preventDefault();
     const stop = busy(e.submitter);
-    try { await api('/employer/company', { method: 'POST', body: Object.fromEntries(new FormData(e.target)) }); await syncMe(); go('/trang-quan-ly-tuyen-dung', { replace: true }); } catch (err) { stop(); toast(err.message, 'alert'); }
+    try { await api('/employer/company', { method: 'POST', body: Object.fromEntries(new FormData(e.target)) }); await syncMe(); go('/trang-quan-ly-tuyen-dung/trang-cong-ty', { replace: true }); } catch (err) { stop(); toast(err.message, 'alert'); }
   });
   return { nav: 'employer', html, mount, title: 'Thông tin công ty', noindex: true };
 }
