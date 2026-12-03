@@ -1,4 +1,3 @@
-import { sponHtml } from '../partners.js';
 import { pageHtml, pageMount } from '../company-page.js';
 import { esc, icon, url, jobRow, activeJobs, company, crumbs, mono, SITE } from '../core.js';
 
@@ -38,7 +37,6 @@ export default function ({ params: [id] }) {
         </ul>
       </div>
       ${c.verified ? `<div class="notice notice-ok">${icon('shield')}<p>Giấy phép và mã số thuế đã được đối chiếu với cơ quan cấp phép.</p></div>` : `<div class="notice notice-warn">${icon('alert')}<p>Công ty chưa hoàn tất xác thực. Hãy hỏi kỹ giấy phép trước khi đi làm.</p></div>`}
-      ${sponHtml('cong-ty', { wide: false, max: 4 })}
     </aside>
   </div>`;
   return {

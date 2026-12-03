@@ -136,7 +136,7 @@ const PRIVATE = {
   '/dang-nhap': 'Đăng nhập',
   '/ung-vien': 'Hồ sơ của tôi', '/ung-vien/da-ung-tuyen': 'Đã ứng tuyển', '/ung-vien/da-luu': 'Việc đã lưu', '/ung-vien/cai-dat': 'Cài đặt', '/viec-da-luu': 'Việc đã lưu', '/tim-kiem': 'Tìm kiếm chi tiết',
   '/trang-quan-ly-tuyen-dung': 'Nhà tuyển dụng', '/trang-quan-ly-tuyen-dung/dang-tin': 'Đăng tin', '/trang-quan-ly-tuyen-dung/tin-dang': 'Tin đã đăng', '/trang-quan-ly-tuyen-dung/ung-vien': 'Ứng viên', '/trang-quan-ly-tuyen-dung/tim-ung-vien': 'Tìm ứng viên',
-  '/trang-quan-ly-tuyen-dung/xac-thuc': 'Xác thực công ty', '/trang-quan-ly-tuyen-dung/cong-ty': 'Thông tin công ty', '/trang-quan-ly-tuyen-dung/trang-cong-ty': 'Trang công ty bằng AI'
+  '/trang-quan-ly-tuyen-dung/xac-thuc': 'Xác thực công ty', '/trang-quan-ly-tuyen-dung/cong-ty': 'Thông tin công ty', '/trang-quan-ly-tuyen-dung/trang-cong-ty': 'Trang công ty bằng AI', '/trang-quan-ly-tuyen-dung/quang-cao': 'Quảng cáo'
 };
 const loading = '<div class="wrap" style="padding:80px 0;text-align:center"><p class="mute">Đang tải…</p></div>';
 for (const [path, title] of Object.entries(PRIVATE)) {

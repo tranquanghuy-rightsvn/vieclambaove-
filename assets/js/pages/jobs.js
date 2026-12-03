@@ -1,4 +1,3 @@
-import { sponHtml } from '../partners.js';
 import { V, $, $$, esc, icon, url, jobRow, activeJobs, pagerHtml, province, shift, target, inTarget, targetWork, districtBySlug, splitArea, crumbs, SITE, company } from '../core.js';
 import { go } from '../router.js';
 import { attachSuggest } from '../suggest.js';
@@ -128,7 +127,6 @@ export default function ({ params: [ps, ds], query }) {
         </section>
       </div>
       <aside class="laside">
-        ${sponHtml('viec-lam', { wide: false, max: 4 })}
         <section class="lbox">
           <h2>${p ? 'Quận, huyện tại ' + p.short : 'Việc làm theo tỉnh'}</h2>
           <ul class="lb-list">${side.map(([t, h, n, on]) => `<li><a href="${h}" class="${on ? 'on' : ''}"><span>${esc(t)}</span><em>${n}</em></a></li>`).join('')}</ul>

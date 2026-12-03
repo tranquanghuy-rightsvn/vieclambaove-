@@ -2116,3 +2116,15 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .ap-notes summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 .ap-prev { border-radius: 8px; overflow: hidden; box-shadow: 0 4px 24px rgba(20, 26, 40, .12); }
 @media (max-width: 720px) { .ap-media { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Nạp tiền + vị trí công ty tiêu biểu ---------- */
+.cobox { position: relative; }
+.co-ad { position: absolute; top: 6px; right: 8px; font-style: normal; font-size: 11px; color: var(--txt-3); }
+.ad-top { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 16px; margin-bottom: 20px; }
+.ad-bal span { color: var(--txt-2); display: block; } .ad-bal b { font-size: 28px; color: var(--brand); }
+.ad-dep { display: flex; gap: 10px; align-items: flex-end; } .ad-dep .field { flex: 1; }
+.ad-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ad-pay { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; margin-bottom: 20px; align-items: center; }
+.ad-qr { width: 100%; display: block; }
+.ad-short { color: var(--bad); }
+@media (max-width: 720px) { .ad-top, .ad-pay { grid-template-columns: minmax(0, 1fr); } .ad-qrbox { max-width: 240px; } }

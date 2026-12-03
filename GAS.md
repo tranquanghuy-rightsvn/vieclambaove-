@@ -95,6 +95,13 @@ AdSense, danh sách đen, email báo việc mới.
 - Link "Kết nối với chúng tôi" ở chân trang: kv `social`, sửa trong Danh mục & cấu hình.
 - Ca làm mã `gay` nay mang tên "Thời vụ" (giữ mã vì tin cũ đang dùng).
 
+## IV-d. Nạp tiền và vị trí "Công ty bảo vệ tuyển dụng tiêu biểu" - thêm 04/12/2026
+- Top 1: 100.000đ/ngày, mỗi bậc dưới giảm 10.000đ, đến Top 10: 10.000đ (`assets/js/ads-data.js`). Vị trí trống: công ty ngẫu nhiên, miễn phí.
+- Công ty chỉ mua được vị trí trống, mỗi lúc giữ 1 vị trí, tối đa 30 ngày/lần, không hoàn tiền.
+- Nạp tiền: công ty tạo lệnh, chuyển khoản theo mã nội dung, quản trị (admin) đối chiếu rồi xác nhận số tiền đã nhận. Chưa tự động đối soát.
+- Tài khoản nhận tiền: quản trị nhập (kv `bank`). Chưa nhập thì chưa nạp được.
+- Bỏ "Quảng cáo" khỏi menu. Khối quảng cáo thủ công (IV-c) chỉ còn ở trang Tin tức và Video.
+
 ## V. Công ty, Người dùng website
 
 - Công ty: lọc chờ xác thực lên đầu; xem giấy tờ qua link ký 15 phút; Xác thực / Từ chối (lý

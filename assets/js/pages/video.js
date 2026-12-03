@@ -15,8 +15,8 @@ export default function ({ params: [slug] }) {
       html: `<div class="wrap" style="padding-top:20px">
         ${crumbs([['Trang chủ', '/'], ['Video', null]])}
         <h1 class="page-h">Video nghề bảo vệ</h1>
-        ${all.length ? `<div class="vgrid">${all.map(card).join('')}</div>` : '<div class="empty"><h3>Chưa có video</h3><p>Video mới sẽ được cập nhật sớm.</p></div>'}
         ${sponHtml('video')}
+        ${all.length ? `<div class="vgrid">${all.map(card).join('')}</div>` : '<div class="empty"><h3>Chưa có video</h3><p>Video mới sẽ được cập nhật sớm.</p></div>'}
       </div>`
     };
   }

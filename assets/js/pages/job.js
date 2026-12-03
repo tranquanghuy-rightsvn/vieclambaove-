@@ -1,4 +1,3 @@
-import { sponHtml } from '../partners.js';
 import { api, esc, icon, url, pay, jobRow, activeJobs, job as getJob, company, province, shift, target, targetWork, isExpired, isSaved, crumbs, dateIn, num, mono, SITE } from '../core.js';
 
 export default function ({ params: [id] }) {
@@ -117,7 +116,6 @@ export default function ({ params: [id] }) {
         </ul>
         <a class="more" href="${url.company(c)}" style="margin-top:12px">Xem công ty ${icon('arrow', 'ico-s')}</a>
       </div>
-      ${sponHtml('tin', { wide: false, max: 4 })}
     </aside>
   </div>
   ${off ? '' : `<div class="mbar">${digits ? `<a class="btn btn-call" href="${tel}" ${trk('call')}>${icon('phone')}Gọi</a><a class="btn btn-zalo" href="${zalo}" target="_blank" rel="noopener" ${trk('zalo')}>Zalo</a>` : ''}<button class="btn btn-primary" type="button" data-apply="${j.id}">Ứng tuyển</button></div>`}`;

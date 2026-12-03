@@ -3,6 +3,7 @@
 //   → commit vào GitHub (Contents API) → CI build sinh lại HTML tĩnh từng trang → deploy.
 // Trình duyệt và Google chỉ đọc file tĩnh do build sinh ra, không đọc D1 trực tiếp.
 import { now, sha256 } from './lib.js';
+import { publicSpots } from './ads.js';
 
 export async function getKv(env, key, fallback = null) {
   const r = await env.DB.prepare('SELECT value FROM kv WHERE key = ?').bind(key).first();
@@ -20,7 +21,7 @@ export const categories = async (env) => ({
 });
 
 // Vị trí quảng cáo công ty bảo vệ. 'trang' = trang con /quang-cao-cong-ty-bao-ve (mọi quảng cáo đều có mặt)
-export const SLOTS = ['trang', 'home-top', 'home-mid', 'viec-lam', 'tin', 'cong-ty', 'tin-tuc', 'video'];
+export const SLOTS = ['trang', 'tin-tuc', 'video'];
 export const SOCIALS = ['facebook', 'tiktok', 'zalo', 'instagram', 'youtube', 'linkedin'];
 export const publicPartner = (a) => ({
   id: a.id, name: a.name, title: a.title, desc: a.descr, img: a.image, link: a.link, phone: a.phone,
@@ -63,16 +64,17 @@ export const LIVE_SQL = `SELECT j.* FROM jobs j JOIN companies c ON c.id = j.com
 
 export async function buildData(env) {
   const t = now();
-  const [cats, cos, jobs, videos, posts, partners, social] = await Promise.all([
+  const [cats, cos, jobs, videos, posts, partners, social, spots] = await Promise.all([
     categories(env),
     env.DB.prepare('SELECT c.*, g.live AS page_live FROM companies c LEFT JOIN company_pages g ON g.company_id = c.id WHERE c.locked = 0 ORDER BY c.verified DESC, c.name').all(),
     env.DB.prepare(LIVE_SQL + ' ORDER BY (j.tier = \'vip\') DESC, j.posted_at DESC, j.id DESC').bind(t).all(),
     env.DB.prepare('SELECT * FROM videos WHERE published = 1 ORDER BY created_at DESC').all(),
     env.DB.prepare(POSTS_SQL).all(),
     env.DB.prepare('SELECT * FROM partners WHERE published = 1 AND (expires_at = 0 OR expires_at > ?) ORDER BY id').bind(t).all(),
-    getKv(env, 'social', {})
+    getKv(env, 'social', {}),
+    publicSpots(env)
   ]);
-  const data = { ...cats, companies: cos.results.map(publicCompany), jobs: jobs.results.map(publicJob), videos: videos.results.map(publicVideo), posts: posts.results.map(publicPost), partners: partners.results.map(publicPartner), social };
+  const data = { ...cats, companies: cos.results.map(publicCompany), jobs: jobs.results.map(publicJob), videos: videos.results.map(publicVideo), posts: posts.results.map(publicPost), partners: partners.results.map(publicPartner), social, spots };
   // Nội dung bài không đưa vào dữ liệu công khai (nặng); commit thành file riêng khi xuất bản
   Object.defineProperty(data, 'postContents', { value: Object.fromEntries(posts.results.map((p) => [p.slug, p.content])), enumerable: false });
   return data;
@@ -91,7 +93,7 @@ export async function markDirty(env) {
 /* ---------- /data/site.js trực tiếp từ D1 ---------- */
 // Tăng số này mỗi khi đổi khuôn dữ liệu công khai (thêm/bớt trường, thêm mục như posts):
 // bản đã lưu từ code cũ sẽ tự dựng lại ngay lần đọc đầu tiên sau khi deploy.
-const LIVE_VERSION = 5;
+const LIVE_VERSION = 6;
 export async function buildLive(env) {
   const data = await buildData(env);
   const body = `/* Dữ liệu trực tiếp lúc ${new Date().toISOString()} - không sửa tay */

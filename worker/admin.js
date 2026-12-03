@@ -2,6 +2,7 @@
 // (header Authorization: Bearer <key>). Không dùng cookie, không mở cho trình duyệt.
 import { fail, json, now, DAY, MAX_LIFE, body, str, sha256, slugify, hasLink, normPhone } from './lib.js';
 import { createCompany, putImage, IMG_TYPES } from './api.js';
+import { adminAds } from './ads.js';
 import { markDirty, getKv, setKv, categories, publish, publishStatus, buildData, SLOTS, SOCIALS } from './publish.js';
 import { crawl, statsText, logoFromPage, isOrg } from './crawl.js';
 
@@ -309,6 +310,9 @@ async function adminRoute(req, env, url, p) {
     await markDirty(env);
     return json({ ok: true, ...(await categories(env)), approveMode: await getKv(env, 'approve_mode', 'auto'), social: await getKv(env, 'social', {}) });
   }
+
+  /* ---------- Nạp tiền + vị trí công ty tiêu biểu ---------- */
+  if (p === '/ads' || p.startsWith('/ads/')) return adminAds(req, env, p, m);
 
   /* ---------- Quảng cáo công ty bảo vệ ---------- */
   if (p === '/partners' && m === 'GET') {

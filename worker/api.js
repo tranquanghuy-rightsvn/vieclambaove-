@@ -6,6 +6,7 @@ import {
 } from './lib.js';
 import { markDirty, getKv, categories, LIVE_SQL } from './publish.js';
 import { adminApi } from './admin.js';
+import { employerAds } from './ads.js';
 import { companyPage } from './company-page.js';
 
 const WEEK = 7 * DAY;
@@ -343,6 +344,9 @@ async function employer(req, env, url, p) {
     await markDirty(env);
     return json({ ok: true });
   }
+
+  /* Nạp tiền, mua vị trí công ty tiêu biểu */
+  if (p === '/ads' || p.startsWith('/ads/')) return employerAds(req, env, co, p, m);
 
   /* Trang riêng do AI dựng */
   if (p === '/page' || p.startsWith('/page/')) return companyPage(req, env, co, p, m, putImage);

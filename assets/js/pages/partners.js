@@ -17,7 +17,7 @@ export default function () {
   </article>`;
   return {
     nav: 'partners', title: 'Quảng cáo công ty bảo vệ', canonical: PARTNER_PAGE,
-    desc: 'Giới thiệu các công ty bảo vệ, công ty dịch vụ bảo vệ. Đặt quảng cáo tại trang chủ và các trang con của Việc Làm Bảo Vệ.',
+    desc: 'Giới thiệu các công ty bảo vệ, công ty dịch vụ bảo vệ. Đặt quảng cáo tại trang tin tức và video của Việc Làm Bảo Vệ.',
     html: `<div class="wrap" style="padding-top:20px">
       ${crumbs([['Trang chủ', '/'], ['Quảng cáo công ty bảo vệ', null]])}
       <h1 class="page-h">Quảng cáo công ty bảo vệ</h1>
@@ -25,7 +25,7 @@ export default function () {
       <div class="pt-list">${list.length ? list.map(row).join('') : '<div class="empty"><h3>Chưa có công ty quảng cáo</h3><p class="mute">Công ty của bạn có thể xuất hiện đầu tiên tại đây.</p></div>'}</div>
       <section class="pt-cta">
         <div><h2>Đặt quảng cáo công ty bảo vệ</h2>
-        <p>Chọn vị trí đầu trang chủ, giữa trang chủ, trang việc làm, chi tiết tin, nhà tuyển dụng, tin tức hoặc video.</p></div>
+        <p>Hiện ở trang này, trang tin tức và trang video.</p></div>
         <p class="pt-act"><a class="btn btn-gold" href="tel:0986864878">${icon('phone')}09 86 86 48 78</a><a class="btn btn-ghost" href="mailto:vieclambaove@gmail.com">${icon('send')}Gửi email</a></p>
       </section>
     </div>`
