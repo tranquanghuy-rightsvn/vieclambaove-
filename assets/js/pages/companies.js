@@ -1,3 +1,4 @@
+import { sponHtml } from '../partners.js';
 import { V, $, $$, esc, icon, url, mono, activeJobs, crumbs } from '../core.js';
 
 // Danh sách tất cả nhà tuyển dụng (trang /cong-ty, link ở chân trang)
@@ -17,6 +18,7 @@ export default function () {
   const html = `<div class="wrap" style="padding-top:20px">
     ${crumbs([['Trang chủ', '/'], ['Nhà tuyển dụng', null]])}
     <h1 class="page-h">Công ty bảo vệ, dịch vụ bảo vệ đang tuyển dụng</h1>
+    ${sponHtml('cong-ty')}
     <section class="panel-box">
       <div class="pb-head"><label class="field" style="max-width:360px;width:100%;margin:0"><span class="sr">Tìm công ty</span><input class="input" id="coQ" placeholder="Tìm tên công ty…"></label><span class="mute">${list.length} công ty</span></div>
       <div class="cogrid" id="coAll">${list.map(coBox).join('')}</div>

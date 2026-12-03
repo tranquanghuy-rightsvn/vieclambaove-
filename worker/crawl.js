@@ -89,7 +89,7 @@ const TARGETS = [['kcn', /nha may|khu cong nghiep|\bkcn\b|xuong|kho hang|kho bai
 const STRONG = /nha may|khu cong nghiep|\bkcn\b|ngan hang|benh vien|truong hoc|su kien|\bve s[iy]\b/;
 // Ưu tiên tiêu đề; mô tả chỉ dùng khi có từ khoá rõ ràng (tránh "môi trường", "kho" trong câu mô tả)
 const target = (title, desc) => (TARGETS.find(([, re]) => re.test(fold(title))) || (STRONG.test(fold(desc)) && TARGETS.find(([, re]) => re.test((fold(desc).match(STRONG) || [''])[0]))) || ['toa-nha'])[0];
-const shift = (t) => { const f = fold(t); return /12 ?(tieng|h\b|gio)/.test(f) ? '12h' : /24 ?\/ ?24|truc 24|ca 24/.test(f) ? '24h' : /ca gay/.test(f) ? 'gay' : /ca dem|truc dem/.test(f) ? 'dem' : /8 ?(tieng|h\b|gio)/.test(f) ? '8h' : ''; };
+const shift = (t) => { const f = fold(t); return /12 ?(tieng|h\b|gio)/.test(f) ? '12h' : /24 ?\/ ?24|truc 24|ca 24/.test(f) ? '24h' : /thoi vu|part ?time|ban thoi gian/.test(f.slice(0, 160)) ? 'gay' : /ca dem|truc dem/.test(f) ? 'dem' : /8 ?(tieng|h\b|gio)/.test(f) ? '8h' : ''; };
 const housing = (t) => /bao o|ky tuc|cho o mien phi|ho tro cho o|bo tri cho o|nha o mien phi|o tai cho/.test(fold(t));
 const meals = (t) => /bao an|com trua|suat an|bua an|ho tro an|an ca|bao com|tro cap com|phu cap com/.test(fold(t));
 const r05 = (n) => Math.round(n * 2) / 2;

@@ -106,7 +106,7 @@ const pub = [];          // [path, lastmod, inSitemap]: trang dựng tĩnh; ch�
 const add = (path, lastmod = BUILT, map = true) => pub.push([path, lastmod, map]);
 const live = V.jobs.filter((j) => !j.expiresAt || j.expiresAt > BUILT); // tin còn hạn lúc dựng
 const newest = (jobs) => Math.max(0, ...jobs.map((j) => j.updatedAt || j.postedAt || 0)) || BUILT;
-add('/', newest(live)); add('/viec-lam-bao-ve', newest(live)); add('/tin-tuc'); add('/video', (V.videos || []).length ? undefined : BUILT, !!(V.videos || []).length); add('/cong-ty-tuyen-dung');
+add('/', newest(live)); add('/viec-lam-bao-ve', newest(live)); add('/tin-tuc'); add('/quang-cao-cong-ty-bao-ve', BUILT, !!(V.partners || []).length); add('/video', (V.videos || []).length ? undefined : BUILT, !!(V.videos || []).length); add('/cong-ty-tuyen-dung');
 ['dieu-khoan', 'bao-mat', 'quy-che', 'lien-he'].forEach((s) => add('/chinh-sach/' + s));
 V.provinces.forEach((p) => {
   const pj = live.filter((j) => j.province === p.slug);
@@ -115,6 +115,7 @@ V.provinces.forEach((p) => {
   p.districts.forEach((d) => { const dj = pj.filter((j) => j.district === d); if (dj.length) add(core.url.area(p.slug, d), newest(dj)); });
 });
 const topics = await imp('assets/js/topics.js');
+topics.TOPICS.filter((t) => t.always && !topics.topicJobs(t).length).forEach((t) => add(topics.topicPath(t), BUILT, false)); // mục trong menu: luôn có trang
 topics.topicPages().forEach((x) => add(topics.topicPath(x.t, x.pv), newest(live.filter((j) => x.t.test(j) && (!x.pv || j.province === x.pv.slug)))));
 V.jobs.forEach((j) => add(core.url.job(j), j.updatedAt || j.postedAt, live.includes(j)));
 V.companies.forEach((c) => { const cj = live.filter((j) => j.company === c.id); add(core.url.company(c), newest(cj), cj.length > 0); }); // công ty không còn tin: không vào sitemap

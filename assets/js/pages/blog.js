@@ -1,3 +1,4 @@
+import { sponHtml } from '../partners.js';
 import { V, $, $$, esc, icon, url, num, crumbs } from '../core.js';
 
 export default function ({ query }) {
@@ -16,6 +17,7 @@ export default function ({ query }) {
       <a href="/tin-tuc" class="${!cur ? 'on' : ''}">Tất cả</a>
       ${cats.map((c) => `<a href="/tin-tuc?chu-de=${encodeURIComponent(c)}" class="${c === cur ? 'on' : ''}">${esc(c)}</a>`).join('')}
     </nav>
+    ${sponHtml('tin-tuc')}
     ${lead ? `<article class="blead">
       <a class="bl-img" href="${url.post(lead)}" tabindex="-1" aria-hidden="true"><img src="${lead.img}" alt="" width="800" height="500"></a>
       <div class="bl-text">

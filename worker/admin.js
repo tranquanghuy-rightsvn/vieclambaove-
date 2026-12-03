@@ -2,7 +2,7 @@
 // (header Authorization: Bearer <key>). Không dùng cookie, không mở cho trình duyệt.
 import { fail, json, now, DAY, MAX_LIFE, body, str, sha256, slugify, hasLink, normPhone } from './lib.js';
 import { createCompany, putImage, IMG_TYPES } from './api.js';
-import { markDirty, getKv, setKv, categories, publish, publishStatus, buildData } from './publish.js';
+import { markDirty, getKv, setKv, categories, publish, publishStatus, buildData, SLOTS, SOCIALS } from './publish.js';
 import { crawl, statsText, logoFromPage, isOrg } from './crawl.js';
 
 /* ---------- Nhập tin tổng hợp (dùng cho /import-jobs, /crawl và cron hằng ngày) ---------- */
@@ -291,7 +291,7 @@ async function adminRoute(req, env, url, p) {
   }
 
   /* ---------- Danh mục + cấu hình ---------- */
-  if (p === '/settings' && m === 'GET') return json({ ...(await categories(env)), approveMode: await getKv(env, 'approve_mode', 'auto') });
+  if (p === '/settings' && m === 'GET') return json({ ...(await categories(env)), approveMode: await getKv(env, 'approve_mode', 'auto'), social: await getKv(env, 'social', {}) });
   if (p === '/settings' && m === 'PUT') {
     const b = await body(req);
     if (b.approveMode !== undefined) {
@@ -301,8 +301,62 @@ async function adminRoute(req, env, url, p) {
     if (b.provinces !== undefined) await setKv(env, 'provinces', cleanProvinces(b.provinces));
     if (b.targets !== undefined) await setKv(env, 'targets', cleanList(b.targets, true));
     if (b.shifts !== undefined) await setKv(env, 'shifts', cleanList(b.shifts, false));
+    if (b.social !== undefined) {
+      const social = {};
+      SOCIALS.forEach((k) => { social[k] = webLink(b.social?.[k], k === 'zalo' ? 'Link hoặc số Zalo' : 'Link ' + k, k === 'zalo'); });
+      await setKv(env, 'social', social);
+    }
     await markDirty(env);
-    return json({ ok: true, ...(await categories(env)), approveMode: await getKv(env, 'approve_mode', 'auto') });
+    return json({ ok: true, ...(await categories(env)), approveMode: await getKv(env, 'approve_mode', 'auto'), social: await getKv(env, 'social', {}) });
+  }
+
+  /* ---------- Quảng cáo công ty bảo vệ ---------- */
+  if (p === '/partners' && m === 'GET') {
+    const r = await env.DB.prepare('SELECT * FROM partners ORDER BY id DESC').all();
+    return json({ items: r.results.map((x) => ({ ...x, slots: JSON.parse(x.slots || '{}') })) });
+  }
+  if (p === '/partners/image' && m === 'POST') return json({ ok: true, url: await saveAdminImage(env, await body(req), 'partners') });
+  // Sắp xếp: ids theo đúng thứ tự muốn hiện ở 1 vị trí
+  if (p === '/partners/order' && m === 'POST') {
+    const b = await body(req);
+    if (!SLOTS.includes(b.slot) || !Array.isArray(b.ids)) fail(400, 'Thiếu vị trí hoặc danh sách.');
+    const ids = [...new Set(b.ids.map(Number).filter(Number.isInteger))];
+    if (ids.length) await env.DB.batch(ids.map((id, i) => env.DB.prepare(`UPDATE partners SET slots = json_set(slots, '$."${b.slot}"', ?), updated_at = ? WHERE id = ? AND json_extract(slots, '$."${b.slot}"') IS NOT NULL`).bind(i + 1, t, id)));
+    await markDirty(env);
+    return json({ ok: true });
+  }
+  const am2 = p.match(/^\/partners(?:\/(\d+))?$/);
+  if (am2 && ((m === 'POST' && !am2[1]) || (m === 'PUT' && am2[1]))) {
+    const b = await body(req);
+    const name = str(b.name, 150);
+    if (!name) fail(400, 'Vui lòng nhập tên công ty.');
+    const image = str(b.image, 300);
+    if (image && !/^\/images\/partners\/[a-z0-9-]+\.(jpg|png|webp)$/.test(image)) fail(400, 'Ảnh không hợp lệ.');
+    const link = webLink(b.link, 'Link website');
+    const phone = str(b.phone, 20);
+    if (phone && !/^[\d\s.+()-]{6,20}$/.test(phone)) fail(400, 'Số điện thoại không hợp lệ.');
+    const old = am2[1] ? await env.DB.prepare('SELECT * FROM partners WHERE id = ?').bind(Number(am2[1])).first() : null;
+    if (am2[1] && !old) fail(404, 'Không tìm thấy quảng cáo.');
+    const prev = JSON.parse(old?.slots || '{}');
+    // Vị trí đang có giữ nguyên thứ tự; vị trí mới chọn xếp cuối
+    const slots = {};
+    for (const s of SLOTS) {
+      if (s !== 'trang' && !(Array.isArray(b.slots) && b.slots.includes(s))) continue;
+      slots[s] = prev[s] ?? ((await env.DB.prepare(`SELECT MAX(json_extract(slots, '$."${s}"')) AS n FROM partners`).first('n')) || 0) + 1;
+    }
+    const exp = Math.max(0, Number(b.expiresAt) || 0);
+    const vals = [name, str(b.title, 150), str(b.desc, 1000), image, link, phone, JSON.stringify(slots), b.published === false ? 0 : 1, exp];
+    if (old) await env.DB.prepare('UPDATE partners SET name = ?, title = ?, descr = ?, image = ?, link = ?, phone = ?, slots = ?, published = ?, expires_at = ?, updated_at = ? WHERE id = ?').bind(...vals, t, old.id).run();
+    else await env.DB.prepare('INSERT INTO partners (name, title, descr, image, link, phone, slots, published, expires_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(...vals, t, t).run();
+    if (old?.image && old.image !== image) await env.FILES.delete('img/' + old.image.slice(8));
+    await markDirty(env);
+    return json({ ok: true });
+  }
+  if (am2 && am2[1] && m === 'DELETE') {
+    const old = await env.DB.prepare('DELETE FROM partners WHERE id = ? RETURNING image').bind(Number(am2[1])).first();
+    if (old?.image) await env.FILES.delete('img/' + old.image.slice(8));
+    await markDirty(env);
+    return json({ ok: true });
   }
 
   /* ---------- Video YouTube ---------- */
@@ -347,15 +401,7 @@ async function adminRoute(req, env, url, p) {
   }
   // Tải ảnh cho bài (ảnh đại diện / ảnh trong nội dung): JSON { data: "data:image/jpeg;base64,...", name: "<slug gợi ý>" }
   if (p === '/posts/image' && m === 'POST') {
-    const b = await body(req);
-    const mt = String(b.data || '').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
-    if (!mt) fail(400, 'Chỉ nhận ảnh JPG, PNG hoặc WEBP.');
-    const buf = Uint8Array.from(atob(mt[2]), (c) => c.charCodeAt(0));
-    if (buf.byteLength > 3 * 1024 * 1024) fail(400, 'Ảnh tối đa 3MB.');
-    const base = (slugify(b.name || '').slice(0, 60) || 'anh');
-    const name = `posts/${base}-${(await sha256(mt[2].slice(0, 4096) + buf.byteLength + t)).slice(0, 8)}.${IMG_TYPES[mt[1]]}`;
-    await env.FILES.put('img/' + name, buf, { httpMetadata: { contentType: mt[1], cacheControl: 'public, max-age=31536000, immutable' } });
-    return json({ ok: true, url: '/images/' + name });
+    return json({ ok: true, url: await saveAdminImage(env, await body(req), 'posts') });
   }
   const pm = p.match(/^\/posts(?:\/(\d+))?$/);
   if (pm && pm[1] && m === 'GET') {
@@ -472,6 +518,26 @@ export function youtubeId(input) {
 async function signedUrl(env, url, key) {
   const exp = now() + 15 * 60 * 1000;
   return `${url.origin}/api/admin/file?key=${encodeURIComponent(key)}&exp=${exp}&sig=${await hmac(env.ADMIN_API_KEY, key + '|' + exp)}`;
+}
+
+// Link do quản trị nhập: chỉ nhận http(s); Zalo nhận thêm số điện thoại
+function webLink(input, label, zalo) {
+  let v = str(input, 300);
+  if (!v) return '';
+  if (zalo && /^[\d\s.+]{9,16}$/.test(v)) return 'https://zalo.me/' + v.replace(/\D/g, '');
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = 'https://' + v;
+  try { const u = new URL(v); if (/^https?:$/.test(u.protocol) && u.hostname.includes('.')) return u.href; } catch { /* báo lỗi bên dưới */ }
+  return fail(400, label + ' không hợp lệ.');
+}
+// Ảnh quản trị tải lên: JSON { data: "data:image/...;base64,...", name }
+async function saveAdminImage(env, b, dir) {
+  const mt = String(b.data || '').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+  if (!mt) fail(400, 'Chỉ nhận ảnh JPG, PNG hoặc WEBP.');
+  const buf = Uint8Array.from(atob(mt[2]), (c) => c.charCodeAt(0));
+  if (buf.byteLength > 3 * 1024 * 1024) fail(400, 'Ảnh tối đa 3MB.');
+  const name = `${dir}/${slugify(b.name || '').slice(0, 60) || 'anh'}-${(await sha256(mt[2].slice(0, 4096) + buf.byteLength + now())).slice(0, 8)}.${IMG_TYPES[mt[1]]}`;
+  await env.FILES.put('img/' + name, buf, { httpMetadata: { contentType: mt[1], cacheControl: 'public, max-age=31536000, immutable' } });
+  return '/images/' + name;
 }
 
 function cleanProvinces(list) {

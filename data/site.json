@@ -121,6 +121,21 @@
    "id": "truong-hoc",
    "name": "Trường học / Bệnh viện",
    "icon": "school"
+  },
+  {
+   "id": "co-dong-giam-sat",
+   "name": "Cơ động & Giám sát",
+   "icon": "eye"
+  },
+  {
+   "id": "truong-phong-nghiep-vu",
+   "name": "Trưởng phòng nghiệp vụ",
+   "icon": "star"
+  },
+  {
+   "id": "quan-ly-nhan-su",
+   "name": "Quản lý nhân sự",
+   "icon": "users"
   }
  ],
  "shifts": [
@@ -138,7 +153,7 @@
   },
   {
    "id": "gay",
-   "name": "Ca gãy"
+   "name": "Thời vụ"
   },
   {
    "id": "24h",
@@ -6101,7 +6116,80 @@
    "updatedAt": 1795501558410
   }
  ],
- "videos": [],
+ "videos": [
+  {
+   "slug": "ky-nang-giao-tiep-ung-xu-cua-nhan-vien-bao-ve",
+   "yt": "fuekljPA5XI",
+   "title": "Kỹ năng giao tiếp, ứng xử của nhân viên bảo vệ",
+   "desc": "Cách giao tiếp và ứng xử với khách khi làm nhân viên bảo vệ. Nguồn: kênh YouTube Bảo Vệ Ngày Và Đêm.",
+   "date": 1796314109098,
+   "updatedAt": 1796314109098
+  },
+  {
+   "slug": "phong-van-cong-ty-bao-ve-se-duoc-hoi-nhung-gi",
+   "yt": "EdffdyDw3W0",
+   "title": "Phỏng vấn công ty bảo vệ sẽ được hỏi những gì?",
+   "desc": "Những câu hỏi thường gặp khi phỏng vấn làm bảo vệ và cách chuẩn bị. Nguồn: kênh YouTube Nguyễn Thành Chơn (Chơn Nds1).",
+   "date": 1796314049098,
+   "updatedAt": 1796314049098
+  },
+  {
+   "slug": "bao-ve-moi-lam-o-vi-tri-cong-chinh-can-biet",
+   "yt": "re7837OdcSk",
+   "title": "Bảo vệ mới làm ở vị trí cổng chính cần biết",
+   "desc": "Quy trình nghiệp vụ ở vị trí cổng chính dành cho người mới vào nghề. Nguồn: kênh YouTube Nguyễn Thành Chơn (Chơn Nds1).",
+   "date": 1796313989098,
+   "updatedAt": 1796313989098
+  },
+  {
+   "slug": "huong-dan-bao-ve-kiem-soat-khach-ra-vao-muc-tieu",
+   "yt": "cf-fcGr9r3M",
+   "title": "Hướng dẫn bảo vệ kiểm soát khách ra vào mục tiêu",
+   "desc": "Kiến thức cơ bản về quy trình kiểm soát khách ra vào cho bảo vệ mới. Nguồn: kênh YouTube Nguyễn Thành Chơn (Chơn Nds1).",
+   "date": 1796313929098,
+   "updatedAt": 1796313929098
+  },
+  {
+   "slug": "huong-dan-bao-ve-kiem-soat-cong-nhan-ra-vao-cong-ty",
+   "yt": "ep13Ar5vCIM",
+   "title": "Hướng dẫn bảo vệ kiểm soát công nhân ra vào công ty",
+   "desc": "Quy trình kiểm soát công nhân ra vào cổng dành cho bảo vệ mới. Nguồn: kênh YouTube Nguyễn Thành Chơn (Chơn Nds1).",
+   "date": 1796313869098,
+   "updatedAt": 1796313869098
+  },
+  {
+   "slug": "nghiep-vu-tuan-tra-danh-cho-nhan-vien-bao-ve",
+   "yt": "QDi9IpLWnxE",
+   "title": "Nghiệp vụ tuần tra dành cho nhân viên bảo vệ",
+   "desc": "Giới thiệu công việc tuần tra của nhân viên bảo vệ tại mục tiêu. Nguồn: kênh YouTube Công ty Bảo vệ Việt Thiên Long.",
+   "date": 1796313809098,
+   "updatedAt": 1796313809098
+  },
+  {
+   "slug": "nghiep-vu-bao-ve-tai-vi-tri-cong",
+   "yt": "WREI7nF2sGs",
+   "title": "Nghiệp vụ bảo vệ tại vị trí cổng",
+   "desc": "Nhiệm vụ của nhân viên bảo vệ ở vị trí cổng. Nguồn: kênh YouTube Bảo Vệ Ngày Và Đêm.",
+   "date": 1796313749098,
+   "updatedAt": 1796313749098
+  },
+  {
+   "slug": "nghe-bao-ve-cong-viec-tuong-nhan-nhung-co-that-su-suong",
+   "yt": "xqVxAmiWFXA",
+   "title": "Nghề bảo vệ: công việc tưởng nhàn nhưng có thật sự sướng?",
+   "desc": "Ngày đầu đi làm, thu nhập, ca trực và áp lực của nghề bảo vệ. Nguồn: kênh YouTube Vlog Nghiệp Dư.",
+   "date": 1796313689098,
+   "updatedAt": 1796313689098
+  },
+  {
+   "slug": "huong-dan-su-dung-binh-chua-chay-xach-tay",
+   "yt": "jt3Y-xyQz6M",
+   "title": "Hướng dẫn sử dụng bình chữa cháy xách tay",
+   "desc": "Cách dùng bình chữa cháy xách tay, kỹ năng bảo vệ nào cũng cần biết. Nguồn: kênh YouTube Đất phương Nam.",
+   "date": 1796313629098,
+   "updatedAt": 1796313629098
+  }
+ ],
  "posts": [
   {
    "id": "bang-luong-bao-ve-2026",
@@ -6169,5 +6257,7 @@
    "date": "14/10/2026",
    "updatedAt": 1795503709548
   }
- ]
+ ],
+ "partners": [],
+ "social": {}
 }

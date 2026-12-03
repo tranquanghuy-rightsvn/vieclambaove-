@@ -25,6 +25,9 @@ const TARGET_WORDS = {
   'ngan-hang': ['ngan hang'],
   'truong-hoc': ['truong hoc', 'benh vien', 'truong mam non', 'truong'],
   'su-kien': ['su kien', 'hoi cho', 'trien lam', 'concert'],
+  'co-dong-giam-sat': ['co dong', 'giam sat'],
+  'truong-phong-nghiep-vu': ['truong phong nghiep vu', 'truong phong', 'phong nghiep vu'],
+  'quan-ly-nhan-su': ['quan ly nhan su', 'nhan su'],
   've-si': ['ve si', 'bodyguard', 'bao ve yeu nhan']
 };
 const SHIFT_WORDS = {
@@ -32,7 +35,7 @@ const SHIFT_WORDS = {
   '12h': ['ca 12 tieng', 'ca 12h', 'ca 12', '12 tieng', '12h', '12 gio'],
   '8h': ['ca 8 tieng', 'ca 8h', 'ca 8', '8 tieng', '8h', '8 gio', 'hanh chinh', 'gio hanh chinh'],
   '24h': ['truc 24h', 'truc 24 tieng', 'ca 24h', '24 tieng', '24h', '24 24'],
-  gay: ['ca gay']
+  gay: ['thoi vu', 'part time', 'ban thoi gian', 'ca gay']
 };
 const PERK_WORDS = [
   [['bao an o', 'bao an bao o', 'bao an va o', 'bao com bao o', 'an o mien phi'], ['o', 'an']],

@@ -22,7 +22,7 @@ commit html/ → Cloudflare Workers Builds nối thẳng repo, deploy html/ + Wo
 
 Duyệt tin · Báo cáo vi phạm · Tin tức (bài viết) · Video YouTube · Công ty (xác thực/khoá) · Người dùng website
 (khoá/mở) · Danh mục + chế độ duyệt · Quản trị viên. Không có: blog AI, gói/thanh toán,
-banner/AdSense, danh sách đen, email báo việc mới.
+AdSense, danh sách đen, email báo việc mới.
 
 ## I. Đăng nhập
 
@@ -87,6 +87,13 @@ banner/AdSense, danh sách đen, email báo việc mới.
   mới nhất từ D1 cho `/assets/content/tin-tuc/*` và trả khung trang cho bài mới chưa kịp build.
 - Worker lọc nội dung khi lưu: bỏ script/iframe/form, thuộc tính on..., link javascript:.
 - Link trong bài nên trỏ tới trang việc làm (khu vực, "Tìm kiếm nhiều"), không trỏ sang bài tin tức khác.
+
+## IV-c. Quảng cáo công ty bảo vệ, link kết nối - thêm 03/12/2026 (khách yêu cầu, sửa lần 3)
+
+- Quảng cáo: bảng `partners`, quyền admin. `slots` = JSON {vị trí: thứ tự}; xếp bằng ↑ ↓ theo từng vị trí. Danh sách vị trí
+  phải khớp ở `worker/publish.js` (SLOTS) và `gas/js.html`. Mọi quảng cáo luôn có ở `/quang-cao-cong-ty-bao-ve`.
+- Link "Kết nối với chúng tôi" ở chân trang: kv `social`, sửa trong Danh mục & cấu hình.
+- Ca làm mã `gay` nay mang tên "Thời vụ" (giữ mã vì tin cũ đang dùng).
 
 ## V. Công ty, Người dùng website
 

@@ -82,7 +82,7 @@ export default async function ({ params: [tab = ''], query }) {
         </div>
         <label class="field" style="margin-bottom:16px"><span>Địa chỉ mục tiêu</span><input class="input" name="address" maxlength="200" value="${esc(f.address || '')}" placeholder="Số nhà, đường, tên tòa nhà/KCN"></label>
         <div class="grid3">
-          <label class="field"><span>Loại mục tiêu</span><select class="select" name="target" required><option value="">Chọn</option>${V.targets.map((x) => `<option value="${x.id}" ${f.target === x.id ? 'selected' : ''}>${x.name}</option>`).join('')}</select></label>
+          <label class="field"><span>Loại việc</span><select class="select" name="target" required><option value="">Chọn</option>${V.targets.map((x) => `<option value="${x.id}" ${f.target === x.id ? 'selected' : ''}>${x.name}</option>`).join('')}</select></label>
           <label class="field"><span>Ca làm</span><select class="select" name="shift" required><option value="">Chọn</option>${V.shifts.map((x) => `<option value="${x.id}" ${f.shift === x.id ? 'selected' : ''}>${x.name}</option>`).join('')}</select></label>
           <label class="field"><span>Số lượng cần tuyển</span><input class="input" name="qty" type="number" min="1" max="999" value="${f.qty || 1}"></label>
         </div>

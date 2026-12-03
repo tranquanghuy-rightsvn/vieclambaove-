@@ -28,8 +28,9 @@ async function existsLive(env, path) {
   if (m) return !!(await env.DB.prepare('SELECT 1 FROM posts WHERE slug = ? AND published = 1').bind(m[1]).first());
   m = path.match(/^\/video\/([a-z0-9-]+)$/);
   if (m) return !!(await env.DB.prepare('SELECT 1 FROM videos WHERE slug = ? AND published = 1').bind(m[1]).first());
+  if (path === '/quang-cao-cong-ty-bao-ve') return true;
   // Trang tìm kiếm phổ biến (assets/js/topics.js) chưa kịp dựng tĩnh: trả khung để JS vẽ
-  m = path.match(/^\/viec-lam-bao-ve-(chung-cu|khu-cong-nghiep|ngan-hang|truong-hoc-benh-vien|su-kien|ve-si|ca-dem|ca-12-tieng|ca-8-tieng|bao-an-o|luong-cao|tuyen-gap|khong-can-kinh-nghiem|noi-bo|giu-xe|sieu-thi|thoi-vu|lon-tuoi)(?:-([a-z0-9-]+))?$/);
+  m = path.match(/^\/viec-lam-bao-ve-(chung-cu|khu-cong-nghiep|ngan-hang|truong-hoc-benh-vien|su-kien|ve-si|ca-dem|ca-12-tieng|ca-8-tieng|bao-an-o|luong-cao|tuyen-gap|khong-can-kinh-nghiem|noi-bo|giu-xe|sieu-thi|thoi-vu|lon-tuoi|quan-ly|co-dong-giam-sat|truong-phong-nghiep-vu|quan-ly-nhan-su)(?:-([a-z0-9-]+))?$/);
   if (m) return !m[2] || (await categories(env)).provinces.some((x) => x.slug === m[2]);
   m = path.match(/^\/viec-lam-bao-ve\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);
   if (m) {
@@ -43,9 +44,9 @@ async function existsLive(env, path) {
 
 // Ảnh công khai chưa kịp lên GitHub (vừa tải/vừa duyệt): phục vụ tạm từ R2, chỉ ảnh đang được dùng công khai
 async function liveImage(env, name) {
-  if (!/^(jobs|companies|posts)\/[a-z0-9-]+\.(jpg|png|webp)$/.test(name)) return null;
+  if (!/^(jobs|companies|posts|partners)\/[a-z0-9-]+\.(jpg|png|webp)$/.test(name)) return null;
   // Ảnh bài viết do quản trị tải lên: phục vụ ngay (trang quản trị cần xem trước khi bài được lưu)
-  const used = name.startsWith('posts/') ? true : name.startsWith('jobs/')
+  const used = /^(posts|partners)\//.test(name) ? true : name.startsWith('jobs/')
     ? await env.DB.prepare(LIVE_SQL + ' AND j.images LIKE ?2').bind(now(), '%"' + name + '"%').first()
     : await env.DB.prepare('SELECT 1 FROM companies WHERE locked = 0 AND logo = ?').bind('/images/' + name).first();
   if (!used) return null;

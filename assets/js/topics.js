@@ -1,5 +1,5 @@
 // Trang riêng cho các tìm kiếm phổ biến: /viec-lam-bao-ve-<chủ đề> và /viec-lam-bao-ve-<chủ đề>-<tỉnh>
-import { V, activeJobs, company } from './core.js';
+import { V, activeJobs, company, inTarget, isManager } from './core.js';
 
 const has = (j, ...words) => { const t = `${j.title} ${j.desc || ''}`.toLowerCase(); return words.some((w) => t.includes(w)); };
 
@@ -32,12 +32,20 @@ export const TOPICS = [
     intro: 'Bảo vệ giữ xe kiểm soát vé xe, sắp xếp bãi, trông giữ tài sản tại chung cư, siêu thị, bệnh viện. Công việc đứng chỗ, ít di chuyển, phù hợp người lớn tuổi.' },
   { slug: 'sieu-thi', name: 'bảo vệ siêu thị, cửa hàng', short: 'Bảo vệ siêu thị', test: (j) => has(j, 'siêu thị', 'cửa hàng', 'trung tâm thương mại'),
     intro: 'Bảo vệ siêu thị, cửa hàng, trung tâm thương mại giữ an ninh khu bán hàng, kiểm soát hàng hóa ra vào, hỗ trợ khách và trông xe. Thường chia ca theo giờ mở cửa.' },
-  { slug: 'thoi-vu', name: 'bảo vệ thời vụ, làm Tết', short: 'Bảo vệ thời vụ', test: (j) => has(j, 'thời vụ', 'part time', 'bán thời gian', 'làm tết', 'trực tết'),
+  { slug: 'thoi-vu', name: 'bảo vệ thời vụ, làm Tết', short: 'Bảo vệ thời vụ', test: (j) => j.shift === 'gay' || has(j, 'thời vụ', 'part time', 'bán thời gian', 'làm tết', 'trực tết'),
     intro: 'Việc bảo vệ thời vụ làm theo đợt: dịp Tết, mùa cao điểm, sự kiện. Thời gian ngắn, thường trả lương theo ngày hoặc theo tuần, phù hợp người muốn kiếm thêm.' },
   { slug: 'lon-tuoi', name: 'bảo vệ nhận người lớn tuổi (trên 50)', short: 'Bảo vệ lớn tuổi', test: (j) => Math.max(0, ...(String(j.age || '').match(/\d+/g) || []).map(Number)) >= 55 || has(j, 'lớn tuổi', 'trung niên'),
     intro: 'Các việc bảo vệ nhận người từ 50 tuổi trở lên: thường là bảo vệ tòa nhà, chung cư, giữ xe, trường học, công việc nhẹ và ổn định. Hãy hỏi rõ yêu cầu sức khỏe khi nhận việc.' },
   { slug: 'su-kien', name: 'bảo vệ sự kiện', short: 'Bảo vệ sự kiện', test: (j) => j.target === 'su-kien' || has(j, 'sự kiện'),
     intro: 'Bảo vệ sự kiện làm theo buổi hoặc theo ngày tại hội chợ, triển lãm, ca nhạc. Phù hợp người muốn làm thêm cuối tuần, thường trả lương theo ngày.' },
+  { slug: 'quan-ly', name: 'quản lý ngành bảo vệ', short: 'Tất cả việc quản lý', always: true, test: isManager,
+    intro: 'Các vị trí quản lý trong ngành bảo vệ: đội trưởng, cơ động, giám sát, trưởng phòng nghiệp vụ, quản lý nhân sự.' },
+  { slug: 'co-dong-giam-sat', name: 'cơ động, giám sát bảo vệ', short: 'Cơ động & Giám sát', always: true, test: (j) => inTarget(j, 'co-dong-giam-sat'),
+    intro: 'Cơ động, giám sát kiểm tra các mục tiêu, hỗ trợ xử lý sự cố và nhắc nhở đội bảo vệ làm đúng quy trình.' },
+  { slug: 'truong-phong-nghiep-vu', name: 'trưởng phòng nghiệp vụ bảo vệ', short: 'Trưởng phòng nghiệp vụ', always: true, test: (j) => inTarget(j, 'truong-phong-nghiep-vu'),
+    intro: 'Trưởng phòng nghiệp vụ lập phương án bảo vệ, tổ chức đào tạo và quản lý chất lượng tại các mục tiêu.' },
+  { slug: 'quan-ly-nhan-su', name: 'quản lý nhân sự ngành bảo vệ', short: 'Quản lý nhân sự', always: true, test: (j) => inTarget(j, 'quan-ly-nhan-su'),
+    intro: 'Quản lý nhân sự phụ trách tuyển dụng, hồ sơ, chấm công và chế độ cho nhân viên bảo vệ.' },
   { slug: 've-si', name: 'vệ sĩ', short: 'Vệ sĩ', test: (j) => j.target === 've-si' || has(j, 'vệ sĩ'),
     intro: 'Vệ sĩ bảo vệ yếu nhân, áp tải hàng hóa, đòi hỏi thể lực tốt, có võ thuật và kỹ năng xử lý tình huống. Lương cao hơn bảo vệ mục tiêu thông thường.' }
 ];
@@ -47,8 +55,9 @@ export const topicPath = (t, pv) => `/viec-lam-bao-ve-${t.slug}${pv ? '-' + pv.s
 export const topicJobs = (t, pv) => activeJobs().filter((j) => t.test(j) && (!pv || j.province === pv.slug));
 
 export function parseTopic(rest) {
+  const exact = TOPICS.find((t) => t.slug === rest);
+  if (exact) return { t: exact, pv: null };
   for (const t of TOPICS) {
-    if (rest === t.slug) return { t, pv: null };
     if (rest.startsWith(t.slug + '-')) { const pv = V.provinces.find((p) => p.slug === rest.slice(t.slug.length + 1)); if (pv) return { t, pv }; }
   }
   return null;
