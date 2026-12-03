@@ -1,4 +1,4 @@
-import { V, $, $$, esc, icon, activeJobs, company, jobRow, pagerHtml, crumbs, slug } from '../core.js';
+import { V, $, $$, esc, icon, activeJobs, company, inTarget, jobRow, pagerHtml, crumbs, slug } from '../core.js';
 
 // Tìm kiếm chi tiết: lọc ngay trên dữ liệu đã tải (không gọi máy chủ), bộ lọc lưu trên URL để chia sẻ
 const PER = 10;
@@ -34,7 +34,7 @@ function filter(s) {
     if (s.quan && slug(j.district) !== s.quan) return false;
     if (tu && j.salaryMax < tu) return false;           // khoảng lương của tin phải giao với khoảng chọn
     if (den && j.salaryMin > den) return false;
-    if (s.mt.length && !s.mt.includes(j.target)) return false;
+    if (s.mt.length && !s.mt.some((m) => inTarget(j, m))) return false;
     if (s.ca.length && !s.ca.includes(j.shift)) return false;
     if (s.cd.includes('o') && !j.housing) return false;
     if (s.cd.includes('an') && !j.meals) return false;
@@ -73,7 +73,7 @@ export default function ({ query }) {
           <input type="hidden" name="luong-tu" value="${esc(s.tu)}"><input type="hidden" name="luong-den" value="${esc(s.den)}">
           <div class="sx-presets">${PAY_PRESETS.map(([a, b, l]) => `<button type="button" class="chip-btn ${s.tu === a && s.den === b ? 'on' : ''}" data-pay="${a}|${b}">${l}</button>`).join('')}</div>
         </div>
-        <div class="field"><span>Loại mục tiêu</span><div class="pills">${V.targets.map((t) => chk('muc-tieu', t.id, t.name, s.mt.includes(t.id))).join('')}</div></div>
+        <div class="field"><span>Loại việc</span><div class="pills">${V.targets.map((t) => chk('muc-tieu', t.id, t.name, s.mt.includes(t.id))).join('')}</div></div>
         <div class="field"><span>Ca làm</span><div class="pills">${V.shifts.map((x) => chk('ca', x.id, x.name, s.ca.includes(x.id))).join('')}</div></div>
         <div class="field"><span>Chế độ và điều kiện</span><div class="pills">
           ${chk('che-do', 'o', 'Bao ở', s.cd.includes('o'))}${chk('che-do', 'an', 'Bao ăn', s.cd.includes('an'))}

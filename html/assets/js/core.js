@@ -12,6 +12,16 @@ export const company = (id) => V.companies.find((c) => c.id === id);
 export const province = (s) => V.provinces.find((p) => p.slug === s);
 export const shift = (id) => V.shifts.find((s) => s.id === id) || { id: '', name: 'Ca theo thỏa thuận' };
 export const target = (id) => V.targets.find((t) => t.id === id);
+// Nhóm việc quản lý: ngoài tin chọn đúng loại, nhận cả tin có chức danh tương ứng trong tiêu đề
+const MGMT = {
+  'co-dong-giam-sat': /cơ động|giám sát(?! (camera|viên camera))/i,
+  'truong-phong-nghiep-vu': /(trưởng|phó) phòng|nghiệp vụ trưởng|giám đốc nghiệp vụ/i,
+  'quan-ly-nhan-su': /nhân sự/i
+};
+export const isMgmt = (id) => id in MGMT;
+export const inTarget = (j, id) => j.target === id || !!(MGMT[id] && MGMT[id].test(j.title));
+export const isManager = (j) => Object.keys(MGMT).some((id) => inTarget(j, id)) || /quản lý|(đội|ca|nhóm|tổ) trưởng|trưởng (ca|nhóm)|chỉ huy trưởng/i.test(j.title);
+export const targetWork = (t) => (isMgmt(t.id) ? t.name : 'Bảo vệ ' + t.name.toLowerCase());
 export const districtBySlug = (p, ds) => p?.districts.find((d) => slug(d) === ds);
 // Tách "<quận>-<tỉnh>" (vd "hai-chau-da-nang") thành [mã tỉnh, tên quận]; không khớp trả null
 export function splitArea(seg) {

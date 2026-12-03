@@ -1,4 +1,5 @@
-import { api, esc, icon, url, pay, jobRow, activeJobs, job as getJob, company, province, shift, target, isExpired, isSaved, crumbs, dateIn, num, mono, SITE } from '../core.js';
+import { sponHtml } from '../partners.js';
+import { api, esc, icon, url, pay, jobRow, activeJobs, job as getJob, company, province, shift, target, targetWork, isExpired, isSaved, crumbs, dateIn, num, mono, SITE } from '../core.js';
 
 export default function ({ params: [id] }) {
   const j = getJob(id);
@@ -36,8 +37,8 @@ export default function ({ params: [id] }) {
   ];
 
   const desc = [
-    `Bảo vệ ${tg.name.toLowerCase()} tại ${j.address}.`,
-    sh.id === '12h' ? 'Làm ca 12 tiếng, xoay ca ngày/đêm theo tuần.' : sh.id === 'dem' ? 'Làm ca đêm từ 18:00 đến 06:00, có phụ cấp ca đêm.' : sh.id === '24h' ? 'Trực 24 giờ, nghỉ 24 giờ; có phòng nghỉ tại mục tiêu.' : sh.id === 'gay' ? 'Ca gãy theo giờ cao điểm, phù hợp người muốn làm thêm.' : 'Làm giờ hành chính, nghỉ Chủ nhật hoặc nghỉ luân phiên.',
+    `${targetWork(tg)} tại ${j.address}.`,
+    sh.id === '12h' ? 'Làm ca 12 tiếng, xoay ca ngày/đêm theo tuần.' : sh.id === 'dem' ? 'Làm ca đêm từ 18:00 đến 06:00, có phụ cấp ca đêm.' : sh.id === '24h' ? 'Trực 24 giờ, nghỉ 24 giờ; có phòng nghỉ tại mục tiêu.' : sh.id === 'gay' ? 'Làm thời vụ theo đợt, phù hợp người muốn làm thêm.' : 'Làm giờ hành chính, nghỉ Chủ nhật hoặc nghỉ luân phiên.',
     'Kiểm soát ra vào, ghi sổ khách và phương tiện.',
     'Tuần tra theo lộ trình, phát hiện và báo cáo sự cố.',
     'Phối hợp ban quản lý xử lý tình huống PCCC, an ninh.'
@@ -116,6 +117,7 @@ export default function ({ params: [id] }) {
         </ul>
         <a class="more" href="${url.company(c)}" style="margin-top:12px">Xem công ty ${icon('arrow', 'ico-s')}</a>
       </div>
+      ${sponHtml('tin', { wide: false, max: 4 })}
     </aside>
   </div>
   ${off ? '' : `<div class="mbar">${digits ? `<a class="btn btn-call" href="${tel}" ${trk('call')}>${icon('phone')}Gọi</a><a class="btn btn-zalo" href="${zalo}" target="_blank" rel="noopener" ${trk('zalo')}>Zalo</a>` : ''}<button class="btn btn-primary" type="button" data-apply="${j.id}">Ứng tuyển</button></div>`}`;

@@ -1909,3 +1909,54 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .sg-smart span { white-space: normal; }
 .sg-smart .ico { color: var(--brand); }
 .empty-opts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+/* ---------- Menu con "Việc làm" ---------- */
+.nav-sub { position: relative; }
+.nav-sub > a { display: block; }
+.nav-menu { position: absolute; top: 100%; left: 0; min-width: 250px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 28px rgba(16, 24, 40, .14); z-index: 60; visibility: hidden; opacity: 0; transition: opacity .12s; }
+.nav-sub:hover .nav-menu, .nav-sub:focus-within .nav-menu { visibility: visible; opacity: 1; }
+.nav .nav-menu a { display: block; padding: 9px 12px; border-radius: 6px; font-size: 14px; font-weight: 500; }
+.nav .nav-menu a:hover { background: var(--brand-wash); color: var(--brand); }
+.nav-menu p { margin: 8px 12px 2px; font-size: 12px; font-weight: 700; color: var(--txt-3); }
+.drawer-panel a.sub { padding: 10px 4px 10px 18px; font-weight: 500; font-size: 14.5px; }
+
+/* ---------- Quảng cáo công ty bảo vệ ---------- */
+.spon { background: #fff; border-radius: var(--r-card); box-shadow: var(--card-sh); padding: 12px 16px 16px; }
+.wrap > .spon-wide, .spon-gap { margin: 20px 0; }
+.spon-k { display: flex; justify-content: space-between; margin: 0 0 8px; font-size: 12px; color: var(--txt-3); }
+.spon-list { display: grid; gap: 12px; }
+.spon-wide .spon-list.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.spon-wide .spon-list.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.spon-card { display: flex; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--txt); min-width: 0; }
+.spon-card:hover { border-color: var(--brand); }
+.spon-img { flex: none; width: 112px; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: var(--fill); display: flex; align-items: center; justify-content: center; }
+.spon-img img { width: 100%; height: 100%; object-fit: contain; }
+.spon-ph { color: var(--brand); }
+.spon-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--txt-2); }
+.spon-body b { font-size: 14.5px; line-height: 1.35; color: var(--txt); }
+.spon-empty { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; justify-content: center; text-align: center; min-height: 76px; padding: 12px; border: 1px dashed var(--line-2); border-radius: 8px; text-decoration: none; color: var(--txt-2); font-size: 14px; }
+.spon-empty:hover { border-color: var(--brand); color: var(--brand); }
+.pt-list { display: grid; gap: 14px; margin: 16px 0 24px; }
+.pt-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; background: #fff; border-radius: var(--r-card); box-shadow: var(--card-sh); padding: 16px; scroll-margin-top: 90px; }
+.pt-img { aspect-ratio: 16 / 10; background: var(--fill); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.pt-img img { width: 100%; height: 100%; object-fit: contain; }
+.pt-body h2 { font-size: 19px; margin: 0 0 4px; }
+.pt-title { font-weight: 600; margin: 0 0 6px; }
+.pt-desc { white-space: pre-line; color: var(--txt-2); margin: 0 0 12px; }
+.pt-act { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.pt-cta { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; background: var(--brand); color: #d5d9ec; border-radius: var(--r-card); padding: 24px; }
+.pt-cta h2 { color: #fff; font-size: 20px; margin: 0 0 4px; }
+.pt-cta p { margin: 0; }
+@media (max-width: 720px) {
+  .spon-wide .spon-list.n2, .spon-wide .spon-list.n3 { grid-template-columns: 1fr; }
+  .pt-row { grid-template-columns: 1fr; gap: 12px; }
+}
+
+/* ---------- Kết nối với chúng tôi ---------- */
+.foot-connect { margin-top: 18px; }
+.foot-connect h4 { margin-bottom: 0; }
+.foot-social { flex-wrap: wrap; }
+.foot-social span { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--brand-wash); color: var(--brand); opacity: .55; }
+.foot .foot-social a, .foot .foot-social span { background: #fff; color: #1e2a6e; }
+.foot .foot-social a:hover { background: var(--accent); color: #1e2a6e; }
+@media (min-width: 961px) { .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

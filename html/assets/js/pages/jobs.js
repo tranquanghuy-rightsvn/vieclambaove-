@@ -1,4 +1,5 @@
-import { V, $, $$, esc, icon, url, jobRow, activeJobs, pagerHtml, province, shift, target, districtBySlug, splitArea, crumbs, SITE, company } from '../core.js';
+import { sponHtml } from '../partners.js';
+import { V, $, $$, esc, icon, url, jobRow, activeJobs, pagerHtml, province, shift, target, inTarget, targetWork, districtBySlug, splitArea, crumbs, SITE, company } from '../core.js';
 import { go } from '../router.js';
 import { attachSuggest } from '../suggest.js';
 import { parseQuery, hasFilters, mergeFilters, filterHref, payLabel, matchQ } from '../smart-search.js';
@@ -17,7 +18,7 @@ function filterJobs(all, s) {
     (!s.min || j.salaryMax >= s.min) &&
     (!s.max || j.salaryMin <= s.max) &&
     (!s.ca.length || s.ca.includes(j.shift)) &&
-    (!s.mt.length || s.mt.includes(j.target)) &&
+    (!s.mt.length || s.mt.some((m) => inTarget(j, m))) &&
     (!s.cd.includes('o') || j.housing) &&
     (!s.cd.includes('an') || j.meals) &&
     (!s.gap || j.urgent) &&
@@ -61,7 +62,7 @@ export default function ({ params: [ps, ds], query }) {
 
   // Tiêu đề SEO theo bộ lọc
   const place = d ? `${d}, ${p.name}` : p ? p.name : 'toàn quốc';
-  const what = (s.mt.length === 1 ? ' ' + target(s.mt[0]).name.toLowerCase() : '') + (s.ca.length === 1 ? ', ' + shift(s.ca[0]).name.toLowerCase() : '');
+  const what = (s.mt.length === 1 ? ' ' + (target(s.mt[0])?.name || '').toLowerCase() : '') + (s.ca.length === 1 ? ', ' + shift(s.ca[0]).name.toLowerCase() : '');
   const h1 = s.gap ? `Việc bảo vệ tuyển gấp${what} tại ${place}` : `Việc làm bảo vệ${what} tại ${place}`;
   const base = d ? res : filterJobs(all, { ...s, quan: '' });
 
@@ -71,7 +72,7 @@ export default function ({ params: [ps, ds], query }) {
   if (s.luong) chips.push(['luong', PAY.find((x) => x[0] === s.luong)[1]]);
   if (s.min || s.max) chips.push(['tien', payLabel(s.min, s.max)]);
   s.ca.forEach((c) => chips.push(['ca:' + c, shift(c).name]));
-  s.mt.forEach((m) => chips.push(['mt:' + m, target(m).name]));
+  s.mt.forEach((m) => chips.push(['mt:' + m, target(m)?.name || m]));
   if (s.cd.includes('o')) chips.push(['cd:o', 'Bao ở']);
   if (s.cd.includes('an')) chips.push(['cd:an', 'Bao ăn']);
   if (s.gap) chips.push(['gap', 'Tuyển gấp']);
@@ -102,7 +103,7 @@ export default function ({ params: [ps, ds], query }) {
       <label class="lf-tog${s.gap ? ' on' : ''}"><input type="checkbox" name="gap" ${s.gap ? 'checked' : ''}>${icon('bolt', 'ico-s')}Tuyển gấp</label>
       <label class="lf-tog${s.cd.includes('o') ? ' on' : ''}"><input type="checkbox" name="o" ${s.cd.includes('o') ? 'checked' : ''}>${icon('bed', 'ico-s')}Có chỗ ở</label>
       ${sel('luong', PAY.map(([v, t]) => [v, v ? t : 'Tất cả mức lương']), s.luong, 'Mức lương')}
-      ${sel('mt', [['', 'Tất cả mục tiêu'], ...V.targets.map((x) => [x.id, x.name])], s.mt[0] || '', 'Loại mục tiêu')}
+      ${sel('mt', [['', 'Tất cả loại việc'], ...V.targets.map((x) => [x.id, x.name])], s.mt[0] || '', 'Loại việc')}
       ${sel('an', [['', 'Chế độ ăn'], ['an', 'Bao ăn']], s.cd.includes('an') ? 'an' : '', 'Chế độ ăn')}
       ${sel('sx', SORT, s.sx, 'Sắp xếp')}
       ${chips.length ? `<button class="lf-clear" type="button" data-unset="*">${icon('refresh', 'ico-s')}Xóa lọc</button>` : ''}
@@ -123,10 +124,11 @@ export default function ({ params: [ps, ds], query }) {
         <section class="seo-text">
           <h2>Làm bảo vệ ở ${esc(d || p?.name || 'các tỉnh thành')}</h2>
           ${seoIntro(p, d, base)}
-          <ul class="linkcloud">${V.targets.map((t) => `<li><a href="${url.area(s.tinh, s.quan)}?muc-tieu=${t.id}">Bảo vệ ${t.name.toLowerCase()}${p ? ' ' + p.short : ''}</a></li>`).join('')}</ul>
+          <ul class="linkcloud">${V.targets.map((t) => `<li><a href="${url.area(s.tinh, s.quan)}?muc-tieu=${t.id}">${targetWork(t)}${p ? ' ' + p.short : ''}</a></li>`).join('')}</ul>
         </section>
       </div>
       <aside class="laside">
+        ${sponHtml('viec-lam', { wide: false, max: 4 })}
         <section class="lbox">
           <h2>${p ? 'Quận, huyện tại ' + p.short : 'Việc làm theo tỉnh'}</h2>
           <ul class="lb-list">${side.map(([t, h, n, on]) => `<li><a href="${h}" class="${on ? 'on' : ''}"><span>${esc(t)}</span><em>${n}</em></a></li>`).join('')}</ul>

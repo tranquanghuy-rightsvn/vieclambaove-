@@ -1,3 +1,4 @@
+import { sponHtml } from '../partners.js';
 import { V, esc, icon, url, pay, num, crumbs, activeJobs, province, company, jobThumb, ago, SITE } from '../core.js';
 
 // Nội dung bài: file HTML riêng assets/content/tin-tuc/<slug>.html (khi dựng trang tĩnh thì đọc file, khi chuyển trang thì tải về)
@@ -39,6 +40,7 @@ export default async function ({ params: [id] }) {
         <ul>${latest.map((j) => { const c = company(j.company) || {}; return `<li><a href="${url.job(j)}"><span class="sj-logo">${jobThumb(j, c)}</span><span class="sj-body"><b>${esc(j.title)}</b><span class="sj-co">${esc(c.name || '')}</span><span class="sj-meta"><em>${pay(j)} triệu</em> · ${esc(j.district)}, ${esc(province(j.province).short)}</span></span></a></li>`; }).join('')}</ul>
         <a class="btn btn-primary btn-block" href="/viec-lam-bao-ve">Xem tất cả việc làm</a>
       </div>
+      ${sponHtml('tin-tuc', { wide: false, max: 4 })}
     </aside>
   </div>`;
   return {

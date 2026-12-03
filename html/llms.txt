@@ -6,7 +6,7 @@ Việc Làm Bảo Vệ là nền tảng đăng tin tuyển dụng độc lập, 
 
 ## Trang chính
 - [Trang chủ](https://vieclambaove.web100-vn.workers.dev/): tin bảo vệ mới nhất và tuyển gấp
-- [Việc làm bảo vệ](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve): toàn bộ 129 tin đang tuyển, lọc theo tỉnh, ca làm, mức lương
+- [Việc làm bảo vệ](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve): toàn bộ 128 tin đang tuyển, lọc theo tỉnh, ca làm, mức lương
 - [Nhà tuyển dụng](https://vieclambaove.web100-vn.workers.dev/cong-ty-tuyen-dung): danh sách công ty đang tuyển
 - [Tin tức nghề bảo vệ](https://vieclambaove.web100-vn.workers.dev/tin-tuc)
 - [Cảnh báo lừa đảo](https://vieclambaove.web100-vn.workers.dev/tin-tuc/dau-hieu-cong-ty-bao-ve-lua-dao): dấu hiệu công ty bảo vệ lừa đảo người tìm việc
@@ -37,6 +37,8 @@ Việc Làm Bảo Vệ là nền tảng đăng tin tuyển dụng độc lập, 
 - [Bảo vệ thời vụ](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-thoi-vu)
 - [Bảo vệ lớn tuổi](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-lon-tuoi)
 - [Bảo vệ sự kiện](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-su-kien)
+- [Tất cả việc quản lý](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-quan-ly)
+- [Cơ động & Giám sát](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-co-dong-giam-sat)
 
 ## Bài viết
 - [Lương bảo vệ 2026: bảng lương theo khu vực, ca trực và cách tính](https://vieclambaove.web100-vn.workers.dev/tin-tuc/bang-luong-bao-ve-2026): Lương bảo vệ 2026 theo khu vực, loại mục tiêu, ca 8 và 12 tiếng từ tin đang tuyển; lương tối thiểu vùng, phụ cấp làm đêm, làm thêm giờ và cách so sánh tin.

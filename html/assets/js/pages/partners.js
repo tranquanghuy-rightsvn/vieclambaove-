@@ -1,0 +1,33 @@
+import { esc, icon, crumbs } from '../core.js';
+import { partnersIn, PARTNER_PAGE } from '../partners.js';
+
+export default function () {
+  const list = partnersIn('trang');
+  const row = (a) => `<article class="pt-row" id="cty-${a.id}">
+    <div class="pt-img">${a.img ? `<img src="${esc(a.img)}" alt="${esc(a.name)}" loading="lazy">` : `<span class="spon-ph">${icon('shield')}</span>`}</div>
+    <div class="pt-body">
+      <h2>${esc(a.name)}</h2>
+      ${a.title ? `<p class="pt-title">${esc(a.title)}</p>` : ''}
+      ${a.desc ? `<p class="pt-desc">${esc(a.desc)}</p>` : ''}
+      <p class="pt-act">
+        ${a.phone ? `<a class="btn btn-primary btn-s" href="tel:${esc(a.phone.replace(/[^\d+]/g, ''))}">${icon('phone')}${esc(a.phone)}</a>` : ''}
+        ${a.link ? `<a class="btn btn-soft btn-s" href="${esc(a.link)}" target="_blank" rel="sponsored nofollow noopener">Xem website</a>` : ''}
+      </p>
+    </div>
+  </article>`;
+  return {
+    nav: 'partners', title: 'Quảng cáo công ty bảo vệ', canonical: PARTNER_PAGE,
+    desc: 'Giới thiệu các công ty bảo vệ, công ty dịch vụ bảo vệ. Đặt quảng cáo tại trang chủ và các trang con của Việc Làm Bảo Vệ.',
+    html: `<div class="wrap" style="padding-top:20px">
+      ${crumbs([['Trang chủ', '/'], ['Quảng cáo công ty bảo vệ', null]])}
+      <h1 class="page-h">Quảng cáo công ty bảo vệ</h1>
+      <p class="mute">Nội dung do công ty đặt quảng cáo cung cấp.</p>
+      <div class="pt-list">${list.length ? list.map(row).join('') : '<div class="empty"><h3>Chưa có công ty quảng cáo</h3><p class="mute">Công ty của bạn có thể xuất hiện đầu tiên tại đây.</p></div>'}</div>
+      <section class="pt-cta">
+        <div><h2>Đặt quảng cáo công ty bảo vệ</h2>
+        <p>Chọn vị trí đầu trang chủ, giữa trang chủ, trang việc làm, chi tiết tin, nhà tuyển dụng, tin tức hoặc video.</p></div>
+        <p class="pt-act"><a class="btn btn-gold" href="tel:0986864878">${icon('phone')}09 86 86 48 78</a><a class="btn btn-ghost" href="mailto:vieclambaove@gmail.com">${icon('send')}Gửi email</a></p>
+      </section>
+    </div>`
+  };
+}
