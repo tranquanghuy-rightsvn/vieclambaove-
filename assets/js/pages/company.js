@@ -1,12 +1,15 @@
 import { sponHtml } from '../partners.js';
+import { pageCover, pageBody, pageContact } from '../company-page.js';
 import { esc, icon, url, jobRow, activeJobs, company, crumbs, mono, SITE } from '../core.js';
 
 export default function ({ params: [id] }) {
   const c = company(id);
   if (!c) return { redirect: '/viec-lam-bao-ve' };
   const jobs = activeJobs().filter((j) => j.company === c.id);
+  const pg = c.page;
+  const badge = c.verified ? `<p><span class="verified">${icon('check')}Đã xác thực giấy phép kinh doanh dịch vụ bảo vệ</span></p>` : '';
   const html = `
-  <div class="phead"><div class="wrap">
+  ${pg ? `<div class="wrap cp-top">${crumbs([['Trang chủ', '/'], ['Công ty bảo vệ', '/viec-lam-bao-ve'], [c.short, null]])}${pageCover(c, pg, c.contact, badge)}</div>` : `<div class="phead"><div class="wrap">
     ${crumbs([['Trang chủ', '/'], ['Công ty bảo vệ', '/viec-lam-bao-ve'], [c.short, null]])}
     <div class="co-head">${mono(c, 'mono-l')}<div>
       <h1>${esc(c.name)}</h1>
@@ -14,16 +17,17 @@ export default function ({ params: [id] }) {
       ${c.aggregated ? '<br><span class="mute">Thông tin tổng hợp từ tin tuyển dụng công khai, công ty chưa có tài khoản trên Việc Làm Bảo Vệ.</span>' : ''}
       ${c.rating ? `· <span class="stars">★ ${c.rating}</span> <span class="mute">${c.reviews} đánh giá từ nhân viên</span>` : ''}</p>
     </div></div>
-  </div></div>
+  </div></div>`}
   <div class="wrap detail">
     <div>
-      ${c.about ? `<section class="d-sec" style="margin-top:8px"><h2>Giới thiệu</h2><p>${esc(c.about)}</p></section>` : ''}
+      ${pg ? pageBody(pg) : c.about ? `<section class="d-sec" style="margin-top:8px"><h2>Giới thiệu</h2><p>${esc(c.about)}</p></section>` : ''}
       <section class="d-sec">
         <div class="sec-head"><h2>Đang tuyển ${jobs.length} vị trí</h2></div>
         <div class="jlist">${jobs.length ? jobs.map(jobRow).join('') : '<div class="empty"><h3>Hiện chưa có tin tuyển</h3></div>'}</div>
       </section>
     </div>
     <aside class="aside">
+      ${pg ? pageContact(c, c.contact) : ''}
       <div class="box">
         <h3>Thông tin pháp lý</h3>
         <ul class="kv">
@@ -41,7 +45,7 @@ export default function ({ params: [id] }) {
   return {
     nav: 'jobs', html,
     title: `${c.name} - tuyển dụng bảo vệ`,
-    desc: `${c.name}: ${jobs.length} vị trí bảo vệ đang tuyển. ${c.size}, thành lập ${c.founded}.`,
-    ld: { '@context': 'https://schema.org', '@type': 'Organization', name: c.name, url: SITE + url.company(c), address: c.address, taxID: c.mst }
+    desc: pg?.tagline ? `${c.name}. ${pg.tagline} ${jobs.length ? `Đang tuyển ${jobs.length} vị trí bảo vệ.` : ''}`.trim() : `${c.name}: ${jobs.length} vị trí bảo vệ đang tuyển. ${c.size}, thành lập ${c.founded}.`,
+    ld: { '@context': 'https://schema.org', '@type': 'Organization', name: c.name, url: SITE + url.company(c), address: c.contact?.address || c.address, taxID: c.mst }
   };
 }

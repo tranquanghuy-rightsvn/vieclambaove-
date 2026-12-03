@@ -138,3 +138,10 @@ AdSense, danh sách đen, email báo việc mới.
 - `ADMIN_API_KEY` - trùng secret `ADMIN_API_KEY` của Worker (`wrangler secret put ADMIN_API_KEY`).
 - `SPREADSHEET_ID` - KHÔNG cần điền, tự tạo lần đầu.
 - Trigger: chạy tay `installTriggers()` 1 lần để cài trigger `dailyExpire` 0h-1h mỗi ngày (giờ VN).
+
+## Trang công ty bằng AI (người dùng yêu cầu, mở rộng ngoài Phase 1)
+- Nhà tuyển dụng nhập thông tin + logo → AI dựng trang → xem trước → tự bấm đăng lên `/cong-ty/<id>`.
+- Tạo lần đầu không tính lượt. Mỗi lần nhờ AI sửa tính 1 lượt, tối đa 3 (`company_pages.edits_max`). AI lỗi không trừ lượt.
+- Nâng cấp bằng nạp thẻ: làm sau (chỉ cần tăng `edits_max` cho công ty).
+- AI chỉ trả chữ theo khuôn, website tự vẽ. Máy chủ bỏ câu có con số công ty không nhập, bỏ link, chặn nội dung thu tiền người xin việc.
+- Tối đa 80 lần gọi AI/ngày cho cả website (`worker/company-page.js`). Đổi nhà cung cấp AI: chỉ sửa `worker/ai.js`.

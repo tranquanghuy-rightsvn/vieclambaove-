@@ -6,6 +6,7 @@ import {
 } from './lib.js';
 import { markDirty, getKv, categories, LIVE_SQL } from './publish.js';
 import { adminApi } from './admin.js';
+import { companyPage } from './company-page.js';
 
 const WEEK = 7 * DAY;
 const COLORS = ['#1f2a6b', '#7a5a12', '#0f6b4f', '#8b1e2d', '#2d4a8a', '#0b6b8a', '#5b3a8a', '#8a4b0b'];
@@ -342,6 +343,9 @@ async function employer(req, env, url, p) {
     await markDirty(env);
     return json({ ok: true });
   }
+
+  /* Trang riêng do AI dựng */
+  if (p === '/page' || p.startsWith('/page/')) return companyPage(req, env, co, p, m);
 
   /* Tìm ứng viên: hồ sơ nhanh của ứng viên đã đồng ý cho nhà tuyển dụng liên hệ. Mọi NTD đã đăng ký (công ty bị khoá thì không). */
   if (p === '/candidates' && m === 'GET') {
