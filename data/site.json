@@ -1553,6 +1553,22 @@
    "aggregated": true
   },
   {
+   "id": "giap-phap-so-web100",
+   "name": "Công ty TNHH Giáp pháp số WEB100",
+   "short": "Giáp pháp số WEB100",
+   "initials": "G",
+   "color": "#0f6b4f",
+   "phone": "0964074043",
+   "about": "",
+   "size": "",
+   "founded": "",
+   "rating": null,
+   "reviews": 0,
+   "mst": "",
+   "license": "",
+   "verified": false
+  },
+  {
    "id": "hoa-cuong",
    "name": "Công ty TNHH Hoa Cường",
    "short": "Hoa Cường",
@@ -3857,7 +3873,7 @@
    "height": "",
    "desc": "Nhiệm vụ kiểm soát an ninh cổng chính và tuần tra xung quanh nhà máy",
    "phone": "0908899278",
-   "views": 17,
+   "views": 18,
    "calls": 1,
    "images": [
     "/images/jobs/95-f93f912f.jpg"
@@ -6054,36 +6070,6 @@
    "postedAt": 1793664000000,
    "expiresAt": 1796342399999,
    "updatedAt": 1795494993367
-  },
-  {
-   "id": 40,
-   "title": "Nhân Viên Bảo Vệ Tòa Nhà",
-   "company": "an-ninh-thanh-an",
-   "province": "tp-hcm",
-   "district": "Tân Bình",
-   "address": "253 Hoàng Văn Thụ, Phường 2, Tân Bình",
-   "target": "toa-nha",
-   "shift": "12h",
-   "qty": 8,
-   "salaryMin": 10,
-   "salaryMax": 12,
-   "housing": false,
-   "meals": false,
-   "urgent": false,
-   "tier": "normal",
-   "age": "",
-   "height": "cao từ 1m65",
-   "desc": "Mô tả công việc:\n- Trực sảnh trước cổng tòa nhà\n- Trực và kiểm soát khu vực xuất - nhập hàng\n- Kiểm tra, sắp xếp khu vực bãi xe hầm\n- Trực khu vực kiểm soát camera\n- Theo sự phân công & sắp xếp của công ty\nYêu cầu công việc:\n- Nam, chiều cao từ 1m65 trở lên\n- Trình độ THPT, không yêu cầu kinh nghiệm\n- Ngoại hình sạch sẽ, không có hình xăm\n- Có chứng chỉ nghiệp vụ bảo vệ (nếu có)\n- Thời gian làm việc: Ca 12 tiếng (Làm việc 6 ngày/ tuần)\n- Lương thực nhận hấp dẫn: 10TR/ THÁNG\n- Phụ cấp tiền cơm: 35K/ NGÀY\n- Lương tháng 13, lễ , tết\n- Tham gia bảo hiểm tai nạn và khám sức khỏe hàng năm.\n- Nhân viên được tham gia BHXH, BHYT và hưởng đầy đủ các chế độ theo quy định của nhà nước và công ty.\n- Được nghỉ 12 ngày phép/ năm (mỗi tháng 1 ngày phép) sau khi ký hợp đồng chính thức.",
-   "phone": "",
-   "views": 0,
-   "calls": 0,
-   "images": [],
-   "source": {
-    "name": "vieclam24h.vn"
-   },
-   "postedAt": 1793491200000,
-   "expiresAt": 1796255999999,
-   "updatedAt": 1795501558410
   },
   {
    "id": 39,
