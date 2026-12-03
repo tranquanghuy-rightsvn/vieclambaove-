@@ -10,7 +10,7 @@ export async function askJson(env, system, user) {
   try {
     r = await env.AI.run(MODEL, {
       messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
-      max_completion_tokens: 8000, temperature: 0.4,
+      max_completion_tokens: 10000, temperature: 0.6,
       response_format: { type: 'json_object' },
       chat_template_kwargs: { enable_thinking: false }
     });

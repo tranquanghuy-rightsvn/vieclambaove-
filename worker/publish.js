@@ -27,14 +27,13 @@ export const publicPartner = (a) => ({
   slots: JSON.parse(a.slots || '{}'), expiresAt: a.expires_at || 0
 });
 
-const contactOf = (info) => { const { phone, email, address } = JSON.parse(info || '{}'); return { phone, email, address }; };
 export const publicCompany = (c) => ({
   id: c.id, name: c.name, short: c.short, initials: c.initials, color: c.color, logo: c.logo || undefined,
   phone: c.phone || '', about: c.about || '', size: c.size || '', founded: c.founded || '',
   rating: c.rating || null, reviews: c.reviews || 0, mst: c.mst || '', license: c.license || '', verified: !!c.verified,
   ...(c.aggregated ? { aggregated: true } : {}),
-  // Trang riêng do AI dựng đã đăng + thông tin liên hệ công ty tự nhập
-  ...(c.page_live ? { page: JSON.parse(c.page_live), contact: contactOf(c.page_info) } : {})
+  // Trang riêng do AI dựng đã đăng
+  ...(c.page_live?.includes('"v":2') ? { page: JSON.parse(c.page_live) } : {})
 });
 
 export const publicJob = (j) => ({
@@ -66,7 +65,7 @@ export async function buildData(env) {
   const t = now();
   const [cats, cos, jobs, videos, posts, partners, social] = await Promise.all([
     categories(env),
-    env.DB.prepare('SELECT c.*, g.live AS page_live, g.info AS page_info FROM companies c LEFT JOIN company_pages g ON g.company_id = c.id WHERE c.locked = 0 ORDER BY c.verified DESC, c.name').all(),
+    env.DB.prepare('SELECT c.*, g.live AS page_live FROM companies c LEFT JOIN company_pages g ON g.company_id = c.id WHERE c.locked = 0 ORDER BY c.verified DESC, c.name').all(),
     env.DB.prepare(LIVE_SQL + ' ORDER BY (j.tier = \'vip\') DESC, j.posted_at DESC, j.id DESC').bind(t).all(),
     env.DB.prepare('SELECT * FROM videos WHERE published = 1 ORDER BY created_at DESC').all(),
     env.DB.prepare(POSTS_SQL).all(),
@@ -92,7 +91,7 @@ export async function markDirty(env) {
 /* ---------- /data/site.js trực tiếp từ D1 ---------- */
 // Tăng số này mỗi khi đổi khuôn dữ liệu công khai (thêm/bớt trường, thêm mục như posts):
 // bản đã lưu từ code cũ sẽ tự dựng lại ngay lần đọc đầu tiên sau khi deploy.
-const LIVE_VERSION = 4;
+const LIVE_VERSION = 5;
 export async function buildLive(env) {
   const data = await buildData(env);
   const body = `/* Dữ liệu trực tiếp lúc ${new Date().toISOString()} - không sửa tay */
@@ -144,6 +143,8 @@ function wantedImages(data) {
   const set = new Set();
   data.jobs.forEach((j) => (j.images || []).forEach((u) => set.add(u.slice(8))));
   data.companies.forEach((c) => c.logo?.startsWith('/images/') && set.add(c.logo.slice(8)));
+  // Ảnh trong trang riêng của công ty
+  data.companies.forEach((c) => c.page && (JSON.stringify(c.page).match(/\/images\/companies\/[a-z0-9-]+\.(?:jpg|png|webp)/g) || []).forEach((u) => set.add(u.slice(8))));
   (data.partners || []).forEach((a) => a.img?.startsWith('/images/') && set.add(a.img.slice(8)));
   // Ảnh bài tin tức: ảnh đại diện + ảnh chèn trong nội dung
   (data.posts || []).forEach((p) => p.img?.startsWith('/images/') && set.add(p.img.slice(8)));

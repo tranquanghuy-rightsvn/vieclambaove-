@@ -48,7 +48,8 @@ async function liveImage(env, name) {
   // Ảnh bài viết do quản trị tải lên: phục vụ ngay (trang quản trị cần xem trước khi bài được lưu)
   const used = /^(posts|partners)\//.test(name) ? true : name.startsWith('jobs/')
     ? await env.DB.prepare(LIVE_SQL + ' AND j.images LIKE ?2').bind(now(), '%"' + name + '"%').first()
-    : await env.DB.prepare('SELECT 1 FROM companies WHERE locked = 0 AND logo = ?').bind('/images/' + name).first();
+    : await env.DB.prepare(`SELECT 1 FROM companies c LEFT JOIN company_pages g ON g.company_id = c.id
+      WHERE c.locked = 0 AND (c.logo = ?1 OR instr(g.info, ?1) OR instr(g.draft, ?1) OR instr(g.live, ?1))`).bind('/images/' + name).first();
   if (!used) return null;
   const obj = await env.FILES.get('img/' + name);
   return obj && new Response(obj.body, { headers: { 'content-type': obj.httpMetadata?.contentType || 'image/jpeg', 'cache-control': 'public, max-age=300' } });

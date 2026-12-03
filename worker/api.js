@@ -345,7 +345,7 @@ async function employer(req, env, url, p) {
   }
 
   /* Trang riêng do AI dựng */
-  if (p === '/page' || p.startsWith('/page/')) return companyPage(req, env, co, p, m);
+  if (p === '/page' || p.startsWith('/page/')) return companyPage(req, env, co, p, m, putImage);
 
   /* Tìm ứng viên: hồ sơ nhanh của ứng viên đã đồng ý cho nhà tuyển dụng liên hệ. Mọi NTD đã đăng ký (công ty bị khoá thì không). */
   if (p === '/candidates' && m === 'GET') {
