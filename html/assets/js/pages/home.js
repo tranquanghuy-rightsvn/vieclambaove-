@@ -1,8 +1,7 @@
 import { V, $, $$, esc, icon, url, mono, jobRow, activeJobs, inTarget, pagerHtml, company, province, SITE } from '../core.js';
-import { companyList, coBox } from './companies.js';
+import { companyList, topCompanies, coBox } from './companies.js';
 import { card as videoCard } from './video.js';
 import { TOPICS } from '../topics.js';
-import { sponHtml } from '../partners.js';
 import { go } from '../router.js';
 import { attachSuggest, findNear } from '../suggest.js';
 
@@ -55,7 +54,6 @@ export default function () {
   </div></section>
 
   <div class="wrap home">
-    ${sponHtml('home-top')}
     <section class="panel-box" aria-labelledby="catH">
       <div class="pb-head"><h2 id="catH">Tìm việc theo loại công việc</h2></div>
       <div class="tiles">${tiles.map(([t, h, ic, n]) => `<a class="tile" href="${h}"><span class="tile-ic">${icon(ic)}</span><b>${esc(t)}</b><small>${n} việc làm</small></a>`).join('')}</div>
@@ -86,10 +84,9 @@ export default function () {
 
     <section class="panel-box" aria-labelledby="coH">
       <div class="pb-head"><h2 id="coH">Công ty bảo vệ tuyển dụng tiêu biểu</h2>${tops.length > 18 ? `<a class="more" href="/cong-ty-tuyen-dung">Xem tất cả ${tops.length} công ty ${icon('arrow', 'ico-s')}</a>` : ''}</div>
-      <div class="cogrid">${tops.slice(0, 18).map(coBox).join('')}</div>
+      <div class="cogrid">${topCompanies(18).map(coBox).join('')}</div>
     </section>
 
-    ${sponHtml('home-mid')}
 
     <section class="trust" aria-label="Cam kết">
       <div>${icon('shield')}<b>Tin được kiểm duyệt</b><p>Mỗi tin được duyệt trước khi hiển thị. Tin thu phí đồng phục, đặt cọc bị gỡ ngay.</p></div>

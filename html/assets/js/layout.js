@@ -46,8 +46,7 @@ export function match(path) {
 export const NAV = [
   ['jobs', '/viec-lam-bao-ve', 'Việc làm'],
   ['blog', '/tin-tuc', 'Tin tức'],
-  ['video', '/video', 'Video'],
-  ['partners', PARTNER_PAGE, 'Quảng cáo']
+  ['video', '/video', 'Video']
 ];
 // Menu con của "Việc làm": nhóm việc quản lý và ca thời vụ
 const navTopic = (slug) => { const t = TOPICS.find((x) => x.slug === slug); return [topicPath(t), t.short]; };

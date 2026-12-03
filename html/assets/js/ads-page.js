@@ -1,0 +1,75 @@
+// Tài khoản nhà tuyển dụng: nạp tiền + mua vị trí "Công ty bảo vệ tuyển dụng tiêu biểu"
+import { $, $$, esc, icon, api, busy, toast, modal, closeModal } from './core.js';
+import { AD_SPOTS, adPrice, AD_DAYS_MAX, DEP_MIN, vnd } from './ads-data.js';
+import { qrSvg, vietQr } from './qr.js';
+
+const day = (ms) => new Date(ms).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+const ST = { pending: ['st-wait', 'Chờ xác nhận'], done: ['st-live', 'Đã cộng tiền'], rejected: ['st-soon', 'Không nhận được tiền'], cancelled: ['st-off', 'Đã huỷ'] };
+
+export function adsView(a) {
+  if (!a) return '<div class="empty"><h3>Không tải được dữ liệu</h3><a class="btn btn-primary" href="/trang-quan-ly-tuyen-dung/quang-cao">Thử lại</a></div>';
+  const mine = a.spots.find((s) => s.mine);
+  const wait = a.deposits.filter((d) => d.status === 'pending');
+  const spot = (pos) => {
+    const s = a.spots.find((x) => x.pos === pos);
+    return `<tr><td><b>Top ${pos}</b></td><td class="num">${vnd(adPrice(pos))}</td><td>${s ? `<span class="st-off"><b>${s.mine ? 'Công ty bạn' : esc(s.name)}</b></span><br><small class="mute">đến ${day(s.endsAt)}</small>` : '<span class="st-live"><b>Còn trống</b></span>'}</td>
+      <td><div class="acts">${s ? '' : `<button class="btn btn-primary btn-s" type="button" data-buy="${pos}" ${mine ? 'disabled' : ''}>Mua</button>`}</div></td></tr>`;
+  };
+  return `<div class="desk-title"><div><h1>Quảng cáo</h1><p>Đưa công ty lên mục "Công ty bảo vệ tuyển dụng tiêu biểu" ở trang chủ.</p></div></div>
+  <div class="ad-top">
+    <section class="formcard ad-bal"><span>Số dư</span><b>${vnd(a.balance)}</b></section>
+    <section class="formcard"><h3>Nạp tiền</h3>
+      ${a.bank ? `<form id="adDep" class="ad-dep"><label class="field"><span>Số tiền muốn nạp</span><input class="input" name="amount" inputmode="numeric" placeholder="500.000" required></label><button class="btn btn-primary" type="submit">Nạp tiền</button></form>
+      <div class="ad-quick">${[100000, 300000, 500000, 1000000].map((n) => `<button type="button" class="btn btn-quiet btn-s" data-amt="${n}">${vnd(n)}</button>`).join('')}</div>` : '<p class="mute">Chưa mở nạp tiền. Vui lòng liên hệ 09 86 86 48 78.</p>'}
+    </section>
+  </div>
+  ${a.bank ? wait.map((d) => `<section class="formcard ad-pay">
+    <div class="ad-qrbox" data-qr="${d.id}"></div>
+    <div><h3>Chuyển khoản ${vnd(d.amount)}</h3>
+      <ul class="kv"><li><span>Ngân hàng</span><b>${esc(a.bank.bank)}</b></li><li><span>Số tài khoản</span><b>${esc(a.bank.account)}</b></li><li><span>Chủ tài khoản</span><b>${esc(a.bank.holder)}</b></li><li><span>Nội dung</span><b>${esc(d.code)}</b></li></ul>
+      <p class="mute">Quét mã hoặc chuyển khoản <b>đúng nội dung ${esc(d.code)}</b>. Tiền được cộng vào số dư sau khi quản trị xác nhận.</p>
+      <button class="linkbtn" type="button" data-cancel="${d.id}">Huỷ lệnh này</button></div></section>`).join('') : ''}
+  <section class="panel"><div class="panel-h"><h2>Mua vị trí</h2>${mine ? `<span class="mute">Công ty bạn đang ở Top ${mine.pos} đến ${day(mine.endsAt)}</span>` : '<span class="mute">Chỉ mua được vị trí còn trống</span>'}</div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Vị trí</th><th class="num">Giá 1 ngày</th><th>Tình trạng</th><th></th></tr></thead><tbody>${Array.from({ length: AD_SPOTS }, (_, i) => spot(i + 1)).join('')}</tbody></table></div></section>
+  ${a.bookings.length ? `<section class="panel"><div class="panel-h"><h2>Vị trí đã mua</h2></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Vị trí</th><th>Thời gian</th><th class="num">Số tiền</th></tr></thead><tbody>${a.bookings.map((x) => `<tr><td>Top ${x.pos}</td><td>${day(x.starts_at)} đến ${day(x.ends_at)}</td><td class="num">${vnd(x.amount)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+  ${a.deposits.length ? `<section class="panel"><div class="panel-h"><h2>Lịch sử nạp tiền</h2></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mã</th><th>Ngày</th><th class="num">Số tiền</th><th>Trạng thái</th></tr></thead><tbody>${a.deposits.map((d) => `<tr><td>${esc(d.code)}</td><td>${day(d.created_at)}</td><td class="num">${vnd(d.status === 'done' ? d.received : d.amount)}</td><td><span class="${ST[d.status][0]}"><b>${ST[d.status][1]}</b></span>${d.note ? `<br><small class="mute">${esc(d.note)}</small>` : ''}</td></tr>`).join('')}</tbody></table></div></section>` : ''}`;
+}
+
+export function adsMount(root, a, reload) {
+  const post = async (btn, path, body, msg, label = 'Đang xử lý…') => {
+    const stop = busy(btn, label);
+    try { await api(path, { method: 'POST', body }); toast(msg); closeModal(); reload(); } catch (err) { stop(); toast(err.message, 'alert'); }
+  };
+  $$('[data-qr]', root).forEach((el) => {
+    const d = a.deposits.find((x) => x.id === Number(el.dataset.qr));
+    el.innerHTML = qrSvg(vietQr({ bin: a.bank.bin, account: a.bank.account, amount: d.amount, memo: d.code }));
+  });
+  const form = $('#adDep', root);
+  const read = () => Number(form.elements.amount.value.replace(/\D/g, ''));
+  form?.elements.amount.addEventListener('input', (e) => { const n = read(); e.target.value = n ? n.toLocaleString('vi-VN') : ''; });
+  $$('[data-amt]', root).forEach((b) => b.addEventListener('click', () => { form.elements.amount.value = Number(b.dataset.amt).toLocaleString('vi-VN'); }));
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (read() < DEP_MIN) { toast(`Số tiền nạp ít nhất ${vnd(DEP_MIN)}.`, 'alert'); return; }
+    post(e.submitter, '/employer/ads/deposit', { amount: read() }, 'Đã tạo lệnh nạp. Chuyển khoản theo thông tin bên dưới.');
+  });
+  $$('[data-cancel]', root).forEach((b) => b.addEventListener('click', () => post(b, `/employer/ads/deposit/${b.dataset.cancel}/cancel`, {}, 'Đã huỷ lệnh nạp.')));
+  $$('[data-buy]', root).forEach((b) => b.addEventListener('click', () => {
+    const pos = Number(b.dataset.buy), price = adPrice(pos);
+    const box = modal(`<h2>Mua vị trí Top ${pos}</h2><p>Giá ${vnd(price)} một ngày. Hiển thị ngay sau khi mua, hết hạn vị trí trống lại. Đã mua không hoàn tiền.</p>
+      <label class="field"><span>Số ngày (1 đến ${AD_DAYS_MAX})</span><input class="input" id="adDays" type="number" min="1" max="${AD_DAYS_MAX}" value="7"></label>
+      <ul class="kv"><li><span>Tổng tiền</span><b id="adSum"></b></li><li><span>Số dư</span><b>${vnd(a.balance)}</b></li></ul>
+      <p class="ad-short" id="adShort" hidden>Số dư không đủ. Vui lòng nạp thêm tiền.</p>
+      <div class="form-foot"><button class="btn btn-quiet" type="button" data-close>Huỷ</button><button class="btn btn-primary" type="button" id="adOk">${icon('check')}Mua</button></div>`);
+    const days = () => Number($('#adDays', box).value);
+    const draw = () => {
+      const ok = Number.isInteger(days()) && days() >= 1 && days() <= AD_DAYS_MAX, sum = ok ? days() * price : 0;
+      $('#adSum', box).textContent = ok ? vnd(sum) : '';
+      $('#adShort', box).hidden = !ok || sum <= a.balance;
+      $('#adOk', box).disabled = !ok || sum > a.balance;
+    };
+    $('#adDays', box).addEventListener('input', draw);
+    draw();
+    $('#adOk', box).addEventListener('click', (e) => post(e.currentTarget, '/employer/ads/buy', { pos, days: days(), total: days() * price }, `Công ty bạn đã lên Top ${pos}.`));
+  }));
+}

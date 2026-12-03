@@ -1,4 +1,3 @@
-import { sponHtml } from '../partners.js';
 import { V, $, $$, esc, icon, url, mono, activeJobs, crumbs } from '../core.js';
 
 // Danh sách tất cả nhà tuyển dụng (trang /cong-ty, link ở chân trang)
@@ -7,8 +6,26 @@ export const companyList = () => {
   return V.companies.map((c) => ({ c, n: jobs.filter((j) => j.company === c.id).length }))
     .sort((a, b) => b.c.verified - a.c.verified || b.n - a.n || a.c.name.localeCompare(b.c.name, 'vi'));
 };
-export const coBox = ({ c, n }) => `<a class="cobox" href="${url.company(c)}" data-name="${esc(c.name.toLowerCase())}">
-        ${mono(c, 'mono-l')}
+// Mục "Công ty bảo vệ tuyển dụng tiêu biểu": vị trí đã mua đứng cố định, vị trí trống lấy ngẫu nhiên.
+// Lúc dựng trang tĩnh giữ thứ tự cố định để mỗi lần dựng không đổi file.
+const inBuild = !!globalThis.process?.versions?.node;
+export function topCompanies(size) {
+  const all = companyList();
+  const paid = new Map((V.spots || []).filter((s) => s.endsAt > Date.now()).map((s) => [s.pos, all.find((x) => x.c.id === s.company)]).filter((x) => x[1]));
+  const held = new Set([...paid.values()]);
+  const rand = (list) => (inBuild ? list : list.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]));
+  const free = all.filter((x) => !held.has(x));
+  const pool = [...rand(free.filter((x) => x.n)), ...rand(free.filter((x) => !x.n))]; // công ty đang có tin tuyển được lấy trước
+  const out = [];
+  for (let pos = 1; pos <= size; pos++) {
+    const p = paid.get(pos);
+    if (p) out.push({ ...p, ad: true });
+    else if (pool.length) out.push(pool.shift());
+  }
+  return out;
+}
+export const coBox = ({ c, n, ad }) => `<a class="cobox" href="${url.company(c)}" data-name="${esc(c.name.toLowerCase())}">
+        ${ad ? '<i class="co-ad">Quảng cáo</i>' : ''}${mono(c, 'mono-l')}
         <b>${esc(c.name)}</b>
         <span>${c.verified ? `<i class="vtick">${icon('check')}</i>` : ''}${n} việc đang tuyển</span>
       </a>`;
@@ -18,7 +35,6 @@ export default function () {
   const html = `<div class="wrap" style="padding-top:20px">
     ${crumbs([['Trang chủ', '/'], ['Nhà tuyển dụng', null]])}
     <h1 class="page-h">Công ty bảo vệ, dịch vụ bảo vệ đang tuyển dụng</h1>
-    ${sponHtml('cong-ty')}
     <section class="panel-box">
       <div class="pb-head"><label class="field" style="max-width:360px;width:100%;margin:0"><span class="sr">Tìm công ty</span><input class="input" id="coQ" placeholder="Tìm tên công ty…"></label><span class="mute">${list.length} công ty</span></div>
       <div class="cogrid" id="coAll">${list.map(coBox).join('')}</div>
