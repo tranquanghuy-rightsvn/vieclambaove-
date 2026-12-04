@@ -137,7 +137,6 @@ export function footerHtml(path) {
         <ul class="foot-contact">
           <li>${icon('phone', 'ico-s')}Hotline: <a href="tel:0986864878">09 86 86 48 78</a> (8:00 - 21:00)</li>
           <li>${icon('chat', 'ico-s')}Email: <a href="mailto:vieclambaove@gmail.com">vieclambaove@gmail.com</a></li>
-          <li>${icon('pin', 'ico-s')}Tầng 5, 123 Nguyễn Văn Linh, Quận 7, TP.HCM</li>
         </ul>
         ${socialHtml()}
       </div>
