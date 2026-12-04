@@ -417,143 +417,7 @@
    "reviews": 0,
    "mst": "0302866564",
    "license": "Số 47/GXN cấp ngày 23/07/2010",
-   "verified": false,
-   "page": {
-    "v": 2,
-    "design": {
-     "color": "#222222",
-     "accent": "#ffd700",
-     "font": "sans",
-     "corner": "sharp"
-    },
-    "hero": {
-     "style": "full",
-     "kicker": "An ninh chuyên nghiệp",
-     "headline": "Giải pháp bảo vệ toàn diện cho tài sản và con người",
-     "sub": "Đơn vị tiên phong cung cấp dịch vụ an ninh uy tín tại Việt Nam từ năm 2003.",
-     "img": "/images/companies/dat-viet-anh-10c5448c.jpg"
-    },
-    "sections": [
-     {
-      "type": "text",
-      "style": "side",
-      "kicker": "Về chúng tôi",
-      "title": "Hành trình xây dựng niềm tin",
-      "lead": "Đất Việt tự hào là đơn vị có bề dày kinh nghiệm trong lĩnh vực an ninh.",
-      "paras": [
-       "Thành lập từ năm 2003, Công ty TNHH Dịch vụ Bảo vệ Đất Việt đã khẳng định vị thế thông qua sự tận tâm và chuyên nghiệp.",
-       "Chúng tôi luôn đặt uy tín, trách nhiệm và sự hài lòng của khách hàng lên vị trí ưu tiên cao nhất trong mọi hoạt động."
-      ],
-      "items": [],
-      "img": "/images/companies/dat-viet-anh-bdb7ddb2.jpg",
-      "flip": false
-     },
-     {
-      "type": "cards",
-      "style": "grid",
-      "kicker": "Dịch vụ trọng tâm",
-      "title": "Các giải pháp an ninh cung cấp",
-      "lead": "Đáp ứng đa dạng nhu cầu bảo vệ tại nhiều loại hình mục tiêu khác nhau.",
-      "paras": [],
-      "items": [
-       {
-        "icon": "building",
-        "t": "Cao ốc văn phòng",
-        "d": "Đảm bảo an ninh và trật tự tại các tòa nhà cao tầng."
-       },
-       {
-        "icon": "factory",
-        "t": "Nhà máy xí nghiệp",
-        "d": "Kiểm soát ra vào và bảo vệ tài sản sản xuất."
-       },
-       {
-        "icon": "bank",
-        "t": "Trung tâm thương mại",
-        "d": "Giám sát an toàn cho khách hàng và khu vực mua sắm."
-       },
-       {
-        "icon": "event",
-        "t": "Sự kiện và yếu nhân",
-        "d": "Bảo vệ chuyên biệt cho các chương trình và nhân vật quan trọng."
-       }
-      ]
-     },
-     {
-      "type": "steps",
-      "style": "row",
-      "kicker": "Quy trình nhân sự",
-      "title": "Tiêu chuẩn đội ngũ bảo vệ",
-      "lead": "Chúng tôi xây dựng lực lượng dựa trên sự nghiêm túc và kỹ năng thực tế.",
-      "paras": [],
-      "items": [
-       {
-        "icon": "person",
-        "t": "Tuyển chọn",
-        "d": "Nhân sự được sàng lọc kỹ lưỡng về lý lịch và sức khỏe."
-       },
-       {
-        "icon": "book",
-        "t": "Đào tạo",
-        "d": "Huấn luyện nghiệp vụ bài bản và chuyên sâu."
-       },
-       {
-        "icon": "shield",
-        "t": "Trang bị",
-        "d": "Cung cấp công cụ hỗ trợ hiện đại phục vụ công việc."
-       }
-      ]
-     },
-     {
-      "type": "checklist",
-      "style": "split",
-      "kicker": "Cam kết dịch vụ",
-      "title": "Trách nhiệm với khách hàng",
-      "lead": "Sự an tâm của quý khách là thước đo thành công của chúng tôi.",
-      "paras": [],
-      "items": [
-       {
-        "icon": "check",
-        "t": "Đảm bảo an toàn",
-        "d": "Bảo vệ tối đa cho tài sản và con người tại mục tiêu."
-       },
-       {
-        "icon": "check",
-        "t": "Bồi thường thỏa đáng",
-        "d": "Sẵn sàng chịu trách nhiệm nếu có rủi ro xảy ra."
-       }
-      ],
-      "img": "/images/companies/dat-viet-anh-49ed4fa8.jpg",
-      "flip": true
-     },
-     {
-      "type": "gallery",
-      "style": "mosaic",
-      "kicker": "Hình ảnh thực tế",
-      "title": "Hoạt động của Đất Việt",
-      "lead": "",
-      "paras": [],
-      "items": [],
-      "imgs": [
-       "/images/companies/dat-viet-anh-5b7ede85.jpg",
-       "/images/companies/dat-viet-anh-bd3e9afc.jpg"
-      ]
-     },
-     {
-      "type": "cta",
-      "style": "band",
-      "kicker": "Liên hệ ngay",
-      "title": "Sẵn sàng đồng hành cùng bạn",
-      "lead": "",
-      "paras": [
-       "Hãy để Đất Việt giúp bạn quản lý an ninh một cách chuyên nghiệp và hiệu quả nhất."
-      ],
-      "items": []
-     }
-    ],
-    "contact": {
-     "address": ""
-    }
-   }
+   "verified": false
   },
   {
    "id": "4-oranges-co-ltd",
@@ -2502,7 +2366,7 @@
    "height": "",
    "desc": "Thực hiện mở cửa đón khách lúc 10h00 và đóng cửa cuốn lúc 02h00 sáng.\nLịch sự giải thích quy định của cơ sở kinh doanh khi có khách Việt Nam đến liên hệ sử dụng dịch vụ.\nHỗ trợ sắp xếp, hướng dẫn vị trí đậu xe máy cho khách đến sử dụng dịch vụ.\nNhắc nhở khách vãng lai không quay phim, chụp hình tại khu vực kinh doanh.\nĐảm bảo an ninh, trật tự trong phạm vi khu vực được phân công.\nKiểm soát tình hình an toàn và thực hiện các biện pháp phòng cháy chữa cháy (PCCC) tại mục tiêu.\nThực hiện các công việc khác theo sự phân công của quản lý.\nCấp bậc: Nhân viên\nNgành nghề: Lao động phổ thông, An Ninh / Bảo Vệ\nNam, độ tuổi từ 19-55.Có sức khỏe tốt, nhanh nhẹn, trung thực và có tinh thần trách nhiệm.Có ý thức kỷ luật, tác phong nghiêm túc và thái độ làm việc chuyên nghiệp.Giao tiếp lịch sự, bình tĩnh và khéo léo trong quá trình hỗ trợ, hướng dẫn khách hàng.Có khả năng xử lý các tình huống phát sinh liên quan đến an ninh, trật tự.Ưu tiên ứng viên có kinh nghiệm bảo vệ, biết nghiệp vụ PCCC.Có thể làm việc theo khung giờ hoạt động của cơ sở.\nĐịa điểm: Hồ Chí Minh\nHình thức: Nhân viên chính thức\nKinh nghiệm: null Năm\nChế độ bảo hiểm, Nghỉ phép năm",
    "phone": "",
-   "views": 1,
+   "views": 2,
    "calls": 0,
    "images": [],
    "source": {
@@ -2592,7 +2456,7 @@
    "height": "",
    "desc": "Mô tả công việc:\nGiữ vệ sinh khu vực làm việc.\nGiữ xe cho khách hàng.\nLàm theo sự hướng dẫn của cấp trên.\nChào đón khách (giao tiếp lịch sự với khách hàng).\nDẫn xe cho khách hàng.\nYêu cầu công việc:\nSức khỏe tốt.\nThời gian làm việc: Ca gãy (9h- 14h, nghỉ ca, 17h- 22h), 1 tuần nghỉ 1 ngày\nTrợ cấp 2 suất cơm, phụ cấp gửi xe, thưởng Tips + Service Charge (500.000- 1.000.000 đ)\nLương 8- 9 triệu/ tháng.\nXem xét tăng lương hàng năm\nĐược cấp đồng phục miễn phí\nLiên hệ (ĐT/ Zalo): Ms. Quỳnh - 0901346534 hoặc Ms. Huyền 0909538398\nLương tháng 13\nLàm lâu dài có chế độ BHXH, 12 ngày phép/ năm, và phúc lợi (hiếu- hỉ)\nQuà, thưởng lễ tết, du lịch công ty",
    "phone": "0901346534",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -2622,7 +2486,7 @@
    "height": "",
    "desc": "Công ty CP TM Dịch Vụ Bảo Vệ Ngày & Đêm tuyển dụng Nhân viên Bảo vệ Cơ động làm việc tại khu vực TP.HCM.\nMÔ TẢ CÔNG VIỆC:\nTrực tăng cường, thay ca hoặc hỗ trợ các mục tiêu (tòa nhà, văn phòng, sự kiện...) theo sự điều động của Phòng Nghiệp Vụ.\nBáo cáo tình hình hoạt động tại các mục tiêu về cho chỉ huy/quản lý trực tiếp.\nKiểm tra, giám sát tác phong và quy trình làm việc của nhân viên tại các mục tiêu.\nPhối hợp tuần tra, hỗ trợ xử lý nhanh các tình huống, sự cố an ninh phát sinh.\nYÊU CẦU ỨNG VIÊN:\nTrung thực, kỷ luật tốt, có tinh thần trách nhiệm cao, chịu được áp lực công việc.\nCó CCCD gốc nhận việc ngay.\nƯu tiên ứng viên từng làm bảo vệ cơ động, đội trưởng hoặc bộ đội xuất ngũ (chưa có kinh nghiệm sẽ được đào tạo nghiệp vụ).\nCó xe máy cá nhân để chủ động di chuyển giữa các mục tiêu khi có điều động.\nNam, độ tuổi từ 20 - 45 tuổi, sức khỏe tốt, nhanh nhẹn, ngoại hình cân đối.\nQUYỀN LỢI ĐƯỢC HƯỞNG:\nTham gia đầy đủ BHXH theo quy định pháp luật, cơ hội thăng tiến lên Đội trưởng/Chỉ huy khu vực.\nCó nhà đội ở miễn phí 100% cho nhân viên ở xa.\nTuyển dụng trực tiếp, cấp phát đồng phục, không thu bất kỳ khoản phí nào.\nThu nhập hấp dẫn: Từ [12.000.000- 18.000.000] VNĐ/tháng (Lương cứng + Phụ cấp xăng xe + Phụ cấp cơ động/tăng ca).\nĐược ứng lương hằng ngày trong tháng thử việc đầu tiên.\nLIÊN HỆ PHỎNG VẤN:\nKhu vực làm việc: Quận Tân Bình và các quận nội thành TP.HCM.\nLiên hệ trực tiếp hoặc nhắn Zalo: *** (Mr. Đông\n- Phòng Nghiệp Vụ).",
    "phone": "",
-   "views": 1,
+   "views": 2,
    "calls": 0,
    "images": [],
    "source": {
@@ -3492,7 +3356,7 @@
    "height": "",
    "desc": "- Bảo vệ nhà máy xí nghiệp- nhà miễn phí, cơm miễn phí\n- Được tăng ca thoải mái- hổ trợ tiền ăn hằng ngày cho nhân viên mới tháng đầu tiên.",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -4242,7 +4106,7 @@
    "height": "",
    "desc": "Nhiệm vụ kiểm soát an ninh cổng chính và tuần tra xung quanh nhà máy",
    "phone": "0908899278",
-   "views": 19,
+   "views": 20,
    "calls": 1,
    "images": [
     "/images/jobs/95-f93f912f.jpg"
