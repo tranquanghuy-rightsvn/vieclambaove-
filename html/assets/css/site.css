@@ -2114,6 +2114,13 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .ap-edit { margin-bottom: 24px; } .ap-acts { display: flex; gap: 8px; }
 .ap-left { color: var(--ok); } .ap-none { color: var(--bad); }
 .ap-notes summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.ap-colors { display: grid; gap: 10px; margin: 14px 0; } .ap-colors-h .mute { margin-left: 6px; font-size: 14px; }
+.ap-color { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ap-color-on { display: flex; align-items: center; gap: 8px; min-width: 150px; cursor: pointer; }
+.ap-color input[type="color"] { width: 44px; height: 34px; padding: 2px; border: 1px solid #d5dbe5; border-radius: 6px; background: #fff; cursor: pointer; }
+.ap-sw { display: flex; gap: 6px; } .ap-sw button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #d5dbe5; cursor: pointer; padding: 0; }
+.ap-color-v { font-size: 13px; font-family: ui-monospace, monospace; }
+#apColors .form-foot { display: flex; align-items: center; gap: 12px; }
 .ap-prev { border-radius: 8px; overflow: hidden; box-shadow: 0 4px 24px rgba(20, 26, 40, .12); }
 @media (max-width: 720px) { .ap-media { grid-template-columns: minmax(0, 1fr); } }
 
