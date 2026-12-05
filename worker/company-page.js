@@ -6,6 +6,7 @@ import { markDirty, getKv, setKv } from './publish.js';
 import { askJson } from './ai.js';
 import { TEXT_MAX, TEXT_MIN, IMG_MAX, HEROES, FONTS, CORNERS, SECTIONS, ICONS } from '../assets/js/company-page-data.js';
 
+const UNLIMITED = true;     // tạm thời không giới hạn lượt sửa (vẫn đếm edits_used); đặt false để quay lại giới hạn edits_max
 const DAILY_MAX = 80;       // tổng số lần gọi AI / ngày cho cả website
 const BUSY_MS = 150000;
 const ASIDE = 'Bạn không bị trừ lượt sửa.';
@@ -13,12 +14,12 @@ const ASIDE = 'Bạn không bị trừ lượt sửa.';
 const parse = (s) => { const o = s ? JSON.parse(s) : null; return o?.v === 2 ? o : null; }; // bản cũ (khuôn 1) coi như chưa có
 function infoOf(r) {
   const o = JSON.parse(r?.info || '{}');
-  if ('text' in o || 'images' in o) return { text: o.text || '', images: o.images || [], seen: o.seen || {} };
-  return { text: Object.values(o).join('\n'), images: [], seen: {} }; // dữ liệu nhập theo từng ô trước đây
+  if ('text' in o || 'images' in o) return { text: o.text || '', images: o.images || [], seen: o.seen || {}, color: o.color || '', accent: o.accent || '' };
+  return { text: Object.values(o).join('\n'), images: [], seen: {}, color: '', accent: '' }; // dữ liệu nhập theo từng ô trước đây
 }
 const view = (r) => {
   const draft = parse(r?.draft), info = infoOf(r);
-  return { text: info.text, images: info.images, draft, live: !!parse(r?.live), changed: !!draft && r.draft !== r.live,
+  return { text: info.text, images: info.images, color: info.color, accent: info.accent, unlimited: UNLIMITED, draft, live: !!parse(r?.live), changed: !!draft && r.draft !== r.live,
     editsUsed: r?.edits_used || 0, editsMax: r?.edits_max ?? 3, notes: JSON.parse(r?.notes || '[]') };
 };
 const row = (env, id) => env.DB.prepare('SELECT * FROM company_pages WHERE company_id = ?').bind(id).first();
@@ -83,6 +84,16 @@ function hexOf(v, def, bad, to) {
   return h;
 }
 const one = (list, v) => (list.includes(v) ? v : list[0]);
+const isHex = (v) => /^#[0-9a-f]{6}$/i.test(v || '');
+// Màu chủ đạo: nền đậm, chữ trắng đọc được; màu phụ: điểm nhấn sáng trên nền đậm
+const mainColor = (v) => hexOf(v, '#1e2a6e', (l) => l > 0.13, 0);
+const accentColor = (v) => hexOf(v, '#e0a526', (l) => l < 0.3, 255);
+// Công ty tự chọn màu thì luôn dùng màu đó (đã chỉnh độ đậm nhạt cho dễ đọc)
+const pickColors = (page, info) => {
+  if (isHex(info.color)) page.design.color = mainColor(info.color);
+  if (isHex(info.accent)) page.design.accent = accentColor(info.accent);
+  return page;
+};
 
 function cleanPage(o, source, images, seen) {
   const c = cleaner(source);
@@ -97,7 +108,7 @@ function cleanPage(o, source, images, seen) {
   const d = o.design || {}, h = o.hero || {}, ct = o.contact || {};
   const page = {
     v: 2,
-    design: { color: hexOf(d.color, '#1e2a6e', (l) => l > 0.13, 0), accent: hexOf(d.accent, '#e0a526', (l) => l < 0.3, 255), font: one(FONTS, d.font), corner: one(CORNERS, d.corner) },
+    design: { color: mainColor(d.color), accent: accentColor(d.accent), font: one(FONTS, d.font), corner: one(CORNERS, d.corner) },
     hero: { style: one(HEROES, h.style), kicker: c(h.kicker, 60), headline: c(h.headline, 140), sub: c(h.sub, 320), img: photo(h.photo) },
     sections: [], contact: {}
   };
@@ -174,7 +185,7 @@ async function run(env, co, { first, note }) {
   const lock = now() + BUSY_MS;
   // Giữ chỗ: chặn bấm 2 lần cùng lúc và chặn khi hết lượt
   const got = await env.DB.prepare(`UPDATE company_pages SET busy_until = ?1 WHERE company_id = ?2 AND busy_until < ?3
-    AND ${first ? "(draft IS NULL OR json_extract(draft, '$.v') IS NOT 2)" : "json_extract(draft, '$.v') = 2 AND edits_used < edits_max"} RETURNING draft, notes`).bind(lock, co.id, now()).first();
+    AND ${first ? "(draft IS NULL OR json_extract(draft, '$.v') IS NOT 2)" : `json_extract(draft, '$.v') = 2${UNLIMITED ? '' : ' AND edits_used < edits_max'}`} RETURNING draft, notes`).bind(lock, co.id, now()).first();
   if (!got) {
     if (r.busy_until > now()) fail(409, 'AI đang dựng trang, vui lòng chờ xong rồi thử lại.');
     if (first) fail(409, 'Trang đã được tạo. Hãy dùng phần sửa trang.');
@@ -195,7 +206,10 @@ async function run(env, co, { first, note }) {
       const data = await loadImg(env, co.logo);
       if (data) content.push({ type: 'text', text: 'Logo (để chọn màu, không phải ảnh để đặt vào trang):' }, { type: 'image_url', image_url: { url: data } });
     }
-    let prompt = `TÊN CÔNG TY: ${co.name}\nSỐ ẢNH: ${info.images.length}\n${facts.join('\n')}\n\nLỜI KỂ:\n${info.text}\n`;
+    let prompt = `TÊN CÔNG TY: ${co.name}\nSỐ ẢNH: ${info.images.length}\n${facts.join('\n')}\n`;
+    const chosen = [isHex(info.color) && `màu chủ đạo (design.color) ${mainColor(info.color)}`, isHex(info.accent) && `màu phụ (design.accent) ${accentColor(info.accent)}`].filter(Boolean);
+    if (chosen.length) prompt += `\nMÀU CÔNG TY ĐÃ CHỌN (bắt buộc dùng đúng, không đổi kể cả khi yêu cầu sửa nói khác): ${chosen.join(', ')}. Chọn kiểu ảnh bìa, khối nền đậm, font, góc bo cho hợp với bộ màu này.\n`;
+    prompt += `\nLỜI KỂ:\n${info.text}\n`;
     if (!first) {
       if (notes.length) prompt += `\nYÊU CẦU ĐÃ LÀM TRƯỚC ĐÓ (trang hiện tại đã có, phải giữ, trừ khi yêu cầu mới nói khác):\n${notes.map((x) => '- ' + x.text).join('\n')}\n`;
       prompt += `\nTRANG HIỆN TẠI:\n${forAi(JSON.parse(got.draft), info.images)}\n\nYÊU CẦU SỬA:\n${note}`;
@@ -207,7 +221,7 @@ async function run(env, co, { first, note }) {
       const u = info.images[Number(p?.i) - 1];
       if (u && !seen[u]) seen[u] = { desc: str(p.desc, 150), ok: p.ok !== false };
     }
-    const page = cleanPage(out, source, info.images, seen);
+    const page = pickColors(cleanPage(out, source, info.images, seen), info);
     if (banned(JSON.stringify(page))) fail(400, 'Nội dung có dấu hiệu thu tiền hoặc giữ giấy tờ người xin việc, không được phép. Hãy sửa lại thông tin.');
     if (!first) notes.push({ text: note, at: now() });
     const done = await env.DB.prepare(`UPDATE company_pages SET draft = ?, notes = ?, info = json_set(info, '$.seen', json(?)), edits_used = edits_used + ?, busy_until = 0, updated_at = ? WHERE company_id = ? AND busy_until = ? RETURNING *`)
@@ -219,6 +233,11 @@ async function run(env, co, { first, note }) {
     throw e;
   }
 }
+
+const colorsOf = (b) => {
+  const pick = (v) => { v = String(v ?? '').trim().toLowerCase(); if (v && !isHex(v)) fail(400, 'Mã màu không hợp lệ.'); return v; };
+  return { color: pick(b.color), accent: pick(b.accent) };
+};
 
 export async function companyPage(req, env, co, p, m, putImage) {
   if (p === '/page' && m === 'GET') return json(view(await row(env, co.id)));
@@ -242,6 +261,16 @@ export async function companyPage(req, env, co, p, m, putImage) {
     if (!`${r.draft || ''}${r.live || ''}`.includes(u)) await env.FILES.delete('img/' + u.slice(8));
     return json({ ok: true, images: info.images });
   }
+  // Chọn màu chủ đạo + màu phụ (rỗng = để AI chọn). Trang đã có thì đổi màu ngay, không gọi AI, không tính lượt
+  if (p === '/page/colors') {
+    const r = await row(env, co.id), info = { ...infoOf(r), ...colorsOf(b) };
+    await saveInfo(env, co.id, info);
+    const draft = parse(r?.draft);
+    if (!draft) return json({ ok: true, ...view({ ...r, info: JSON.stringify(info) }) });
+    const done = await env.DB.prepare('UPDATE company_pages SET draft = ?, updated_at = ? WHERE company_id = ? RETURNING *')
+      .bind(JSON.stringify(pickColors(draft, info)), now(), co.id).first();
+    return json({ ok: true, ...view(done) });
+  }
   if (p === '/page/generate') {
     await rateLimit(req, 'ai-page', 20, 3600);
     const text = str(b.text, TEXT_MAX);
@@ -249,7 +278,7 @@ export async function companyPage(req, env, co, p, m, putImage) {
     noLinks({ 'Nội dung': text });
     const r = await row(env, co.id);
     if (parse(r?.draft)) fail(409, 'Trang đã được tạo. Hãy dùng phần sửa trang.');
-    await saveInfo(env, co.id, { ...infoOf(r), text });
+    await saveInfo(env, co.id, { ...infoOf(r), ...colorsOf(b), text });
     return run(env, co, { first: true });
   }
   if (p === '/page/edit') {

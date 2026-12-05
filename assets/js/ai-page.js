@@ -1,4 +1,4 @@
-// Tài khoản nhà tuyển dụng: viết tự do + tối đa 5 ảnh + logo → AI dựng trang → xem trước → nhờ sửa (có giới hạn) → đăng
+// Tài khoản nhà tuyển dụng: viết tự do + tối đa 5 ảnh + logo + màu chủ đạo/màu phụ → AI dựng trang → xem trước → nhờ sửa → đăng
 import { $, esc, icon, api, busy, toast, mono, uploadImage, hasLink } from './core.js';
 import { TEXT_MAX, TEXT_MIN, IMG_MAX } from './company-page-data.js';
 import { pageHtml, pageMount } from './company-page.js';
@@ -10,6 +10,19 @@ const media = (c) => `<div class="ap-media">
     <label class="btn btn-quiet btn-s upload ap-up">${icon('file')}Chọn logo<input type="file" id="apLogo" accept="image/jpeg,image/png,image/webp"></label></div></div>
   <div><b>Ảnh công ty</b> <span class="mute">(tối đa ${IMG_MAX} ảnh)</span><div class="imgs" id="apImgs"></div></div></div>`;
 
+// Màu chủ đạo (nền đậm, chữ trắng) và màu phụ (điểm nhấn); bỏ chọn = để AI chọn theo logo
+const MAIN = ['#1e2a6e', '#0f4c81', '#14532d', '#7f1d1d', '#3b0764', '#1f2937'];
+const ACCENT = ['#e0a526', '#f97316', '#22c55e', '#38bdf8', '#f472b6', '#facc15'];
+const colorRow = (name, label, on, val, list) => `<div class="ap-color">
+  <label class="ap-color-on"><input type="checkbox" data-on="${name}"${on ? ' checked' : ''}><b>${label}</b></label>
+  <input type="color" name="${name}" value="${esc(val)}" aria-label="${label}">
+  <span class="ap-sw">${list.map((x) => `<button type="button" data-sw="${name}" data-v="${x}" style="background:${x}" aria-label="${x}"></button>`).join('')}</span>
+  <span class="mute ap-color-v">${on ? esc(val) : 'AI tự chọn'}</span></div>`;
+const colors = (pg) => `<div class="ap-colors"><div class="ap-colors-h"><b>Màu trang</b> <span class="mute">Tích chọn để tự đặt màu, bỏ tích thì AI chọn theo logo</span></div>
+  ${colorRow('color', 'Màu chủ đạo', !!pg.color, pg.color || pg.draft?.design.color || MAIN[0], MAIN)}
+  ${colorRow('accent', 'Màu phụ', !!pg.accent, pg.accent || pg.draft?.design.accent || ACCENT[0], ACCENT)}</div>`;
+const colorVals = (form) => Object.fromEntries(['color', 'accent'].map((n) => [n, $(`[data-on="${n}"]`, form).checked ? form.elements[n].value : '']));
+
 export function aiPageView(c, pg) {
   if (!pg) return '<div class="empty"><h3>Không tải được trang công ty</h3><a class="btn btn-primary" href="/trang-quan-ly-tuyen-dung/trang-cong-ty">Thử lại</a></div>';
   const link = '/cong-ty/' + esc(c.id);
@@ -18,15 +31,18 @@ export function aiPageView(c, pg) {
     <label class="field"><span>Kể về công ty của bạn</span><textarea class="textarea ap-text" name="text" rows="12" maxlength="${TEXT_MAX}" placeholder="Viết thoải mái, không cần trau chuốt, hoặc dán bài giới thiệu có sẵn. Ví dụ: công ty làm gì, lập năm nào, bao nhiêu người, bảo vệ ở đâu, có gì tốt, chế độ cho anh em ra sao, số điện thoại, địa chỉ...">${esc(pg.text)}</textarea></label>
     <p class="mute ap-note">Càng nhiều thông tin, trang càng đẹp. Không chèn đường link.</p>
     ${media(c)}
+    ${colors(pg)}
     <div class="form-foot"><button class="btn btn-primary btn-l" type="submit">${icon('bolt')}Tạo trang bằng AI</button></div>
   </form>`;
-  const left = Math.max(0, pg.editsMax - pg.editsUsed);
+  const left = pg.unlimited ? Infinity : Math.max(0, pg.editsMax - pg.editsUsed);
   return `<div class="desk-title"><div><h1>Trang công ty bằng AI</h1><p>${pg.live ? `Đang hiển thị tại <a href="${link}">${link}</a>.${pg.changed ? ' Bản bên dưới chưa được đăng.' : ''}` : 'Xem bản bên dưới, vừa ý thì bấm Đăng trang.'}</p></div>
     <div class="ap-acts">${pg.live ? '<button class="btn btn-quiet" id="apOff">Gỡ trang</button>' : ''}${pg.changed ? `<button class="btn btn-primary" id="apPub">${icon('check')}${pg.live ? 'Đăng bản mới' : 'Đăng trang'}</button>` : ''}</div></div>
+  <form class="formcard ap-edit" id="apColors">${colors(pg)}
+    <div class="form-foot"><button class="btn btn-quiet" type="submit">${icon('check')}Áp dụng màu</button><span class="mute">Đổi màu ngay, không cần AI${pg.unlimited ? '' : ', không tính lượt'}.</span></div></form>
   <section class="formcard ap-edit">
-    <div class="panel-h"><h3>Sửa trang bằng AI</h3><b class="${left ? 'ap-left' : 'ap-left ap-none'}">Còn ${left}/${pg.editsMax} lượt sửa</b></div>
-    ${left ? `<form id="apEdit"><label class="field"><span>Bổ sung thông tin hoặc ghi điều muốn sửa</span><textarea class="textarea" name="note" rows="4" maxlength="2000" placeholder="Ví dụ: đổi sang màu xanh lá, đưa phần chế độ lên trên, thêm chi nhánh Đồng Nai, dùng ảnh đội cơ động làm ảnh bìa"></textarea></label>
-      ${media(c)}<div class="form-foot"><button class="btn btn-primary" type="submit">${icon('bolt')}Sửa bằng AI (tính 1 lượt)</button></div></form>`
+    <div class="panel-h"><h3>Sửa trang bằng AI</h3><b class="${left ? 'ap-left' : 'ap-left ap-none'}">${pg.unlimited ? 'Không giới hạn lượt sửa' : `Còn ${left}/${pg.editsMax} lượt sửa`}</b></div>
+    ${left ? `<form id="apEdit"><label class="field"><span>Bổ sung thông tin hoặc ghi điều muốn sửa</span><textarea class="textarea" name="note" rows="4" maxlength="2000" placeholder="Ví dụ: đưa phần chế độ lên trên, thêm chi nhánh Đồng Nai, dùng ảnh đội cơ động làm ảnh bìa, đổi kiểu chữ trang trọng hơn"></textarea></label>
+      ${media(c)}<div class="form-foot"><button class="btn btn-primary" type="submit">${icon('bolt')}${pg.unlimited ? 'Sửa bằng AI' : 'Sửa bằng AI (tính 1 lượt)'}</button></div></form>`
     : `<div class="notice notice-warn">${icon('alert')}<p>Công ty đã dùng hết lượt sửa miễn phí. Tính năng nạp thẻ để sửa thêm sẽ có sau. Bạn vẫn đăng hoặc gỡ trang bình thường.</p></div>`}
     ${pg.notes.length ? `<details class="ap-notes"><summary>Các lần đã sửa</summary><ol>${pg.notes.map((n) => `<li>${esc(n.text)}</li>`).join('')}</ol></details>` : ''}
   </section>
@@ -44,6 +60,30 @@ function waiting(btn) {
 export function aiPageMount(root, c, pg, reload) {
   let list = pg.images;
   pageMount(root);
+  // Ô màu: chọn màu hoặc bấm ô mẫu thì tự tích; bỏ tích = AI chọn
+  for (const f of root.querySelectorAll('.ap-colors')) {
+    const show = (n) => { const on = $(`[data-on="${n}"]`, f).checked; $(`[name="${n}"]`, f).closest('.ap-color').querySelector('.ap-color-v').textContent = on ? $(`[name="${n}"]`, f).value : 'AI tự chọn'; };
+    f.addEventListener('input', (e) => { if (e.target.type === 'color') $(`[data-on="${e.target.name}"]`, f).checked = true; show(e.target.name || e.target.dataset.on); });
+    f.addEventListener('change', (e) => { if (e.target.dataset.on) show(e.target.dataset.on); });
+    f.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-sw]');
+      if (!b) return;
+      $(`[name="${b.dataset.sw}"]`, f).value = b.dataset.v;
+      $(`[data-on="${b.dataset.sw}"]`, f).checked = true;
+      show(b.dataset.sw);
+    });
+  }
+  $('#apColors', root)?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const want = colorVals(e.target);
+    const stop = busy(e.submitter, 'Đang đổi màu…');
+    try {
+      const r = await api('/employer/page/colors', { method: 'POST', body: want });
+      const fixed = (want.color && r.draft.design.color !== want.color) || (want.accent && r.draft.design.accent !== want.accent);
+      toast(fixed ? 'Đã đổi màu. Màu được chỉnh đậm nhạt một chút để chữ trên trang dễ đọc.' : 'Đã đổi màu. Xem lại rồi bấm Đăng bản mới.');
+      reload();
+    } catch (err) { stop(); toast(err.message, 'alert'); }
+  });
   const box = $('#apImgs', root);
   const draw = () => {
     box.innerHTML = imgs(list);
@@ -78,7 +118,7 @@ export function aiPageMount(root, c, pg, reload) {
     if (text.length < TEXT_MIN) { toast('Hãy kể thêm vài câu về công ty để AI có thông tin viết trang.', 'alert'); return; }
     if (hasLink(text)) { toast('Nội dung không được chứa đường link.', 'alert'); return; }
     const stop = waiting(e.submitter);
-    try { await api('/employer/page/generate', { method: 'POST', body: { text } }); stop(); toast('Trang đã xong. Xem lại rồi bấm Đăng trang.'); reload(); } catch (err) { stop(); toast(err.message, 'alert'); }
+    try { await api('/employer/page/generate', { method: 'POST', body: { text, ...colorVals(e.target) } }); stop(); toast('Trang đã xong. Xem lại rồi bấm Đăng trang.'); reload(); } catch (err) { stop(); toast(err.message, 'alert'); }
   });
   $('#apEdit', root)?.addEventListener('submit', async (e) => {
     e.preventDefault();
