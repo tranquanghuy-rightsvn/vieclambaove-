@@ -23,8 +23,10 @@ export const categories = async (env) => ({
 // Vị trí quảng cáo công ty bảo vệ. 'trang' = trang con /quang-cao-cong-ty-bao-ve (mọi quảng cáo đều có mặt)
 export const SLOTS = ['trang', 'tin-tuc', 'video'];
 export const SOCIALS = ['facebook', 'tiktok', 'zalo', 'instagram', 'youtube', 'linkedin'];
+// Quảng cáo NTD tự mua (company_id): tên, logo, SĐT theo công ty hiện tại; không nhập link thì dẫn về trang công ty
 export const publicPartner = (a) => ({
-  id: a.id, name: a.name, title: a.title, desc: a.descr, img: a.image, link: a.link, phone: a.phone,
+  id: a.id, name: a.co_name || a.name, title: a.title, desc: a.descr, img: a.image || a.co_logo || '', link: a.link || (a.company_id ? '/cong-ty/' + a.company_id : ''), phone: a.phone || a.co_phone || '',
+  ...(a.company_id ? { company: a.company_id } : {}),
   slots: JSON.parse(a.slots || '{}'), expiresAt: a.expires_at || 0
 });
 
@@ -70,7 +72,8 @@ export async function buildData(env) {
     env.DB.prepare(LIVE_SQL + ' ORDER BY (j.tier = \'vip\') DESC, j.posted_at DESC, j.id DESC').bind(t).all(),
     env.DB.prepare('SELECT * FROM videos WHERE published = 1 ORDER BY created_at DESC').all(),
     env.DB.prepare(POSTS_SQL).all(),
-    env.DB.prepare('SELECT * FROM partners WHERE published = 1 AND (expires_at = 0 OR expires_at > ?) ORDER BY id').bind(t).all(),
+    env.DB.prepare(`SELECT a.*, c.name AS co_name, c.logo AS co_logo, c.phone AS co_phone FROM partners a LEFT JOIN companies c ON c.id = a.company_id
+      WHERE a.published = 1 AND (a.expires_at = 0 OR a.expires_at > ?) AND (a.company_id = '' OR c.locked = 0) ORDER BY a.id`).bind(t).all(),
     getKv(env, 'social', {}),
     publicSpots(env)
   ]);
