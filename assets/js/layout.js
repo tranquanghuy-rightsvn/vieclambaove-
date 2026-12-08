@@ -2,7 +2,7 @@
 // bảng tuyến, đầu trang, chân trang, tiêu đề trang. Sửa ở đây thì cả hai cùng đổi.
 import { icon, esc, user, store } from './core.js';
 import { PARTNER_PAGE } from './partners.js';
-import { TOPICS, topicPages, topicPath } from './topics.js';
+import { TOPICS, hotTopicPages, topicPath } from './topics.js';
 
 export const SITE_NAME = 'Việc Làm Bảo Vệ';
 export const DEFAULT_TITLE = 'Việc làm bảo vệ - Chuyên trang tuyển dụng bảo vệ uy tín toàn quốc';
@@ -164,7 +164,7 @@ export function footerHtml(path) {
       </ul></div>
       <div><h4>Việc làm theo tỉnh</h4><ul>${V.provinces.map((p) => `<li><a href="/viec-lam-bao-ve/${p.slug}">Bảo vệ ${p.short}</a></li>`).join('')}</ul></div>
     </div>
-    <div class="foot-tags"><h4>Tìm kiếm nhiều</h4><p>${topicPages().map((x) => `<a href="${topicPath(x.t, x.pv)}">${esc(x.t.short + (x.pv ? ' ' + x.pv.short : ''))}</a>`).join('')}</p></div>
+    <div class="foot-tags"><h4>Tìm kiếm nhiều</h4><p>${hotTopicPages().map((x) => `<a href="${topicPath(x.t, x.pv)}">${esc(x.t.short + (x.pv ? ' ' + x.pv.short : ''))}</a>`).join('')}</p></div>
     <div class="foot-base">
       <p class="foot-copy">© 2026 vieclambaove.vn - Chuyên trang tuyển dụng bảo vệ, vệ sĩ. Bảo lưu mọi quyền.</p>
     </div>
