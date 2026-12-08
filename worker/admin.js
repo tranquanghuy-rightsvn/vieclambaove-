@@ -3,6 +3,7 @@
 import { fail, json, now, DAY, MAX_LIFE, body, str, sha256, slugify, hasLink, normPhone } from './lib.js';
 import { createCompany, putImage, IMG_TYPES } from './api.js';
 import { adminAds } from './ads.js';
+import { aiKeyStatus, saveAiKey } from './ai.js';
 import { markDirty, getKv, setKv, categories, publish, publishStatus, buildData, SLOTS, SOCIALS } from './publish.js';
 import { crawl, statsText, logoFromPage, isOrg } from './crawl.js';
 
@@ -292,6 +293,9 @@ async function adminRoute(req, env, url, p) {
   }
 
   /* ---------- Danh mục + cấu hình ---------- */
+  // Khoá AI Claude (trang công ty bằng AI): GAS chỉ nhận lại bản che, không bao giờ trả khoá đầy đủ
+  if (p === '/ai-key' && m === 'GET') return json({ ok: true, ...(await aiKeyStatus(env)) });
+  if (p === '/ai-key' && m === 'PUT') { const b = await body(req); return json({ ok: true, ...(await saveAiKey(env, b.key, b.by)) }); }
   if (p === '/settings' && m === 'GET') return json({ ...(await categories(env)), approveMode: await getKv(env, 'approve_mode', 'auto'), social: await getKv(env, 'social', {}) });
   if (p === '/settings' && m === 'PUT') {
     const b = await body(req);
