@@ -1976,6 +1976,10 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .pt-cta { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; background: var(--brand); color: #d5d9ec; border-radius: var(--r-card); padding: 24px; }
 .pt-cta h2 { color: #fff; font-size: 20px; margin: 0 0 4px; }
 .pt-cta p { margin: 0; }
+.pt-cta > div:first-child { flex: 1 1 520px; }
+.pt-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.pt-shots img { display: block; width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 720px) { .pt-shots { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) {
   .spon-wide .spon-list.n2, .spon-wide .spon-list.n3 { grid-template-columns: 1fr; }
   .pt-row { grid-template-columns: 1fr; gap: 12px; }
@@ -2164,5 +2168,12 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .ad-qr { width: 100%; display: block; }
 .ad-short { color: var(--bad); }
 .pad-form { padding: 0 0 16px; max-width: 720px; }
+.ad-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 16px; }
+.ad-shots-1 { grid-template-columns: minmax(0, 760px); }
+.ad-shot { margin: 0; background: #fff; border: 1px solid var(--line-2, #e4e7ec); border-radius: 10px; overflow: hidden; }
+.ad-shot img { display: block; width: 100%; height: auto; }
+.ad-shot figcaption { padding: 10px 12px; font-size: 13.5px; color: var(--txt-2); line-height: 1.45; }
+.ad-shots-note { margin: -4px 0 16px; font-size: 13.5px; }
+@media (max-width: 720px) { .ad-shots { grid-template-columns: minmax(0, 1fr); } }
 .pad-h { margin: 20px 0 8px; font-size: 16px; }
 @media (max-width: 720px) { .ad-top, .ad-pay { grid-template-columns: minmax(0, 1fr); } .ad-qrbox { max-width: 240px; } }
