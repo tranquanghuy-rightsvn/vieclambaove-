@@ -47,7 +47,7 @@ export default function ({ params: [id] }) {
     <div class="box box-ink">
       <div class="apply-pay">${pay(j)} triệu<small>mỗi tháng · ${esc(sh.name.toLowerCase())}</small></div>
       <div class="apply-btns">
-        <button class="btn btn-quick btn-l btn-block apply-main" type="button" data-apply="${j.id}">${icon('bolt')}Ứng tuyển ngay</button>
+        <button class="btn btn-gold btn-l btn-block apply-main" type="button" data-apply="${j.id}">${icon('bolt')}Ứng tuyển ngay</button>
         ${digits ? `<a class="btn btn-call btn-block" href="${tel}" ${trk('call')}>${icon('phone')}Gọi ${esc(phone)}</a>` : ''}
         ${digits ? `<a class="btn btn-zalo btn-block" href="${zalo}" target="_blank" rel="noopener" ${trk('zalo')}>${icon('chat')}Nhắn Zalo</a>` : ''}
         <button class="btn btn-quiet btn-block" type="button" data-save="${j.id}" data-label aria-pressed="${isSaved(j.id)}">${icon('bookmark')} ${isSaved(j.id) ? 'Đã lưu' : 'Lưu tin'}</button>
@@ -118,7 +118,7 @@ export default function ({ params: [id] }) {
       </div>
     </aside>
   </div>
-  ${off ? '' : `<div class="mbar">${digits ? `<a class="btn btn-call" href="${tel}" ${trk('call')}>${icon('phone')}Gọi</a><a class="btn btn-zalo" href="${zalo}" target="_blank" rel="noopener" ${trk('zalo')}>Zalo</a>` : ''}<button class="btn btn-primary" type="button" data-apply="${j.id}">Ứng tuyển</button></div>`}`;
+  ${off ? '' : `<div class="mbar">${digits ? `<a class="btn btn-call" href="${tel}" ${trk('call')}>${icon('phone')}Gọi</a><a class="btn btn-zalo" href="${zalo}" target="_blank" rel="noopener" ${trk('zalo')}>Zalo</a>` : ''}<button class="btn btn-gold" type="button" data-apply="${j.id}">Ứng tuyển</button></div>`}`;
 
   // Đếm lượt xem: mỗi tin 1 lần trong một phiên trình duyệt
   const mount = () => {

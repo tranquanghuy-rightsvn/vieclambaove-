@@ -255,6 +255,17 @@ export function jobCard(j) {
   </article>`;
 }
 
+/* SĐT + Zalo của tin, chỉ khi NTD chọn hiện ở nút "Ứng tuyển nhanh" (không áp dụng tin tổng hợp) */
+export function quickPhone(j, c = company(j.company)) {
+  if (!j.quickContact || j.source) return "";
+  return (j.phone || c?.phone || "").replace(/\D/g, "");
+}
+function quickLinks(j, c, cls) {
+  const d = quickPhone(j, c);
+  if (!d) return "";
+  return `<span class="${cls}"><a class="btn btn-call btn-s" href="tel:${d}" data-track="call" data-job="${j.id}" title="Gọi ${d}">${icon("phone", "ico-s")}<span>Gọi</span></a><a class="btn btn-zalo btn-s" href="https://zalo.me/${d}" target="_blank" rel="noopener" data-track="zalo" data-job="${j.id}" title="Nhắn Zalo ${d}">Zalo</a></span>`;
+}
+
 /* Dòng tin dạng danh sách (trang việc làm, công ty) */
 export function jobRow(j) {
   const { c, p, off, tags, tick, save, left } = jobBits(j);
@@ -277,7 +288,8 @@ export function jobRow(j) {
       </p>
     </div>
     <div class="jr-act">
-      ${off ? "" : `<button class="btn btn-primary jr-apply" type="button" data-apply="${j.id}">${icon("bolt")}Ứng tuyển nhanh</button>`}
+      ${off ? "" : `<button class="btn btn-gold jr-apply" type="button" data-apply="${j.id}">${icon("bolt")}Ứng tuyển nhanh</button>`}
+      ${off ? "" : quickLinks(j, c, "jr-contact")}
       ${save}
     </div>
   </article>`;
@@ -319,7 +331,9 @@ export function applyJob(id) {
   const u = user();
   const p = store.get('profile', {});
   const me = u?.role === 'candidate';
+  const qp = quickPhone(j);
   const box = modal(`<h2>Ứng tuyển nhanh</h2><p>${esc(j.title)}</p>
+    ${qp ? `<div class="apply-direct"><span>Liên hệ ngay nhà tuyển dụng</span><p><a class="btn btn-call" href="tel:${qp}" data-track="call" data-job="${j.id}">${icon('phone')}Gọi ${esc(qp.replace(/(\d{4})(\d{3})(\d+)/, '$1 $2 $3'))}</a><a class="btn btn-zalo" href="https://zalo.me/${qp}" target="_blank" rel="noopener" data-track="zalo" data-job="${j.id}">${icon('chat')}Nhắn Zalo</a></p><small>Hoặc để lại thông tin, nhà tuyển dụng sẽ gọi lại cho bạn:</small></div>` : ''}
     <form class="stack" id="applyForm">
       <label class="field"><span>Họ và tên</span><input class="input" name="name" required autocomplete="name" value="${esc(p.name || (me ? u.name : '') || '')}"></label>
       <label class="field"><span>Số điện thoại / Zalo</span><input class="input" name="phone" required inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" value="${esc(me ? u.phone : p.phone || '')}" ${me ? 'readonly' : ''}></label>
@@ -328,7 +342,7 @@ export function applyJob(id) {
         <label class="field"><span>Chiều cao</span><input class="input" name="height" placeholder="1m68" value="${esc(p.height || '')}"></label>
       </div>
       <p class="mute" style="margin:0;font-size:14px">Nhà tuyển dụng sẽ gọi lại cho bạn. Không công ty nào được thu phí khi nhận hồ sơ.</p>
-      <button class="btn btn-primary btn-l" type="submit">Gửi hồ sơ</button>
+      <button class="btn btn-gold btn-l" type="submit">Gửi hồ sơ</button>
     </form>`);
   box.querySelector('#applyForm').addEventListener('submit', async (e) => {
     e.preventDefault();

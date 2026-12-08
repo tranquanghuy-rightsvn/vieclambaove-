@@ -1580,9 +1580,18 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .jr-act { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 12px; position: relative; z-index: 2; }
 .jr-apply { min-height: 40px; padding: 0 16px; font-size: 14px; gap: 6px; }
 .jr-apply .ico { width: 15px; height: 15px; }
+.jr-contact { display: flex; gap: 6px; }
+.jr-contact .btn { min-height: 32px; padding: 0 10px; font-size: 13px; gap: 4px; }
+.jr-contact .ico { width: 14px; height: 14px; }
+.apply-direct { margin: 4px 0 14px; padding: 12px 14px; border-radius: 10px; background: #f6f8fb; }
+.apply-direct > span { display: block; font-weight: 700; margin-bottom: 8px; }
+.apply-direct p { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.apply-direct .btn { gap: 6px; flex: 1 1 140px; }
+.apply-direct small { color: var(--txt-3); }
 .jrow.is-off .jr-act { justify-content: flex-start; }
 @media (max-width: 720px) {
   .jr-act { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 8px; }
+  .jr-contact .btn { min-height: 42px; padding: 0 12px; }
   .jrow h3 { padding-right: 0; }
   .jr-apply { flex: 1; min-height: 42px; }
   .jr-act .savebtn { width: 42px; height: 42px; border: 1px solid var(--line-2); border-radius: 8px; }

@@ -480,7 +480,7 @@ const companyForOwner = (c) => ({
 
 const ownJob = (j) => ({
   id: j.id, title: j.title, province: j.province, district: j.district, address: j.address, target: j.target, shift: j.shift,
-  qty: j.qty, salaryMin: j.salary_min, salaryMax: j.salary_max, housing: !!j.housing, meals: !!j.meals, urgent: !!j.urgent,
+  qty: j.qty, salaryMin: j.salary_min, salaryMax: j.salary_max, housing: !!j.housing, meals: !!j.meals, urgent: !!j.urgent, quickContact: !!j.quick_contact,
   age: j.age, height: j.height, desc: j.descr, phone: j.contact_phone, status: j.status, risks: JSON.parse(j.risks || '[]'),
   images: JSON.parse(j.images || '[]').map((x) => '/images/' + x),
   rejectReason: j.reject_reason || '', weeks: j.weeks, views: j.views, calls: j.calls, zalos: j.zalos,
@@ -495,7 +495,7 @@ async function saveJob(env, req, co, old) {
     title: str(b.title, 150), province: str(b.province, 40), district: str(b.district, 80), address: str(b.address, 200),
     target: str(b.target, 40), shift: str(b.shift, 40), qty: Math.min(999, Math.max(1, Number(b.qty) || 1)),
     salary_min: Number(b.salaryMin), salary_max: Number(b.salaryMax) || Number(b.salaryMin),
-    housing: b.housing ? 1 : 0, meals: b.meals ? 1 : 0, urgent: b.urgent ? 1 : 0,
+    housing: b.housing ? 1 : 0, meals: b.meals ? 1 : 0, urgent: b.urgent ? 1 : 0, quick_contact: b.quickContact ? 1 : 0,
     age: str(b.age, 60), height: str(b.height, 60), descr: str(b.desc, 5000), contact_phone: str(b.phone, 20),
     weeks: Math.min(4, Math.max(1, Number(b.weeks) || 4))
   };
