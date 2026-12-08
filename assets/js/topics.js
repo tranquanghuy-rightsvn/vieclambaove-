@@ -1,5 +1,6 @@
 // Trang riêng cho các tìm kiếm phổ biến: /viec-lam-bao-ve-<chủ đề> và /viec-lam-bao-ve-<chủ đề>-<tỉnh>
-import { V, activeJobs, company, inTarget, isManager } from './core.js';
+import { V, activeJobs, company, jobRole, jobGroup } from './core.js';
+import { JOB_GROUPS } from './structure.js';
 
 const has = (j, ...words) => { const t = `${j.title} ${j.desc || ''}`.toLowerCase(); return words.some((w) => t.includes(w)); };
 
@@ -38,17 +39,22 @@ export const TOPICS = [
     intro: 'Các việc bảo vệ nhận người từ 50 tuổi trở lên: thường là bảo vệ tòa nhà, chung cư, giữ xe, trường học, công việc nhẹ và ổn định. Hãy hỏi rõ yêu cầu sức khỏe khi nhận việc.' },
   { slug: 'su-kien', name: 'bảo vệ sự kiện', short: 'Bảo vệ sự kiện', test: (j) => j.target === 'su-kien' || has(j, 'sự kiện'),
     intro: 'Bảo vệ sự kiện làm theo buổi hoặc theo ngày tại hội chợ, triển lãm, ca nhạc. Phù hợp người muốn làm thêm cuối tuần, thường trả lương theo ngày.' },
-  { slug: 'quan-ly', name: 'quản lý ngành bảo vệ', short: 'Tất cả việc quản lý', always: true, test: isManager,
-    intro: 'Các vị trí quản lý trong ngành bảo vệ: đội trưởng, cơ động, giám sát, trưởng phòng nghiệp vụ, quản lý nhân sự.' },
-  { slug: 'co-dong-giam-sat', name: 'cơ động, giám sát bảo vệ', short: 'Cơ động & Giám sát', always: true, test: (j) => inTarget(j, 'co-dong-giam-sat'),
-    intro: 'Cơ động, giám sát kiểm tra các mục tiêu, hỗ trợ xử lý sự cố và nhắc nhở đội bảo vệ làm đúng quy trình.' },
-  { slug: 'truong-phong-nghiep-vu', name: 'trưởng phòng nghiệp vụ bảo vệ', short: 'Trưởng phòng nghiệp vụ', always: true, test: (j) => inTarget(j, 'truong-phong-nghiep-vu'),
-    intro: 'Trưởng phòng nghiệp vụ lập phương án bảo vệ, tổ chức đào tạo và quản lý chất lượng tại các mục tiêu.' },
-  { slug: 'quan-ly-nhan-su', name: 'quản lý nhân sự ngành bảo vệ', short: 'Quản lý nhân sự', always: true, test: (j) => inTarget(j, 'quan-ly-nhan-su'),
-    intro: 'Quản lý nhân sự phụ trách tuyển dụng, hồ sơ, chấm công và chế độ cho nhân viên bảo vệ.' },
   { slug: 've-si', name: 'vệ sĩ', short: 'Vệ sĩ', test: (j) => j.target === 've-si' || has(j, 'vệ sĩ'),
     intro: 'Vệ sĩ bảo vệ yếu nhân, áp tải hàng hóa, đòi hỏi thể lực tốt, có võ thuật và kỹ năng xử lý tình huống. Lương cao hơn bảo vệ mục tiêu thông thường.' }
 ];
+
+// Trang theo sơ đồ website: mỗi nhóm việc làm và mỗi vị trí có trang riêng (luôn có trang, kể cả khi chưa có tin)
+JOB_GROUPS.forEach((g) => {
+  TOPICS.push({ slug: g.slug, name: g.topic, short: g.id === 'bao-ve' ? 'Tất cả việc bảo vệ' : 'Tất cả ' + g.name.toLowerCase().replace(/^việc làm /, 'việc '), always: true, group: g.id, test: (j) => jobGroup(j) === g.id,
+    intro: '' });
+  g.roles.forEach((r) => {
+    const old = TOPICS.find((t) => t.slug === r.id); // "thoi-vu" đã có: giữ trang cũ, nhận thêm tin chọn vị trí này
+    if (old) { const t0 = old.test; Object.assign(old, { always: true, group: g.id, role: r.id, test: (j) => jobRole(j) === r.id || t0(j) }); return; }
+    TOPICS.push({ slug: r.id, name: r.topic, short: r.short || r.name, always: true, group: g.id, role: r.id, test: (j) => jobRole(j) === r.id, intro: '' });
+  });
+});
+// Trang cũ đã đổi tên theo sơ đồ mới
+export const TOPIC_MOVED = { 'co-dong-giam-sat': 'giam-sat-khu-vuc', 'truong-phong-nghiep-vu': 'quan-ly-nghiep-vu' };
 
 const MIN_JOBS = 2; // trang tỉnh + chủ đề chỉ dựng tĩnh khi có từ 2 tin
 export const topicPath = (t, pv) => `/viec-lam-bao-ve-${t.slug}${pv ? '-' + pv.slug : ''}`;

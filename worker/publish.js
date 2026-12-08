@@ -45,6 +45,7 @@ export const publicJob = (j) => ({
   housing: !!j.housing, meals: !!j.meals, urgent: !!j.urgent, tier: j.tier, age: j.age, height: j.height,
   desc: j.descr || '', phone: j.contact_phone || '', views: j.views, calls: j.calls,
   images: JSON.parse(j.images || '[]').map((x) => '/images/' + x),
+  ...(j.role ? { role: j.role } : {}), // vị trí tuyển dụng (trống: website tự xếp theo tiêu đề)
   ...(j.quick_contact ? { quickContact: true } : {}), // NTD cho hiện SĐT + Zalo ngay ở nút "Ứng tuyển nhanh"
   ...(j.source_url ? { source: { name: j.source_name || '' } } : {}), // không công khai link tin gốc (không đặt link ra trang ngoài)
   postedAt: j.posted_at, expiresAt: j.expires_at, updatedAt: j.updated_at
@@ -59,7 +60,7 @@ export const publicPost = (p) => ({
 });
 export const POSTS_SQL = 'SELECT * FROM posts WHERE published = 1 ORDER BY published_at DESC, id DESC';
 
-export const publicVideo = (v) => ({ slug: v.slug, yt: v.youtube_id, title: v.title, desc: v.descr, ...(v.content ? { content: v.content } : {}), date: v.created_at, updatedAt: v.updated_at });
+export const publicVideo = (v) => ({ slug: v.slug, yt: v.youtube_id, title: v.title, desc: v.descr, ...(v.cat ? { cat: v.cat } : {}), ...(v.content ? { content: v.content } : {}), date: v.created_at, updatedAt: v.updated_at });
 
 // Tin công khai: đang hiển thị, chưa hết hạn, công ty không bị khoá
 export const LIVE_SQL = `SELECT j.* FROM jobs j JOIN companies c ON c.id = j.company_id

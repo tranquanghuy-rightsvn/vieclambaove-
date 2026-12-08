@@ -1,4 +1,5 @@
 // API của website: /api/*
+import { roleById } from '../assets/js/structure.js';
 import {
   HttpError, fail, json, now, DAY, body, str, normPhone, normEmail, slugify, sha256, randomToken,
   MAX_LIFE, hashPassword, verifyPassword, checkPassword, createSession, destroySession, currentUser, publicUser,
@@ -479,7 +480,7 @@ const companyForOwner = (c) => ({
 });
 
 const ownJob = (j) => ({
-  id: j.id, title: j.title, province: j.province, district: j.district, address: j.address, target: j.target, shift: j.shift,
+  id: j.id, title: j.title, province: j.province, district: j.district, address: j.address, target: j.target, role: j.role || '', shift: j.shift,
   qty: j.qty, salaryMin: j.salary_min, salaryMax: j.salary_max, housing: !!j.housing, meals: !!j.meals, urgent: !!j.urgent, quickContact: !!j.quick_contact,
   age: j.age, height: j.height, desc: j.descr, phone: j.contact_phone, status: j.status, risks: JSON.parse(j.risks || '[]'),
   images: JSON.parse(j.images || '[]').map((x) => '/images/' + x),
@@ -493,7 +494,7 @@ async function saveJob(env, req, co, old) {
   const cats = await categories(env);
   const f = {
     title: str(b.title, 150), province: str(b.province, 40), district: str(b.district, 80), address: str(b.address, 200),
-    target: str(b.target, 40), shift: str(b.shift, 40), qty: Math.min(999, Math.max(1, Number(b.qty) || 1)),
+    target: str(b.target, 40), role: roleById(b.role) ? b.role : '', shift: str(b.shift, 40), qty: Math.min(999, Math.max(1, Number(b.qty) || 1)),
     salary_min: Number(b.salaryMin), salary_max: Number(b.salaryMax) || Number(b.salaryMin),
     housing: b.housing ? 1 : 0, meals: b.meals ? 1 : 0, urgent: b.urgent ? 1 : 0, quick_contact: b.quickContact ? 1 : 0,
     age: str(b.age, 60), height: str(b.height, 60), descr: str(b.desc, 5000), contact_phone: str(b.phone, 20),
@@ -506,6 +507,7 @@ async function saveJob(env, req, co, old) {
     const pv = cats.provinces.find((x) => x.slug === f.province);
     if (!pv) fail(400, 'Chọn tỉnh/thành.');
     if (!pv.districts.includes(f.district)) fail(400, 'Chọn quận/huyện.');
+    if (!f.role) fail(400, 'Chọn vị trí tuyển dụng.');
     if (!cats.targets.some((x) => x.id === f.target)) fail(400, 'Chọn loại mục tiêu.');
     if (!cats.shifts.some((x) => x.id === f.shift)) fail(400, 'Chọn ca làm.');
     if (!(f.salary_min >= 1 && f.salary_min <= 200)) fail(400, 'Lương (triệu/tháng) không hợp lệ.');

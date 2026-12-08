@@ -4,6 +4,7 @@ import { fail, json, now, DAY, MAX_LIFE, body, str, sha256, slugify, hasLink, no
 import { createCompany, putImage, IMG_TYPES } from './api.js';
 import { adminAds } from './ads.js';
 import { aiKeyStatus, saveAiKey } from './ai.js';
+import { VIDEO_CATS, RESERVED_POST_SLUGS, RESERVED_VIDEO_SLUGS } from '../assets/js/structure.js';
 import { markDirty, getKv, setKv, categories, publish, publishStatus, buildData, SLOTS, SOCIALS } from './publish.js';
 import { crawl, statsText, logoFromPage, isOrg } from './crawl.js';
 
@@ -382,16 +383,17 @@ async function adminRoute(req, env, url, p) {
     const descr = str(b.desc, 3000);
     const content = String(b.content ?? '').replace(/\r/g, '').trim().slice(0, 20000); // nội dung chi tiết (văn bản, hiển thị đã escape)
     const published = b.published === false ? 0 : 1;
+    const cat = VIDEO_CATS.some((c) => c.slug === b.cat) ? b.cat : ''; // chuyên mục video
     if (m === 'POST' && !vm[1]) {
       const base = slugify(title).slice(0, 70) || 'video';
       let slug = base;
-      for (let i = 2; await env.DB.prepare('SELECT 1 FROM videos WHERE slug = ?').bind(slug).first(); i++) slug = `${base}-${i}`;
-      const v = await env.DB.prepare('INSERT INTO videos (slug, youtube_id, title, descr, content, published, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING *').bind(slug, yt, title, descr, content, published, t, t).first();
+      for (let i = 2; RESERVED_VIDEO_SLUGS.includes(slug) || await env.DB.prepare('SELECT 1 FROM videos WHERE slug = ?').bind(slug).first(); i++) slug = `${base}-${i}`;
+      const v = await env.DB.prepare('INSERT INTO videos (slug, youtube_id, title, descr, content, cat, published, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *').bind(slug, yt, title, descr, content, cat, published, t, t).first();
       await markDirty(env);
       return json({ ok: true, item: v });
     }
     if (m === 'PUT' && vm[1]) {
-      const r = await env.DB.prepare('UPDATE videos SET youtube_id = ?, title = ?, descr = ?, content = ?, published = ?, updated_at = ? WHERE id = ?').bind(yt, title, descr, content, published, t, Number(vm[1])).run();
+      const r = await env.DB.prepare('UPDATE videos SET youtube_id = ?, title = ?, descr = ?, content = ?, cat = ?, published = ?, updated_at = ? WHERE id = ?').bind(yt, title, descr, content, cat, published, t, Number(vm[1])).run();
       if (!r.meta.changes) fail(404, 'Không tìm thấy video.');
       await markDirty(env);
       return json({ ok: true });
@@ -435,7 +437,7 @@ async function adminRoute(req, env, url, p) {
     if (m === 'POST' && !pm[1]) {
       const base = slugify(b.slug || title).slice(0, 90).replace(/-+$/, '') || 'bai-viet';
       let slug = base;
-      for (let i = 2; await env.DB.prepare('SELECT 1 FROM posts WHERE slug = ?').bind(slug).first(); i++) slug = `${base}-${i}`;
+      for (let i = 2; RESERVED_POST_SLUGS.includes(slug) || await env.DB.prepare('SELECT 1 FROM posts WHERE slug = ?').bind(slug).first(); i++) slug = `${base}-${i}`;
       const r = await env.DB.prepare('INSERT INTO posts (slug, cat, title, excerpt, cover, content, published, views, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?) RETURNING id, slug')
         .bind(slug, cat, title, excerpt, cover, content, published, pubAt, t, t).first();
       await markDirty(env);

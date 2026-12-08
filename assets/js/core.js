@@ -1,4 +1,5 @@
 // Hàm dùng chung cho mọi trang
+import { roleById } from './structure.js';
 export const V = window.VLBV;
 
 export const $ = (s, r = document) => r.querySelector(s);
@@ -20,7 +21,31 @@ const MGMT = {
 };
 export const isMgmt = (id) => id in MGMT;
 export const inTarget = (j, id) => j.target === id || !!(MGMT[id] && MGMT[id].test(j.title));
-export const isManager = (j) => Object.keys(MGMT).some((id) => inTarget(j, id)) || /quản lý|(đội|ca|nhóm|tổ) trưởng|trưởng (ca|nhóm)|chỉ huy trưởng/i.test(j.title);
+export const isManager = (j) => jobGroup(j) === 'quan-ly';
+// Vị trí tuyển dụng (sơ đồ website mục 2): tin có chọn vị trí thì dùng luôn; tin cũ, tin tổng hợp thì đoán theo tiêu đề
+const ROLE_GUESS = [
+  ['ke-toan', /kế toán/i], ['thu-quy', /thủ quỹ/i], ['thu-kho', /thủ kho/i],
+  ['giao-vien-dao-tao', /giáo viên|giảng viên|huấn luyện viên/i],
+  ['marketing-online', /marketing|\bseo\b|mạng xã hội|content/i],
+  ['cham-soc-khach-hang', /chăm sóc khách hàng|\bcskh\b/i],
+  ['nhan-vien-kinh-doanh', /(nhân viên|chuyên viên|trưởng phòng|phó phòng|giám đốc) kinh doanh|\bsales\b/i],
+  ['quan-ly-nghiep-vu', /nghiệp vụ trưởng|(trưởng|phó) phòng|(giám đốc|quản lý) nghiệp vụ/i],
+  ['giam-doc-dieu-hanh', /giám đốc/i],
+  ['quan-ly-nhan-su', /nhân sự/i],
+  ['giam-sat-khu-vuc', /giám sát(?! (camera|viên camera))|quản lý (khu vực|vùng)/i],
+  ['chi-huy-muc-tieu', /chỉ huy|(đội|ca|nhóm|tổ|mục tiêu) trưởng|trưởng (ca|nhóm)|quản lý/i],
+  ['co-dong', /cơ động/i],
+  ['thoi-vu', /thời vụ|part ?time|bán thời gian|làm tết|trực tết/i]
+];
+const ROLE_OF_TARGET = { 'co-dong-giam-sat': 'giam-sat-khu-vuc', 'truong-phong-nghiep-vu': 'quan-ly-nghiep-vu', 'quan-ly-nhan-su': 'quan-ly-nhan-su' };
+export function jobRole(j) {
+  if (j.role && roleById(j.role)) return j.role;
+  const hit = ROLE_GUESS.find(([, re]) => re.test(j.title || ''));
+  if (hit) return hit[0];
+  if (ROLE_OF_TARGET[j.target]) return ROLE_OF_TARGET[j.target];
+  return j.shift === 'gay' ? 'thoi-vu' : 'co-dinh';
+}
+export const jobGroup = (j) => roleById(jobRole(j)).group;
 export const targetWork = (t) => (isMgmt(t.id) ? t.name : 'Bảo vệ ' + t.name.toLowerCase());
 export const districtBySlug = (p, ds) => p?.districts.find((d) => slug(d) === ds);
 // Tách "<quận>-<tỉnh>" (vd "hai-chau-da-nang") thành [mã tỉnh, tên quận]; không khớp trả null

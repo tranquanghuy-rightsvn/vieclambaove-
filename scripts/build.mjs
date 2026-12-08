@@ -121,6 +121,11 @@ V.jobs.forEach((j) => add(core.url.job(j), j.updatedAt || j.postedAt, live.inclu
 V.companies.forEach((c) => { const cj = live.filter((j) => j.company === c.id); add(core.url.company(c), newest(cj), cj.length > 0); }); // công ty không còn tin: không vào sitemap
 V.posts.forEach((p) => add(core.url.post(p), p.updatedAt || Date.parse(p.date.split('/').reverse().join('-')) || BUILT));
 (V.videos || []).forEach((v) => add('/video/' + v.slug, v.updatedAt || v.date));
+// Chuyên mục tin tức, video (sơ đồ website): luôn dựng trang; chỉ chuyên mục đã có bài, có video mới vào sitemap
+const st = await imp('assets/js/structure.js');
+const { videoCat } = await imp('assets/js/pages/video.js');
+st.POST_CATS.forEach((c) => add('/tin-tuc/' + c.slug, BUILT, V.posts.some((p) => st.postCat(p.cat) === c)));
+st.VIDEO_CATS.forEach((c) => add('/video/' + c.slug, BUILT, (V.videos || []).some((v) => videoCat(v) === c)));
 
 let n = 0;
 for (const [path] of pub) {

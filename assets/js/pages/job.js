@@ -1,3 +1,6 @@
+import { roleById } from '../structure.js';
+import { TOPICS, topicPath } from '../topics.js';
+import { jobRole } from '../core.js';
 import { api, esc, icon, url, pay, jobRow, activeJobs, job as getJob, company, province, shift, target, targetWork, isExpired, isSaved, crumbs, dateIn, num, mono, SITE } from '../core.js';
 
 export default function ({ params: [id] }) {
@@ -69,6 +72,7 @@ export default function ({ params: [id] }) {
         ${off ? '<span class="tag tag-off">Hết hạn</span>' : ''}
         ${!off && j.tier === 'vip' ? '<span class="tag tag-vip">VIP</span>' : ''}
         ${!off && j.urgent ? '<span class="tag tag-urgent">Tuyển gấp</span>' : ''}
+        <a class="tag tag-off" href="${topicPath(TOPICS.find((x) => x.role === jobRole(j)))}">${esc(roleById(jobRole(j)).name)}</a>
         <span class="tag tag-off">${esc(tg.name)}</span>
         ${src ? '<span class="tag tag-src">Tin tổng hợp</span>' : ''}
       </div>
