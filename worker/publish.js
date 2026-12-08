@@ -58,7 +58,7 @@ export const publicPost = (p) => ({
 });
 export const POSTS_SQL = 'SELECT * FROM posts WHERE published = 1 ORDER BY published_at DESC, id DESC';
 
-export const publicVideo = (v) => ({ slug: v.slug, yt: v.youtube_id, title: v.title, desc: v.descr, date: v.created_at, updatedAt: v.updated_at });
+export const publicVideo = (v) => ({ slug: v.slug, yt: v.youtube_id, title: v.title, desc: v.descr, ...(v.content ? { content: v.content } : {}), date: v.created_at, updatedAt: v.updated_at });
 
 // Tin công khai: đang hiển thị, chưa hết hạn, công ty không bị khoá
 export const LIVE_SQL = `SELECT j.* FROM jobs j JOIN companies c ON c.id = j.company_id

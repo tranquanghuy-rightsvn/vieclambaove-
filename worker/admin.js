@@ -376,17 +376,18 @@ async function adminRoute(req, env, url, p) {
     const title = str(b.title, 150);
     if (!title) fail(400, 'Vui lòng nhập tiêu đề video.');
     const descr = str(b.desc, 3000);
+    const content = String(b.content ?? '').replace(/\r/g, '').trim().slice(0, 20000); // nội dung chi tiết (văn bản, hiển thị đã escape)
     const published = b.published === false ? 0 : 1;
     if (m === 'POST' && !vm[1]) {
       const base = slugify(title).slice(0, 70) || 'video';
       let slug = base;
       for (let i = 2; await env.DB.prepare('SELECT 1 FROM videos WHERE slug = ?').bind(slug).first(); i++) slug = `${base}-${i}`;
-      const v = await env.DB.prepare('INSERT INTO videos (slug, youtube_id, title, descr, published, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING *').bind(slug, yt, title, descr, published, t, t).first();
+      const v = await env.DB.prepare('INSERT INTO videos (slug, youtube_id, title, descr, content, published, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING *').bind(slug, yt, title, descr, content, published, t, t).first();
       await markDirty(env);
       return json({ ok: true, item: v });
     }
     if (m === 'PUT' && vm[1]) {
-      const r = await env.DB.prepare('UPDATE videos SET youtube_id = ?, title = ?, descr = ?, published = ?, updated_at = ? WHERE id = ?').bind(yt, title, descr, published, t, Number(vm[1])).run();
+      const r = await env.DB.prepare('UPDATE videos SET youtube_id = ?, title = ?, descr = ?, content = ?, published = ?, updated_at = ? WHERE id = ?').bind(yt, title, descr, content, published, t, Number(vm[1])).run();
       if (!r.meta.changes) fail(404, 'Không tìm thấy video.');
       await markDirty(env);
       return json({ ok: true });

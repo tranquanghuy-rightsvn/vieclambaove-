@@ -1651,6 +1651,25 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .vplay { position: absolute; left: 50%; top: 50%; width: 56px; height: 40px; margin: -20px 0 0 -28px; border-radius: 12px; background: rgba(220, 38, 38, .92); color: #fff; display: flex; align-items: center; justify-content: center; }
 .vplay .ico { width: 22px; height: 22px; fill: currentColor; stroke: none; }
 .vdetail { max-width: 900px; }
+/* Trang chi tiết video: cột bên tĩnh như bài viết (không bám theo khi cuộn) */
+.video-page .vdetail { max-width: none; min-width: 0; }
+.video-page .vframe { margin-top: 12px; }
+.video-page .post-title { margin-top: 18px; }
+.video-page .byline span { display: inline-flex; align-items: center; gap: 6px; }
+.vshare { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.vshare .btn { gap: 6px; }
+.vlead { font-size: 17px; line-height: 1.65; color: var(--txt); margin: 18px 0 0; padding-left: 14px; border-left: 3px solid #f5b800; }
+.vbody { margin-top: 8px; }
+.vbody h2 { font-size: 22px; margin: 1.3em 0 .4em; }
+.vbody ul { padding-left: 1.2em; }
+.vcta { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 28px 0 0; padding: 18px 20px; border-radius: 12px; background: var(--brand-wash, #eef4ff); }
+.vcta b { display: block; font-size: 17px; }
+.vcta span { color: var(--txt-2); font-size: 14.5px; }
+.vcta .btn { gap: 6px; }
+.video-page .vmore { margin-top: 28px; padding-top: 0; }
+.video-page .vmore .vgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1100px) { .video-page .vmore .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .video-page .vmore .vgrid { grid-template-columns: 1fr; } }
 .vframe { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: var(--r-card, 12px); overflow: hidden; }
 .vframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @media (max-width: 960px) { .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

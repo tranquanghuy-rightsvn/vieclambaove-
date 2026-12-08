@@ -1,10 +1,28 @@
 import { sponHtml } from '../partners.js';
-import { V, esc, icon, crumbs, SITE } from '../core.js';
+import { V, esc, icon, crumbs, url, pay, activeJobs, company, province, jobThumb, SITE } from '../core.js';
 
 const thumb = (v) => `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg`;
+const vDate = (v) => new Date(v.date).toLocaleDateString('vi-VN');
 export const card = (v) => `<a class="vcard" href="/video/${v.slug}">
   <span class="vthumb"><img src="${thumb(v)}" alt="" loading="lazy" width="480" height="360"><span class="vplay">${icon('play')}</span></span>
-  <b>${esc(v.title)}</b><small>${new Date(v.date).toLocaleDateString('vi-VN')}</small></a>`;
+  <b>${esc(v.title)}</b><small>${vDate(v)}</small></a>`;
+
+// Nội dung chi tiết do quản trị viết dạng văn bản: "## " tiêu đề mục, "- " gạch đầu dòng, mỗi dòng khác là 1 đoạn (luôn escape, không nhận HTML)
+function prose(text) {
+  const out = [];
+  let list = null;
+  const flush = () => { if (list) { out.push(`<ul>${list.join('')}</ul>`); list = null; } };
+  for (const raw of String(text || '').split('\n')) {
+    const l = raw.trim();
+    if (!l) { flush(); continue; }
+    if (/^#{2,3}\s/.test(l)) { flush(); out.push(`<h2>${esc(l.replace(/^#+\s*/, ''))}</h2>`); }
+    else if (/^[-*•]\s/.test(l)) (list ||= []).push(`<li>${esc(l.replace(/^[-*•]\s*/, ''))}</li>`);
+    else { flush(); out.push(`<p>${esc(l)}</p>`); }
+  }
+  flush();
+  return out.join('');
+}
+const plain = (text) => String(text || '').replace(/^#+\s*|^[-*•]\s*/gm, '').replace(/\s+/g, ' ').trim();
 
 export default function ({ params: [slug] }) {
   const all = V.videos || [];
@@ -22,20 +40,39 @@ export default function ({ params: [slug] }) {
   }
   const v = all.find((x) => x.slug === slug);
   if (!v) return { redirect: '/video' };
-  const more = all.filter((x) => x.slug !== slug).slice(0, 6);
+  const i = all.indexOf(v);
+  const more = [...all.slice(i + 1), ...all.slice(0, i)].slice(0, 6);
+  const latest = activeJobs().slice().sort((a, b) => a.posted - b.posted || b.id - a.id).slice(0, 6);
+  const link = SITE + '/video/' + v.slug;
+  const text = plain(v.content);
+  const desc = (v.desc || text || v.title).slice(0, 160);
   return {
-    nav: 'video', title: v.title, desc: (v.desc || v.title).slice(0, 160), canonical: '/video/' + v.slug,
-    html: `<div class="wrap" style="padding-top:20px">
-      ${crumbs([['Trang chủ', '/'], ['Video', '/video'], [v.title, null]])}
+    nav: 'video', title: v.title, desc, canonical: '/video/' + v.slug,
+    html: `<div class="wrap article video-page">
       <article class="vdetail">
+        ${crumbs([['Trang chủ', '/'], ['Video', '/video'], [v.title, null]])}
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0" title="${esc(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <h1 class="page-h">${esc(v.title)}</h1>
-        <p class="mute">${new Date(v.date).toLocaleDateString('vi-VN')}</p>
-        ${v.desc ? `<p class="d-desc">${esc(v.desc)}</p>` : ''}
+        <h1 class="d-title post-title">${esc(v.title)}</h1>
+        <div class="byline"><span>${icon('calendar', 'ico-s')}${vDate(v)}</span><span>${icon('play', 'ico-s')}Video nghề bảo vệ</span></div>
+        <p class="vshare">
+          <a class="btn btn-line btn-s" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}" target="_blank" rel="noopener">Chia sẻ Facebook</a>
+          <button class="btn btn-line btn-s" type="button" data-copy="${esc(link)}">${icon('copy', 'ico-s')}Sao chép link</button>
+          <a class="btn btn-line btn-s" href="https://www.youtube.com/watch?v=${esc(v.yt)}" target="_blank" rel="noopener">${icon('play', 'ico-s')}Xem trên YouTube</a>
+        </p>
+        ${v.desc ? `<p class="vlead">${esc(v.desc)}</p>` : ''}
+        ${v.content ? `<div class="prose vbody">${prose(v.content)}</div>` : ''}
+        <div class="vcta"><div><b>Đang tìm việc bảo vệ?</b><span>Hàng trăm tin tuyển dụng bảo vệ mới mỗi tuần, ứng tuyển miễn phí.</span></div><a class="btn btn-gold" href="/viec-lam-bao-ve">${icon('search')}Xem việc làm bảo vệ</a></div>
+        ${more.length ? `<section class="sec vmore"><div class="sec-head"><h2>Video khác</h2><a class="more" href="/video">Xem tất cả ${icon('arrow', 'ico-s')}</a></div><div class="vgrid">${more.map(card).join('')}</div></section>` : ''}
       </article>
-      ${sponHtml('video')}
-      ${more.length ? `<section class="sec"><div class="sec-head"><h2>Video khác</h2><a class="more" href="/video">Xem tất cả ${icon('arrow', 'ico-s')}</a></div><div class="vgrid">${more.map(card).join('')}</div></section>` : ''}
+      <aside class="aside post-aside">
+        ${latest.length ? `<div class="side-jobs">
+          <h2>Việc làm bảo vệ mới nhất</h2>
+          <ul>${latest.map((j) => { const c = company(j.company) || {}; return `<li><a href="${url.job(j)}"><span class="sj-logo">${jobThumb(j, c)}</span><span class="sj-body"><b>${esc(j.title)}</b><span class="sj-co">${esc(c.name || '')}</span><span class="sj-meta"><em>${pay(j)} triệu</em> · ${esc(j.district)}, ${esc(province(j.province).short)}</span></span></a></li>`; }).join('')}</ul>
+          <a class="btn btn-primary btn-block" href="/viec-lam-bao-ve">Xem tất cả việc làm</a>
+        </div>` : ''}
+        ${sponHtml('video', { wide: false, max: 4 })}
+      </aside>
     </div>`,
-    ld: { '@context': 'https://schema.org', '@type': 'VideoObject', name: v.title, description: v.desc || v.title, thumbnailUrl: thumb(v), uploadDate: new Date(v.date).toISOString(), embedUrl: `https://www.youtube.com/embed/${v.yt}`, url: SITE + '/video/' + v.slug }
+    ld: { '@context': 'https://schema.org', '@type': 'VideoObject', name: v.title, description: desc, thumbnailUrl: thumb(v), uploadDate: new Date(v.date).toISOString(), embedUrl: `https://www.youtube.com/embed/${v.yt}`, url: link, ...(text ? { transcript: text.slice(0, 5000) } : {}) }
   };
 }
