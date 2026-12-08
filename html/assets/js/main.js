@@ -86,6 +86,8 @@ document.addEventListener('click', (e) => {
   if (t.closest('[data-undrawer]') || t.closest('#drawer a')) { $('#drawer')?.classList.remove('open'); }
   const tt = t.closest('[data-toast]');
   if (tt) toast(tt.dataset.toast);
+  const cp = t.closest('[data-copy]');
+  if (cp) { navigator.clipboard?.writeText(cp.dataset.copy).then(() => toast('Đã sao chép link.'), () => toast(cp.dataset.copy)); return; }
   const tr = t.closest('[data-track]');
   if (tr) api('/track', { method: 'POST', body: { jobId: Number(tr.dataset.job), type: tr.dataset.track } }).catch(() => {});
   if (t.closest('[data-logout]')) {

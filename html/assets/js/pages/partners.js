@@ -1,5 +1,5 @@
 import { esc, icon, crumbs } from '../core.js';
-import { partnersIn, PARTNER_PAGE } from '../partners.js';
+import { partnersIn, PARTNER_PAGE, BUY_PAGE_AD } from '../partners.js';
 
 export default function () {
   const list = partnersIn('trang');
@@ -11,7 +11,7 @@ export default function () {
       ${a.desc ? `<p class="pt-desc">${esc(a.desc)}</p>` : ''}
       <p class="pt-act">
         ${a.phone ? `<a class="btn btn-primary btn-s" href="tel:${esc(a.phone.replace(/[^\d+]/g, ''))}">${icon('phone')}${esc(a.phone)}</a>` : ''}
-        ${a.link ? `<a class="btn btn-soft btn-s" href="${esc(a.link)}" target="_blank" rel="sponsored nofollow noopener">Xem website</a>` : ''}
+        ${!a.link ? '' : a.link.startsWith('/') ? `<a class="btn btn-soft btn-s" href="${esc(a.link)}">Xem trang công ty</a>` : `<a class="btn btn-soft btn-s" href="${esc(a.link)}" target="_blank" rel="sponsored nofollow noopener">Xem website</a>`}
       </p>
     </div>
   </article>`;
@@ -25,8 +25,9 @@ export default function () {
       <div class="pt-list">${list.length ? list.map(row).join('') : '<div class="empty"><h3>Chưa có công ty quảng cáo</h3><p class="mute">Công ty của bạn có thể xuất hiện đầu tiên tại đây.</p></div>'}</div>
       <section class="pt-cta">
         <div><h2>Đặt quảng cáo công ty bảo vệ</h2>
-        <p>Hiện ở trang này, trang tin tức và trang video.</p></div>
-        <p class="pt-act"><a class="btn btn-gold" href="tel:0986864878">${icon('phone')}09 86 86 48 78</a><a class="btn btn-ghost" href="mailto:vieclambaove@gmail.com">${icon('send')}Gửi email</a></p>
+        <p>Hiện ở trang này, trang tin tức và trang video. Nhà tuyển dụng tự mua bằng số dư tài khoản, hiện ngay sau khi mua.</p>
+        <div class="pt-shots"><img src="/assets/img/ads/vi-tri-tin-tuc.webp" alt="Vị trí quảng cáo ở trang Tin tức" width="1098" height="531" loading="lazy"><img src="/assets/img/ads/vi-tri-video.webp" alt="Vị trí quảng cáo ở trang Video" width="1098" height="531" loading="lazy"></div></div>
+        <p class="pt-act"><a class="btn btn-gold" href="${BUY_PAGE_AD}">${icon('star')}Mua quảng cáo</a><a class="btn btn-ghost" href="tel:0986864878">${icon('phone')}09 86 86 48 78</a><a class="btn btn-ghost" href="mailto:vieclambaove@gmail.com">${icon('send')}Gửi email</a></p>
       </section>
     </div>`
   };

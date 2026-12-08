@@ -1580,9 +1580,18 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .jr-act { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 12px; position: relative; z-index: 2; }
 .jr-apply { min-height: 40px; padding: 0 16px; font-size: 14px; gap: 6px; }
 .jr-apply .ico { width: 15px; height: 15px; }
+.jr-contact { display: flex; gap: 6px; }
+.jr-contact .btn { min-height: 32px; padding: 0 10px; font-size: 13px; gap: 4px; }
+.jr-contact .ico { width: 14px; height: 14px; }
+.apply-direct { margin: 4px 0 14px; padding: 12px 14px; border-radius: 10px; background: #f6f8fb; }
+.apply-direct > span { display: block; font-weight: 700; margin-bottom: 8px; }
+.apply-direct p { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.apply-direct .btn { gap: 6px; flex: 1 1 140px; }
+.apply-direct small { color: var(--txt-3); }
 .jrow.is-off .jr-act { justify-content: flex-start; }
 @media (max-width: 720px) {
   .jr-act { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 8px; }
+  .jr-contact .btn { min-height: 42px; padding: 0 12px; }
   .jrow h3 { padding-right: 0; }
   .jr-apply { flex: 1; min-height: 42px; }
   .jr-act .savebtn { width: 42px; height: 42px; border: 1px solid var(--line-2); border-radius: 8px; }
@@ -1651,6 +1660,25 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .vplay { position: absolute; left: 50%; top: 50%; width: 56px; height: 40px; margin: -20px 0 0 -28px; border-radius: 12px; background: rgba(220, 38, 38, .92); color: #fff; display: flex; align-items: center; justify-content: center; }
 .vplay .ico { width: 22px; height: 22px; fill: currentColor; stroke: none; }
 .vdetail { max-width: 900px; }
+/* Trang chi tiết video: cột bên tĩnh như bài viết (không bám theo khi cuộn) */
+.video-page .vdetail { max-width: none; min-width: 0; }
+.video-page .vframe { margin-top: 12px; }
+.video-page .post-title { margin-top: 18px; }
+.video-page .byline span { display: inline-flex; align-items: center; gap: 6px; }
+.vshare { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.vshare .btn { gap: 6px; }
+.vlead { font-size: 17px; line-height: 1.65; color: var(--txt); margin: 18px 0 0; padding-left: 14px; border-left: 3px solid #f5b800; }
+.vbody { margin-top: 8px; }
+.vbody h2 { font-size: 22px; margin: 1.3em 0 .4em; }
+.vbody ul { padding-left: 1.2em; }
+.vcta { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 28px 0 0; padding: 18px 20px; border-radius: 12px; background: var(--brand-wash, #eef4ff); }
+.vcta b { display: block; font-size: 17px; }
+.vcta span { color: var(--txt-2); font-size: 14.5px; }
+.vcta .btn { gap: 6px; }
+.video-page .vmore { margin-top: 28px; padding-top: 0; }
+.video-page .vmore .vgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1100px) { .video-page .vmore .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .video-page .vmore .vgrid { grid-template-columns: 1fr; } }
 .vframe { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: var(--r-card, 12px); overflow: hidden; }
 .vframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @media (max-width: 960px) { .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1924,6 +1952,7 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .spon { background: #fff; border-radius: var(--r-card); box-shadow: var(--card-sh); padding: 12px 16px 16px; }
 .wrap > .spon-wide, .spon-gap { margin: 20px 0; }
 .spon-k { display: flex; justify-content: space-between; margin: 0 0 8px; font-size: 12px; color: var(--txt-3); }
+.spon-links { display: inline-flex; gap: 12px; }
 .spon-list { display: grid; gap: 12px; }
 .spon-wide .spon-list.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .spon-wide .spon-list.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1947,6 +1976,10 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .pt-cta { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; background: var(--brand); color: #d5d9ec; border-radius: var(--r-card); padding: 24px; }
 .pt-cta h2 { color: #fff; font-size: 20px; margin: 0 0 4px; }
 .pt-cta p { margin: 0; }
+.pt-cta > div:first-child { flex: 1 1 520px; }
+.pt-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.pt-shots img { display: block; width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 720px) { .pt-shots { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) {
   .spon-wide .spon-list.n2, .spon-wide .spon-list.n3 { grid-template-columns: 1fr; }
   .pt-row { grid-template-columns: 1fr; gap: 12px; }
@@ -2134,4 +2167,13 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .ad-pay { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; margin-bottom: 20px; align-items: center; }
 .ad-qr { width: 100%; display: block; }
 .ad-short { color: var(--bad); }
+.pad-form { padding: 0 0 16px; max-width: 720px; }
+.ad-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 16px; }
+.ad-shots-1 { grid-template-columns: minmax(0, 760px); }
+.ad-shot { margin: 0; background: #fff; border: 1px solid var(--line-2, #e4e7ec); border-radius: 10px; overflow: hidden; }
+.ad-shot img { display: block; width: 100%; height: auto; }
+.ad-shot figcaption { padding: 10px 12px; font-size: 13.5px; color: var(--txt-2); line-height: 1.45; }
+.ad-shots-note { margin: -4px 0 16px; font-size: 13.5px; }
+@media (max-width: 720px) { .ad-shots { grid-template-columns: minmax(0, 1fr); } }
+.pad-h { margin: 20px 0 8px; font-size: 16px; }
 @media (max-width: 720px) { .ad-top, .ad-pay { grid-template-columns: minmax(0, 1fr); } .ad-qrbox { max-width: 240px; } }

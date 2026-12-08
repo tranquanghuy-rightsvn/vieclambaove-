@@ -79,7 +79,7 @@ export default async function ({ params: [tab = ''], query }) {
       const src = query.get('sua') ? jobs.find((j) => String(j.id) === query.get('sua')) : null;
       if (query.get('sua') && !src) return '<div class="empty"><h3>Không tìm thấy tin</h3><a class="btn btn-primary" href="/trang-quan-ly-tuyen-dung/tin-dang">Về danh sách tin</a></div>';
       if (src?.status === 'removed') return '<div class="empty"><h3>Tin đã bị quản trị gỡ, không sửa được</h3><a class="btn btn-primary" href="/trang-quan-ly-tuyen-dung/tin-dang">Về danh sách tin</a></div>';
-      const f = src || { qty: 1, weeks: 4, phone: c.phone };
+      const f = src || { qty: 1, weeks: 4, phone: c.phone, quickContact: true };
       const live = src && ['live', 'hidden'].includes(src.status);
       return `
       <div class="desk-title"><div><h1>${src ? 'Sửa tin' : 'Đăng tin tuyển'}</h1><p>Đăng tin miễn phí. ${approveMode === 'manual' ? 'Tin được kiểm duyệt trước khi hiển thị, thường trong 2 giờ.' : 'Tin không có dấu hiệu rủi ro được hiển thị ngay.'}</p></div></div>
@@ -106,6 +106,7 @@ export default async function ({ params: [tab = ''], query }) {
           <label class="field"><span>SĐT liên hệ (Gọi/Zalo)</span><input class="input" name="phone" inputmode="tel" maxlength="20" value="${esc(f.phone || '')}" placeholder="0909 123 456"></label>
         </div>
         <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px"><label class="check"><input type="checkbox" name="housing" ${f.housing ? 'checked' : ''}>Bao ở</label><label class="check"><input type="checkbox" name="meals" ${f.meals ? 'checked' : ''}>Bao ăn</label><label class="check"><input type="checkbox" name="urgent" ${f.urgent ? 'checked' : ''}>Tuyển gấp</label></div>
+        <label class="check" style="margin-bottom:12px"><input type="checkbox" name="quickContact" ${f.quickContact ? 'checked' : ''}>Hiện số điện thoại và Zalo ngay ở nút "Ứng tuyển nhanh" (ứng viên gọi, nhắn Zalo cho bạn không cần mở tin)</label>
         <label class="field"><span>Mô tả công việc, quyền lợi, yêu cầu</span><textarea class="textarea" name="desc" rows="6" maxlength="5000" placeholder="Công việc cụ thể, chế độ lương thưởng, giấy tờ cần mang…">${esc(f.desc || '')}</textarea></label>
         ${live ? '' : `<div class="field" style="margin-top:16px"><span>Thời gian hiển thị</span>
           <div class="pills">${WEEKS.map((w) => `<label class="pill"><input type="radio" name="weeks" value="${w}" ${Number(f.weeks || 4) === w ? 'checked' : ''}><span>${w} tuần</span></label>`).join('')}</div>
@@ -270,7 +271,7 @@ export default async function ({ params: [tab = ''], query }) {
       jf.addEventListener('input', showRisk);
       const save = async (action, btn) => {
         const f = Object.fromEntries(new FormData(jf));
-        const payload = { ...f, housing: !!f.housing, meals: !!f.meals, urgent: !!f.urgent, action };
+        const payload = { ...f, housing: !!f.housing, meals: !!f.meals, urgent: !!f.urgent, quickContact: !!f.quickContact, action };
         if (linkIn()) { toast('Nội dung không được chứa đường link. Vui lòng xoá link rồi lưu lại.', 'alert'); return; }
         const stop = busy(btn, 'Đang lưu…');
         try {

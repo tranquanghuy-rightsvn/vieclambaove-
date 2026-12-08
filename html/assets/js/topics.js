@@ -74,5 +74,17 @@ export function topicPages() {
   return out;
 }
 
+// Chân trang "Tìm kiếm nhiều": tối đa 20 link, CHỈ các cụm từ khóa có lượng tìm kiếm cao nhất (danh sách khách gửi,
+// xếp theo mức tìm kiếm giảm dần). Trang nào chưa có tin thì bỏ qua, không lấy trang khác bù vào.
+export const HOT_MAX = 20;
+const HOT = ['noi-bo', 'chung-cu', 'ngan-hang', 'giu-xe', 'truong-hoc-benh-vien', 'sieu-thi', 'khu-cong-nghiep', 'ca-dem', 'ca-12-tieng',
+  'thoi-vu', 'bao-an-o', 'tuyen-gap', 'khong-can-kinh-nghiem', 'lon-tuoi', 'chung-cu-tp-hcm', 'khu-cong-nghiep-binh-duong',
+  'khu-cong-nghiep-dong-nai', 'chung-cu-ha-noi', 'ca-8-tieng', 'su-kien', 'luong-cao', 've-si'];
+export function hotTopicPages() {
+  const key = (x) => x.t.slug + (x.pv ? '-' + x.pv.slug : '');
+  const pages = new Map(topicPages().map((x) => [key(x), x]));
+  return HOT.map((k) => pages.get(k)).filter(Boolean).slice(0, HOT_MAX);
+}
+
 export const topicTitle = (t, pv) => `Việc làm ${t.name}${pv ? ' tại ' + pv.name : ''}`;
 export const companyName = (j) => (company(j.company) || {}).name || '';
