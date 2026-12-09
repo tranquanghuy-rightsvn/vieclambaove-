@@ -152,8 +152,6 @@ for (const [path, title] of Object.entries(PRIVATE)) {
 writeFileSync(join(out, '_headers'), SITE_LOCKED ? '/*\n  X-Robots-Tag: noindex, nofollow\n' : '');
 // Chuyển hướng 301 của Cloudflare (html/_redirects): URL cũ của web trước → trang mới
 writeFileSync(join(out, '_redirects'), [
-  '/chuyen-muc/viec-lam-bao-ve / 301',
-  '/chuyen-muc/viec-lam-bao-ve/ / 301',
   '/chuyen-muc/viec-lam-moi-nhat / 301',
   '/chuyen-muc/viec-lam-moi-nhat/ / 301'
 ].join('\n') + '\n');
