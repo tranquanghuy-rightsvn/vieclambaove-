@@ -150,6 +150,11 @@ for (const [path, title] of Object.entries(PRIVATE)) {
 // Khung trống: Worker trả cho nội dung vừa duyệt chưa kịp build (JS vẽ từ dữ liệu trực tiếp)
 // Đang tạm chặn Google: thêm header X-Robots-Tag cho mọi file tĩnh (Cloudflare đọc html/_headers)
 writeFileSync(join(out, '_headers'), SITE_LOCKED ? '/*\n  X-Robots-Tag: noindex, nofollow\n' : '');
+// Chuyển hướng 301 của Cloudflare (html/_redirects): URL cũ của web trước → trang mới
+writeFileSync(join(out, '_redirects'), [
+  '/chuyen-muc/viec-lam-bao-ve / 301',
+  '/chuyen-muc/viec-lam-bao-ve/ / 301'
+].join('\n') + '\n');
 write('/_shell', htmlPage('/', { title: '', noindex: true, html: loading }).replace('<link rel="canonical" href="' + SITE + '/">', '<link rel="canonical" href="/">'));
 // 404: vẫn là khung app - đường dẫn hợp lệ nhưng chưa có trang tĩnh (vd quận chưa có tin) JS sẽ vẽ đúng trang
 write('/404.html', htmlPage('/404', layout.notFoundPage()));
