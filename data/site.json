@@ -1980,7 +1980,117 @@
    "reviews": 0,
    "mst": "",
    "license": "",
-   "verified": false
+   "verified": false,
+   "page": {
+    "v": 2,
+    "design": {
+     "color": "#121526",
+     "accent": "#e0a526",
+     "font": "sans",
+     "corner": "sharp"
+    },
+    "hero": {
+     "style": "full",
+     "kicker": "An ninh chuyên nghiệp",
+     "headline": "Giải pháp bảo vệ toàn diện cho mọi mục tiêu",
+     "sub": "Đội ngũ nhân sự dày dặn kinh nghiệm, sẵn sàng ứng phó mọi tình huống.",
+     "img": "/images/companies/dat-viet-2-anh-950854b1.jpg"
+    },
+    "sections": [
+     {
+      "type": "text",
+      "style": "side",
+      "kicker": "Về chúng tôi",
+      "title": "Hành trình hơn hai thập kỷ",
+      "lead": "Công ty Bảo vệ Đất Việt mang đến sự an tâm tuyệt đối cho khách hàng qua nhiều năm hoạt động.",
+      "paras": [
+       "Được thành lập từ năm 2003, chúng tôi đã xây dựng được uy tín vững chắc trên thị trường an ninh.",
+       "Với đội ngũ nhân sự đông đảo, chúng tôi tự tin đáp ứng mọi quy mô yêu cầu từ cá nhân đến tổ chức lớn."
+      ],
+      "items": [],
+      "img": "/images/companies/dat-viet-2-anh-18a30286.jpg",
+      "flip": false
+     },
+     {
+      "type": "cards",
+      "style": "grid",
+      "kicker": "",
+      "title": "Dịch vụ cung cấp",
+      "lead": "",
+      "paras": [],
+      "items": [
+       {
+        "icon": "shield",
+        "t": "Dịch vụ bảo vệ",
+        "d": "Cung cấp nhân viên bảo vệ chuyên nghiệp cho các mục tiêu khác nhau."
+       },
+       {
+        "icon": "camera",
+        "t": "Lắp đặt camera",
+        "d": "Thiết lập hệ thống giám sát hình ảnh hiện đại, độ nét cao."
+       },
+       {
+        "icon": "moon",
+        "t": "Giám sát từ xa",
+        "d": "Theo dõi an ninh liên tục qua hệ thống công nghệ tiên tiến."
+       }
+      ]
+     },
+     {
+      "type": "steps",
+      "style": "row",
+      "kicker": "",
+      "title": "Quy trình đào tạo",
+      "lead": "Chúng tôi chú trọng rèn luyện kỹ năng thực chiến cho nhân viên.",
+      "paras": [],
+      "items": [
+       {
+        "icon": "shield",
+        "t": "Kỹ năng nghiệp vụ",
+        "d": "Huấn luyện các tư thế khống chế và xử lý tình huống."
+       },
+       {
+        "icon": "shield",
+        "t": "Kỹ năng tự vệ",
+        "d": "Thực hành các bài tập đối kháng và sử dụng công cụ hỗ trợ."
+       },
+       {
+        "icon": "shield",
+        "t": "Kỷ luật tác phong",
+        "d": "Rèn luyện thái độ làm việc nghiêm túc và chuẩn mực."
+       }
+      ]
+     },
+     {
+      "type": "gallery",
+      "style": "mosaic",
+      "kicker": "",
+      "title": "Hình ảnh hoạt động",
+      "lead": "",
+      "paras": [],
+      "items": [],
+      "imgs": [
+       "/images/companies/dat-viet-2-anh-cf3bbccb.jpg",
+       "/images/companies/dat-viet-2-anh-2c89bb57.jpg",
+       "/images/companies/dat-viet-2-anh-457911c2.jpg"
+      ]
+     },
+     {
+      "type": "cta",
+      "style": "band",
+      "kicker": "",
+      "title": "Kết nối với chúng tôi",
+      "lead": "",
+      "paras": [
+       "Liên hệ ngay để nhận tư vấn giải pháp an ninh phù hợp nhất cho doanh nghiệp của bạn."
+      ],
+      "items": []
+     }
+    ],
+    "contact": {
+     "address": ""
+    }
+   }
   },
   {
    "id": "secom-viet-nam",
