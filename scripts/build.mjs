@@ -153,7 +153,9 @@ writeFileSync(join(out, '_headers'), SITE_LOCKED ? '/*\n  X-Robots-Tag: noindex,
 // Chuyển hướng 301 của Cloudflare (html/_redirects): URL cũ của web trước → trang mới
 writeFileSync(join(out, '_redirects'), [
   '/chuyen-muc/viec-lam-bao-ve / 301',
-  '/chuyen-muc/viec-lam-bao-ve/ / 301'
+  '/chuyen-muc/viec-lam-bao-ve/ / 301',
+  '/chuyen-muc/viec-lam-moi-nhat / 301',
+  '/chuyen-muc/viec-lam-moi-nhat/ / 301'
 ].join('\n') + '\n');
 write('/_shell', htmlPage('/', { title: '', noindex: true, html: loading }).replace('<link rel="canonical" href="' + SITE + '/">', '<link rel="canonical" href="/">'));
 // 404: vẫn là khung app - đường dẫn hợp lệ nhưng chưa có trang tĩnh (vd quận chưa có tin) JS sẽ vẽ đúng trang
