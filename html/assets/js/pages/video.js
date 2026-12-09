@@ -1,6 +1,9 @@
 import { sponHtml } from '../partners.js';
+import { VIDEO_CATS, videoCatBySlug } from '../structure.js';
 import { V, esc, icon, crumbs, url, pay, activeJobs, company, province, jobThumb, SITE } from '../core.js';
 
+// Chuyên mục video (sơ đồ website mục 4). Video chưa chọn chuyên mục: xếp tạm theo tiêu đề
+export const videoCat = (v) => videoCatBySlug(v.cat) || videoCatBySlug(/sức khỏe|sức khoẻ|ăn uống|giấc ngủ|gia đình/i.test(v.title) ? 'suc-khoe-doi-song' : /hỏi đáp|hỏi nhanh/i.test(v.title) ? 'hoi-dap-nhanh' : 'cam-nang-nghe-nghiep');
 const thumb = (v) => `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg`;
 const vDate = (v) => new Date(v.date).toLocaleDateString('vi-VN');
 export const card = (v) => `<a class="vcard" href="/video/${v.slug}">
@@ -26,15 +29,19 @@ const plain = (text) => String(text || '').replace(/^#+\s*|^[-*•]\s*/gm, '').r
 
 export default function ({ params: [slug] }) {
   const all = V.videos || [];
-  if (!slug) {
+  const cat = videoCatBySlug(slug);
+  if (!slug || cat) {
+    const list = cat ? all.filter((v) => videoCat(v) === cat) : all;
     return {
-      nav: 'video', title: 'Video nghề bảo vệ',
-      desc: 'Video hướng dẫn nghiệp vụ, kinh nghiệm phỏng vấn và giới thiệu công việc bảo vệ.',
+      nav: 'video', title: cat ? `${cat.name} - Video nghề bảo vệ` : 'Video nghề bảo vệ',
+      desc: cat ? `Video ${cat.name.toLowerCase()} dành cho người làm nghề bảo vệ.` : 'Video hướng dẫn nghiệp vụ, kinh nghiệm phỏng vấn và giới thiệu công việc bảo vệ.',
+      noindex: !!cat && !list.length,
       html: `<div class="wrap" style="padding-top:20px">
-        ${crumbs([['Trang chủ', '/'], ['Video', null]])}
-        <h1 class="page-h">Video nghề bảo vệ</h1>
+        ${crumbs([['Trang chủ', '/'], ['Video', cat ? '/video' : null], ...(cat ? [[cat.name, null]] : [])])}
+        <h1 class="page-h">${cat ? esc(cat.name) : 'Video nghề bảo vệ'}</h1>
+        <nav class="ttabs" aria-label="Chuyên mục video"><a href="/video" class="${!cat ? 'on' : ''}">Tất cả</a>${VIDEO_CATS.map((c) => `<a href="/video/${c.slug}" class="${c === cat ? 'on' : ''}">${esc(c.name)}</a>`).join('')}</nav>
         ${sponHtml('video')}
-        ${all.length ? `<div class="vgrid">${all.map(card).join('')}</div>` : '<div class="empty"><h3>Chưa có video</h3><p>Video mới sẽ được cập nhật sớm.</p></div>'}
+        ${list.length ? `<div class="vgrid">${list.map(card).join('')}</div>` : `<div class="empty"><h3>${cat ? 'Chuyên mục đang cập nhật' : 'Chưa có video'}</h3><p>Video mới sẽ được cập nhật sớm.${cat ? ' Xem <a href="/video">tất cả video</a>.' : ''}</p></div>`}
       </div>`
     };
   }
@@ -50,10 +57,10 @@ export default function ({ params: [slug] }) {
     nav: 'video', title: v.title, desc, canonical: '/video/' + v.slug,
     html: `<div class="wrap article video-page">
       <article class="vdetail">
-        ${crumbs([['Trang chủ', '/'], ['Video', '/video'], [v.title, null]])}
+        ${crumbs([['Trang chủ', '/'], ['Video', '/video'], [videoCat(v).name, '/video/' + videoCat(v).slug], [v.title, null]])}
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0" title="${esc(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
         <h1 class="d-title post-title">${esc(v.title)}</h1>
-        <div class="byline"><span>${icon('calendar', 'ico-s')}${vDate(v)}</span><span>${icon('play', 'ico-s')}Video nghề bảo vệ</span></div>
+        <div class="byline"><span>${icon('calendar', 'ico-s')}${vDate(v)}</span><a href="/video/${videoCat(v).slug}">${icon('play', 'ico-s')}${esc(videoCat(v).name)}</a></div>
         <p class="vshare">
           <a class="btn btn-line btn-s" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}" target="_blank" rel="noopener">Chia sẻ Facebook</a>
           <button class="btn btn-line btn-s" type="button" data-copy="${esc(link)}">${icon('copy', 'ico-s')}Sao chép link</button>

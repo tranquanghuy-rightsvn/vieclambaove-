@@ -1,4 +1,5 @@
-import { V, $, $$, esc, icon, user, toast, deskNav, url, num, modal, closeModal, api, busy, syncMe, mono, uploadImage, hasLink } from '../core.js';
+import { V, $, $$, esc, icon, user, toast, deskNav, url, num, modal, closeModal, api, busy, syncMe, mono, uploadImage, hasLink, jobRole } from '../core.js';
+import { JOB_GROUPS } from '../structure.js';
 import { go } from '../router.js';
 import { adsView, adsMount } from '../ads-page.js';
 import { aiPageView, aiPageMount } from '../ai-page.js';
@@ -86,13 +87,14 @@ export default async function ({ params: [tab = ''], query }) {
       ${src?.status === 'rejected' ? `<div class="notice notice-warn" style="margin-bottom:16px">${icon('alert')}<p><b>Tin bị từ chối:</b> ${esc(src.rejectReason)}. Sửa lại rồi gửi duyệt.</p></div>` : ''}
       <form class="formcard" id="jf">
         <label class="field" style="margin-bottom:16px"><span>Tiêu đề</span><input class="input" name="title" required minlength="10" maxlength="150" value="${esc(f.title || '')}" placeholder="Tuyển 5 bảo vệ tòa nhà Quận 1, ca 12 tiếng, bao ở"></label>
+        <label class="field" style="margin-bottom:16px"><span>Vị trí tuyển dụng</span><select class="select" name="role" required><option value="">Chọn vị trí</option>${JOB_GROUPS.map((g) => `<optgroup label="${esc(g.name)}">${g.roles.map((r) => `<option value="${r.id}" ${(f.role || (f.title ? jobRole(f) : '')) === r.id ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
         <div class="grid2">
           <label class="field"><span>Tỉnh/thành</span><select class="select" name="province" required><option value="">Chọn</option>${V.provinces.map((p) => `<option value="${p.slug}" ${f.province === p.slug ? 'selected' : ''}>${p.name}</option>`).join('')}</select></label>
           <label class="field"><span>Quận/huyện</span><select class="select" name="district" required>${districtOpts(f.province, f.district)}</select></label>
         </div>
         <label class="field" style="margin-bottom:16px"><span>Địa chỉ mục tiêu</span><input class="input" name="address" maxlength="200" value="${esc(f.address || '')}" placeholder="Số nhà, đường, tên tòa nhà/KCN"></label>
         <div class="grid3">
-          <label class="field"><span>Loại việc</span><select class="select" name="target" required><option value="">Chọn</option>${V.targets.map((x) => `<option value="${x.id}" ${f.target === x.id ? 'selected' : ''}>${x.name}</option>`).join('')}</select></label>
+          <label class="field"><span>Loại mục tiêu</span><select class="select" name="target" required><option value="">Chọn</option>${V.targets.map((x) => `<option value="${x.id}" ${f.target === x.id ? 'selected' : ''}>${x.name}</option>`).join('')}</select></label>
           <label class="field"><span>Ca làm</span><select class="select" name="shift" required><option value="">Chọn</option>${V.shifts.map((x) => `<option value="${x.id}" ${f.shift === x.id ? 'selected' : ''}>${x.name}</option>`).join('')}</select></label>
           <label class="field"><span>Số lượng cần tuyển</span><input class="input" name="qty" type="number" min="1" max="999" value="${f.qty || 1}"></label>
         </div>

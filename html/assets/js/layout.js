@@ -3,6 +3,7 @@
 import { icon, esc, user, store } from './core.js';
 import { PARTNER_PAGE } from './partners.js';
 import { TOPICS, hotTopicPages, topicPath } from './topics.js';
+import { JOB_GROUPS, POST_CATS, VIDEO_CATS } from './structure.js';
 
 export const SITE_NAME = 'Việc Làm Bảo Vệ';
 export const DEFAULT_TITLE = 'Việc làm bảo vệ - Chuyên trang tuyển dụng bảo vệ uy tín toàn quốc';
@@ -23,7 +24,7 @@ export const ROUTES = [
   [/^\/viec-da-luu$/, () => import('./pages/saved.js')],
   [/^\/tim-kiem$/, () => import('./pages/search.js')],
   [/^\/cong-ty\/([a-z0-9-]+)$/, () => import('./pages/company.js')],
-  [/^\/tin-tuc$/, () => import('./pages/blog.js')],
+  [new RegExp(`^/tin-tuc(?:/(${POST_CATS.map((c) => c.slug).join('|')}))?$`), () => import('./pages/blog.js')],
   [/^\/tin-tuc\/([a-z0-9-]+)$/, () => import('./pages/post.js')],
   [/^\/video(?:\/([a-z0-9-]+))?$/, () => import('./pages/video.js')],
   [/^\/quang-cao-cong-ty-bao-ve$/, () => import('./pages/partners.js')],
@@ -48,11 +49,16 @@ export const NAV = [
   ['blog', '/tin-tuc', 'Tin tức'],
   ['video', '/video', 'Video']
 ];
-// Menu con của "Việc làm": nhóm việc quản lý và ca thời vụ
+// Menu con theo sơ đồ website: Việc làm (nhóm > vị trí), Tin tức và Video (chuyên mục)
 const navTopic = (slug) => { const t = TOPICS.find((x) => x.slug === slug); return [topicPath(t), t.short]; };
-const SUB_MGMT = ['quan-ly', 'co-dong-giam-sat', 'truong-phong-nghiep-vu', 'quan-ly-nhan-su'].map(navTopic);
-const SUB_SEASON = navTopic('thoi-vu');
-const subMenu = () => `<div class="nav-menu"><a href="/viec-lam-bao-ve">Tất cả việc làm bảo vệ</a><a href="${SUB_SEASON[0]}">${SUB_SEASON[1]}</a><p>Tuyển quản lý</p>${SUB_MGMT.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>`;
+const JOB_MENU = JOB_GROUPS.map((g) => ({ head: [topicPath(TOPICS.find((x) => x.group === g.id && !x.role)), g.name], items: g.roles.map((r) => navTopic(r.id)) }));
+const SUBS = {
+  jobs: { cls: 'nav-mega', all: ['/viec-lam-bao-ve', 'Tất cả việc làm'], groups: JOB_MENU },
+  blog: { all: ['/tin-tuc', 'Tất cả tin tức'], groups: [{ items: POST_CATS.map((c) => ['/tin-tuc/' + c.slug, c.name]) }] },
+  video: { all: ['/video', 'Tất cả video'], groups: [{ items: VIDEO_CATS.map((c) => ['/video/' + c.slug, c.name]) }] }
+};
+const subMenu = (k) => { const m = SUBS[k]; return `<div class="nav-menu ${m.cls || ''}"><a class="nav-all" href="${m.all[0]}">${m.all[1]}</a><div class="nav-cols">${m.groups.map((g) => `<div>${g.head ? `<a class="nav-h" href="${g.head[0]}">${g.head[1]}</a>` : ''}${g.items.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</div>`).join('')}</div></div>`; };
+const drawerSub = (k) => SUBS[k].groups.map((g) => (g.head ? `<a class="sub sub-h" href="${g.head[0]}">${g.head[1]}</a>` : '') + g.items.map(([h, t]) => `<a class="sub${g.head ? ' sub-2' : ''}" href="${h}">${esc(t)}</a>`).join('')).join('');
 
 function acctLink(u) {
   if (!u) return { href: '/dang-nhap', label: 'Đăng nhập' };
@@ -75,7 +81,7 @@ export function headerHtml(navKey) {
   return `
   <header class="mast"><div class="wrap">
     ${brand()}
-    <nav class="nav" aria-label="Chính">${NAV.map(([k, h, t]) => { const a = `<a href="${h}" class="${k === navKey ? 'on' : ''}">${t}</a>`; return k === 'jobs' ? `<div class="nav-sub">${a}${subMenu()}</div>` : a; }).join('')}</nav>
+    <nav class="nav" aria-label="Chính">${NAV.map(([k, h, t]) => `<div class="nav-sub"><a href="${h}" class="${k === navKey ? 'on' : ''}">${t}</a>${subMenu(k)}</div>`).join('')}</nav>
     <div class="mast-act">
  ${u?.role === 'employer' ? '' : `<a class="mast-saved" href="/viec-da-luu" title="Việc đã lưu" aria-label="Việc đã lưu">${icon('heart')}${store.get('saved', []).length ? `<em>${store.get('saved', []).length}</em>` : ''}</a>`}
       <button class="btn btn-quick btn-s mast-quick" type="button" data-quick>${icon('bolt')}<span class="q-full">Tạo hồ sơ xin việc nhanh</span><span class="q-short">Hồ sơ xin việc</span></button>
@@ -87,7 +93,7 @@ export function headerHtml(navKey) {
   <div class="drawer" id="drawer"><div class="drawer-bg" data-undrawer></div>
     <div class="drawer-panel" role="dialog" aria-label="Menu">
       <button class="x" type="button" data-undrawer aria-label="Đóng menu">${icon('x')}</button>
-      ${NAV.map(([k, h, t]) => `<a href="${h}">${t}</a>` + (k === 'jobs' ? [...SUB_MGMT, SUB_SEASON].map(([sh, st]) => `<a class="sub" href="${sh}">${st}</a>`).join('') : '')).join('')}
+      ${NAV.map(([k, h, t]) => `<a href="${h}">${t}</a>` + drawerSub(k)).join('')}
       <a href="/chinh-sach/lien-he">Liên hệ</a>
       <a href="${a.href}">${u ? 'Tài khoản của tôi' : 'Đăng nhập / Đăng ký'}</a>
       ${u ? '<a href="#" data-logout>Đăng xuất</a>' : ''}
