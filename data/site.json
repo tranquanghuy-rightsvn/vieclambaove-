@@ -1966,6 +1966,23 @@
    "aggregated": true
   },
   {
+   "id": "dat-viet-2",
+   "name": "Công ty bảo vệ đất việt.",
+   "short": "đất việt.",
+   "initials": "Đ",
+   "color": "#0b6b8a",
+   "logo": "/images/companies/dat-viet-2-c578e949.jpg",
+   "phone": "0908899278",
+   "about": "",
+   "size": "",
+   "founded": "",
+   "rating": null,
+   "reviews": 0,
+   "mst": "",
+   "license": "",
+   "verified": false
+  },
+  {
    "id": "secom-viet-nam",
    "name": "Công ty cổ phần dịch vụ bảo vệ SECOM Việt Nam",
    "short": "SECOM Việt Nam",
@@ -2706,7 +2723,7 @@
    "height": "",
    "desc": "Mô tả công việc:\n- Làm việc theo ca trực được phân công; kiểm soát, bảo vệ ANTT, bảo vệ tài sản, phòng chống cháy nổ\n- Kiểm soát người và phương tiện ra vào khu vực làm việc.\n- Tuần tra, giám sát an ninh, đảm bảo trật tự và an toàn tài sản.\n- Kiểm tra, phát hiện và xử lý kịp thời các tình huống bất thường.\n- Hướng dẫn khách đến liên hệ công tác khi cần thiết.\n- Thực hiện công việc theo sự phân công của quản lý.\nYêu cầu công việc:\n- Ưu tiên người có kinh nghiệm làm công tác bảo vệ.\n- Có phẩm chất đạo đức tốt, chịu khó, trung thực, cẩn thận, hoà nhã, không trong thời gian thi hành kỷ luật hoặc xem xét thi hành kỷ luật và vi phạm pháp luật.\n- Có sức khoẻ tốt, làm việc theo ca.\n- Trình độ văn hoá: Tối thiểu là 9/12.\n- Thu nhập cạnh tranh\n- Thưởng Tháng 13/14, thưởng các ngày lễ, Tết, sinh nhật, kỷ niệm thành lập trường…\n- Đóng đầy đủ BHXH, BHYT, BHTN theo Luật lao động.\n- Phụ cấp ăn trưa\n- Gói bảo hiểm sức khỏe định kỳ hàng năm / bảo hiểm chăm sóc sức khỏe nâng cao.\n- Môi trường làm việc năng động, sáng tạo",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -4146,7 +4163,7 @@
    "height": "",
    "desc": "Mô tả công việc:\n- Quản lý kho kiêm bảo vệ\n- Nhập, xuất, kiểm kê nguồn nguyên vật liệu, vật tư liên quan (sẽ được đào tạo)\n- Lên kế hoạch nhập kho, đặt hàng nguyên vật liệu, đối chiếu số liệu nhập xuất hàng ngày (được đào tạo)\n- Kiểm tra chất lượng nguyên vật liệu đầu vào (được đào tạo)\n- Công tác bảo vệ : kiểm tra vật tư, người ra vào công ty\n- Làm việc 24 giờ nghỉ 24 giờ\nYêu cầu công việc:\n- Giới tính : Nam\n- Độ tuổi : 20 - 40\n- Trình độ chuyên môn : Tốt nghiệp THPT trở lên, biết sử dụng máy tính\n- Cẩn thận, siêng năng, tỷ mỉ và trung thực\n- Lương từ 11 triệu đến 12 triệu\n- Phụ cấp : Cơm trưa\n- Tham gia BHXH, BHYT, BHTN 24/7 đầy đủ\n- Thưởng lễ tết, tháng 13\n- Khen thưởng nhân viên\n- Lương đúng thời hạn",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -5136,7 +5153,7 @@
    "height": "",
    "desc": "Nhiệm vụ kiểm soát an ninh cổng chính và tuần tra xung quanh nhà máy",
    "phone": "0908899278",
-   "views": 26,
+   "views": 27,
    "calls": 1,
    "images": [
     "/images/jobs/95-f93f912f.jpg"
