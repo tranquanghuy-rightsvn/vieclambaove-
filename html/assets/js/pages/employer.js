@@ -40,7 +40,8 @@ export default async function ({ params: [tab = ''], query }) {
   }
   const { company: c, jobs, applications: apps, approveMode } = data;
   const newApps = apps.filter((a) => a.status === 'new').length;
-  const tabs = [['', 'Tổng quan', 'chart'], ['dang-tin', 'Đăng tin', 'plus'], ['tin-dang', 'Tin đã đăng', 'list', jobs.length || ''], ['ung-vien', 'Ứng viên', 'users', newApps || ''], ['tim-ung-vien', 'Tìm ứng viên', 'search'], ['xac-thuc', 'Xác thực công ty', 'shield'], ['cong-ty', 'Thông tin công ty', 'building'], ['trang-cong-ty', 'Trang công ty bằng AI', 'bolt'], ['quang-cao', 'Quảng cáo', 'star'], ['thanh-toan', 'Thanh toán', 'card']];
+  const tabs = [['', 'Tổng quan', 'chart'], ['dang-tin', 'Đăng tin', 'plus'], ['tin-dang', 'Tin đã đăng', 'list', jobs.length || ''], ['ung-vien', 'Ứng viên', 'users', newApps || ''], ['tim-ung-vien', 'Tìm ứng viên', 'search'], ['xac-thuc', 'Xác thực công ty', 'shield'], ['cong-ty', 'Thông tin công ty', 'building'], ['trang-cong-ty', 'Trang công ty bằng AI', 'bolt'], ['top-cong-ty', 'Top công ty', 'star'], ['thanh-toan', 'Thanh toán', 'card']];
+  if (tab === 'quang-cao') return { redirect: '/trang-quan-ly-tuyen-dung/top-cong-ty' };
   if (!tabs.some((t) => t[0] === tab)) return { redirect: '/trang-quan-ly-tuyen-dung' };
   // Tìm ứng viên: tải khi mở tab; lọc tỉnh ở máy chủ, các điều kiện khác lọc ngay trên trình duyệt
   let cands = [];
@@ -48,7 +49,7 @@ export default async function ({ params: [tab = ''], query }) {
     try { cands = (await api('/employer/candidates?tinh=' + encodeURIComponent(query.get('tinh') || ''))).items; } catch (e) { toast(e.message, 'alert'); }
   }
   let ads = null;
-  if (tab === 'quang-cao' || tab === 'thanh-toan') {
+  if (tab === 'top-cong-ty' || tab === 'thanh-toan') {
     try { ads = await api('/employer/ads'); } catch (e) { toast(e.message, 'alert'); }
   }
   let pg = null;
@@ -207,7 +208,7 @@ export default async function ({ params: [tab = ''], query }) {
         <div class="form-foot"><button class="btn btn-primary" type="submit">${c.verifyStatus === 'none' ? 'Gửi xác thực' : 'Gửi xác thực lại'}</button></div>
       </form>`,
 
-    'quang-cao': () => adsView(ads),
+    'top-cong-ty': () => adsView(ads),
 
     'thanh-toan': () => payView(ads),
 
@@ -235,7 +236,7 @@ export default async function ({ params: [tab = ''], query }) {
   function mount(root) {
     const reload = () => go(location.pathname + location.search, { replace: true, keepScroll: true });
 
-    if (tab === 'quang-cao' && ads) adsMount(root, ads, reload);
+    if (tab === 'top-cong-ty' && ads) adsMount(root, ads, reload);
     if (tab === 'thanh-toan' && ads) payMount(root, ads, reload);
     if (tab === 'trang-cong-ty' && pg) aiPageMount(root, c, pg, reload);
 

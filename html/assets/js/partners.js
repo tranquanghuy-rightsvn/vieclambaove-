@@ -5,7 +5,8 @@ import { V, esc, icon, company } from './core.js';
 import { PLACES } from './ads-data.js';
 
 export const PARTNER_PAGE = '/quang-cao-cong-ty-bao-ve';
-export const BUY_PAGE_AD = '/trang-quan-ly-tuyen-dung/quang-cao';
+// Công ty đăng nhập thấy ô trống để mua ngay trên trang (assets/js/ad-buy.js)
+export const BUY_PAGE_AD = '/dang-nhap?vai-tro=nha-tuyen-dung';
 const live = (a) => !a.expiresAt || a.expiresAt > Date.now();
 
 // Quảng cáo quản trị đặt ở 1 khu vực
@@ -17,7 +18,7 @@ export const partnersIn = (slot) => (V.partners || [])
 const fromSpot = (s) => {
   const c = company(s.company);
   if (!c) return null;
-  return { id: 'cty-' + c.id, company: c.id, name: c.name, title: s.title || '', desc: s.desc || '', img: c.logo || '', link: s.link || '/cong-ty/' + c.id, phone: c.phone || '' };
+  return { id: 'cty-' + c.id, company: c.id, name: c.name, title: s.title || '', desc: s.desc || '', img: s.img || c.logo || '', link: s.link || '/cong-ty/' + c.id, phone: c.phone || '' };
 };
 export const paidSpots = (place) => (V.spots || []).filter((s) => s.place === place && live({ expiresAt: s.endsAt }));
 
@@ -45,13 +46,12 @@ export function allAds() {
 const href = (a) => (!a.link ? `href="${PARTNER_PAGE}#cty-${a.id}"` : a.link.startsWith('/') ? `href="${esc(a.link)}"` : `href="${esc(a.link)}" target="_blank" rel="sponsored nofollow noopener"`);
 const pic = (a) => (a.img ? `<span class="spon-img"><img src="${esc(a.img)}" alt="${esc(a.name)}" loading="lazy"></span>` : `<span class="spon-img spon-ph">${icon('shield')}</span>`);
 const card = (a) => `<a class="spon-card" ${href(a)}>${pic(a)}<span class="spon-body"><b>${esc(a.title || a.name)}</b>${a.title ? `<span>${esc(a.name)}</span>` : ''}</span></a>`;
-const empty = `<a class="spon-empty" href="${BUY_PAGE_AD}">${icon('plus', 'ico-s')}<b>Vị trí quảng cáo công ty bảo vệ</b><span>Nhà tuyển dụng mua ngay tại đây</span></a>`;
-
-// wide: hàng ngang trong trang; không wide: cột bên
+export const sponCard = card;
+// wide: hàng ngang trong trang; không wide: cột bên. Chưa có quảng cáo thì ẩn khối (tài khoản công ty vẫn thấy ô để mua)
 export function sponHtml(slot, { wide = true, max = 6 } = {}) {
   const list = placeAds(slot).slice(0, max);
-  return `<section class="spon${wide ? ' spon-wide' : ''}" aria-label="Quảng cáo" data-ad-place="${slot}">
-    <p class="spon-k"><span>Quảng cáo</span>${list.length ? `<span class="spon-links">${list.length < max ? `<a href="${BUY_PAGE_AD}">Đặt quảng cáo</a>` : ''}<a href="${PARTNER_PAGE}">Xem tất cả</a></span>` : ''}</p>
-    <div class="spon-list n${Math.min(3, list.length)}">${list.length ? list.map(card).join('') : empty}</div>
+  return `<section class="spon${wide ? ' spon-wide' : ''}" aria-label="Quảng cáo" data-ad-place="${slot}"${list.length ? '' : ' hidden'}>
+    <p class="spon-k"><span>Quảng cáo</span><span class="spon-links"><a href="${PARTNER_PAGE}">Xem tất cả</a></span></p>
+    <div class="spon-list n${Math.min(3, list.length)}">${list.map(card).join('')}</div>
   </section>`;
 }
