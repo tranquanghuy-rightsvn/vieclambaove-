@@ -5,7 +5,7 @@ import { qrSvg, vietQr } from './qr.js';
 
 const PAY = '/trang-quan-ly-tuyen-dung/thanh-toan';
 const day = (ms) => new Date(ms).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
-const ST = { pending: ['st-wait', 'Chờ xác minh'], done: ['st-live', 'Đã cộng tiền'], rejected: ['st-soon', 'Không nhận được tiền'], cancelled: ['st-off', 'Đã huỷ'] };
+const ST = { unpaid: ['st-off', 'Chưa báo chuyển khoản'], pending: ['st-wait', 'Đã chuyển, chờ xác minh'], done: ['st-live', 'Đã cộng tiền'], rejected: ['st-soon', 'Không nhận được tiền'], cancelled: ['st-off', 'Đã huỷ'] };
 const failBox = (href) => `<div class="empty"><h3>Không tải được dữ liệu</h3><a class="btn btn-primary" href="${href}">Thử lại</a></div>`;
 
 const post = async (btn, path, body, msg, reload, label = 'Đang xử lý…') => {
@@ -23,7 +23,7 @@ const adStatus = (b) => (!b || b.status === 'live' ? '<span class="mute">Trừ s
 // Lịch sử giao dịch: tiền nạp (+) và tiền đã dùng (-), mới nhất trước
 function history(a) {
   const rows = [
-    ...a.deposits.map((d) => ({ t: d.created_at, what: `Nạp tiền, mã ${esc(d.code)}`, amt: d.status === 'done' ? d.received : d.amount, plus: true, st: d.status, note: d.note })),
+    ...a.deposits.map((d) => ({ t: d.created_at, what: `Nạp tiền, mã ${esc(d.code)}`, amt: d.status === 'done' ? d.received : d.amount, plus: true, st: d.status === 'pending' && !d.paid_at ? 'unpaid' : d.status, note: d.note })),
     ...a.bookings.map((b) => ({ t: b.created_at || b.starts_at, what: `${PLACES[b.place]?.name || 'Quảng cáo'}: ${posName(b.place, b.pos)}, ${b.days} ngày${b.amount ? '' : ' (chuyển từ quảng cáo cũ)'}`, amt: b.amount, ad: b })),
     ...(a.orders || []).map((o) => ({ t: o.created_at, what: `${PLACES[o.slot]?.name || 'Quảng cáo trên trang'}, ${o.days} ngày`, amt: o.amount }))
   ].sort((x, y) => y.t - x.t);
@@ -36,9 +36,9 @@ function history(a) {
 
 export function payView(a) {
   if (!a) return failBox(PAY);
-  const wait = a.deposits.filter((d) => d.status === 'pending');
+  const open = a.deposits.filter((d) => d.status === 'pending' && !d.paid_at), wait = a.deposits.filter((d) => d.status === 'pending' && d.paid_at);
   return `<div class="desk-title"><div><h1>Thanh toán</h1><p>Nạp tiền vào tài khoản bằng chuyển khoản qua mã QR. Quản trị xác minh xong, số dư dùng để mua quảng cáo và các dịch vụ khác của website.</p></div></div>
-  <ol class="pay-steps"><li><b>1</b>Chọn số tiền</li><li><b>2</b>Quét mã QR, chuyển khoản đúng nội dung</li><li><b>3</b>Quản trị xác minh, cộng vào số dư</li><li><b>4</b>Dùng số dư mua dịch vụ</li></ol>
+  <ol class="pay-steps"><li><b>1</b>Chọn số tiền, tạo mã QR</li><li><b>2</b>Quét mã, chuyển khoản đúng nội dung</li><li><b>3</b>Bấm "Tôi đã chuyển khoản"</li><li><b>4</b>Quản trị xác minh, cộng vào số dư</li></ol>
   <div class="ad-top">
     <section class="formcard ad-bal"><span>Số dư</span><b>${vnd(a.balance)}</b>${wait.length ? `<small class="mute">${wait.length} lệnh nạp chờ xác minh</small>` : ''}<a class="btn btn-soft btn-s" href="/trang-quan-ly-tuyen-dung/top-cong-ty">${icon('star')}Mua quảng cáo công ty</a></section>
     <section class="formcard"><h3>Nạp tiền</h3>
@@ -46,12 +46,14 @@ export function payView(a) {
       <form id="adDep" class="ad-dep"><label class="field"><span>Hoặc nhập số tiền (từ ${vnd(DEP_MIN)})</span><input class="input" name="amount" inputmode="numeric" placeholder="500.000" required></label><button class="btn btn-primary" type="submit">${icon('card')}Tạo mã QR</button></form>` : '<p class="mute">Chưa mở nạp tiền. Vui lòng liên hệ 09 86 86 48 78.</p>'}
     </section>
   </div>
-  ${a.bank ? wait.map((d) => `<section class="formcard ad-pay">
+  ${wait.length ? `<section class="formcard pay-wait">${icon('clock')}<div><b>Đang chờ quản trị xác minh</b>${wait.map((d) => `<p>${vnd(d.amount)} · mã <b>${esc(d.code)}</b> · báo chuyển ${day(d.paid_at)}${d.payer ? ` · người chuyển: ${esc(d.payer)}` : ''}</p>`).join('')}<small class="mute">Tiền được cộng vào số dư sau khi quản trị đối chiếu sao kê (thường trong giờ làm việc).</small></div></section>` : ''}
+  ${a.bank ? open.map((d) => `<section class="formcard ad-pay">
     <div class="ad-qrbox" data-qr="${d.id}"></div>
     <div><h3>Chuyển khoản ${vnd(d.amount)}</h3>
-      <ul class="kv"><li><span>Ngân hàng</span><b>${esc(a.bank.bank)}</b></li><li><span>Số tài khoản</span><b>${esc(a.bank.account)}</b></li><li><span>Chủ tài khoản</span><b>${esc(a.bank.holder)}</b></li><li><span>Số tiền</span><b>${vnd(d.amount)}</b></li><li><span>Nội dung</span><b>${esc(d.code)}</b></li></ul>
-      <p class="mute">Quét mã bằng ứng dụng ngân hàng hoặc chuyển khoản <b>đúng nội dung ${esc(d.code)}</b>. Tiền được cộng vào số dư sau khi quản trị xác minh (thường trong giờ làm việc).</p>
-      <button class="linkbtn" type="button" data-cancel="${d.id}">Huỷ lệnh này</button></div></section>`).join('') : ''}
+      <ul class="kv"><li><span>Ngân hàng</span><b>${esc(a.bank.bank)}</b></li><li><span>Số tài khoản</span><b>${esc(a.bank.account)}</b></li>${a.bank.holder ? `<li><span>Chủ tài khoản</span><b>${esc(a.bank.holder)}</b></li>` : ''}<li><span>Số tiền</span><b>${vnd(d.amount)}</b></li><li><span>Nội dung</span><b>${esc(d.code)}</b></li></ul>
+      <p class="mute">Quét mã bằng ứng dụng ngân hàng hoặc chuyển khoản <b>đúng nội dung ${esc(d.code)}</b>. Chuyển xong bấm nút bên dưới để quản trị xác minh.</p>
+      <form class="pay-done" data-paid="${d.id}"><label class="field"><span>Tên hoặc số tài khoản người chuyển (không bắt buộc, giúp đối soát nhanh)</span><input class="input" name="payer" maxlength="120" placeholder="VD: NGUYEN VAN A - 0123456789"></label>
+        <div class="pay-done-acts"><button class="btn btn-primary" type="submit">${icon('check')}Tôi đã chuyển khoản</button><button class="linkbtn" type="button" data-cancel="${d.id}">Huỷ lệnh này</button></div></form></div></section>`).join('') : ''}
   ${history(a)}`;
 }
 
@@ -60,6 +62,10 @@ export function payMount(root, a, reload) {
     const d = a.deposits.find((x) => x.id === Number(el.dataset.qr));
     el.innerHTML = qrSvg(vietQr({ bin: a.bank.bin, account: a.bank.account, amount: d.amount, memo: d.code }));
   });
+  $$('[data-paid]', root).forEach((fm) => fm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    post(e.submitter, `/employer/ads/deposit/${fm.dataset.paid}/paid`, { payer: fm.elements.payer.value.trim() }, 'Đã gửi. Quản trị sẽ đối chiếu và cộng tiền vào số dư.', reload, 'Đang gửi…');
+  }));
   const form = $('#adDep', root);
   if (!form) return;
   const read = () => Number(form.elements.amount.value.replace(/\D/g, ''));
