@@ -13,6 +13,7 @@ function setMeta(name, content, attr = 'name') {
 
 const notFound = async () => ({ default: notFoundPage });
 
+const PICK = window.parent !== window && new URLSearchParams(location.search).has('chon-quang-cao');
 const main = $('#main');
 let first = true;
 async function render({ keepScroll = false } = {}) {
@@ -51,6 +52,8 @@ async function render({ keepScroll = false } = {}) {
   $('#header').innerHTML = cleanLinks(headerHtml(page.nav));
   $('#footer').innerHTML = cleanLinks(footerHtml(path));
   page.mount?.(main);
+  // Khung chọn vị trí quảng cáo (trang quản lý nhà tuyển dụng nhúng trang thật vào iframe)
+  if (PICK) (await import('./ad-pick.js')).attach(main);
 
   if (!keepScroll) {
     const target = location.hash && document.getElementById(location.hash.slice(1));

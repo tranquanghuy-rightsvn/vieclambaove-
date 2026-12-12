@@ -1,3 +1,4 @@
+import { sponHtml } from '../partners.js';
 import { V, $, esc, icon, url, jobRow, pagerHtml, crumbs, SITE } from '../core.js';
 import { TOPICS, TOPIC_MOVED, parseTopic, topicJobs, topicPath, topicTitle, topicPages } from '../topics.js';
 import { groupById } from '../structure.js';
@@ -49,6 +50,7 @@ export default function ({ params: [rest], query }) {
     <div class="topic-grid">
       <section aria-live="polite"><div class="jlist" id="tpList">${list(page)}</div><div id="tpPg">${pagerHtml(page, pages)}</div></section>
       <aside class="topic-side">
+        ${sponHtml('trang-con', { wide: false })}
         ${grp ? `<div class="side-box"><h2>${esc(grp.name)}</h2><div class="chip-links">${[gTopic, ...grp.roles.map((r) => TOPICS.find((x) => x.role === r.id))].map((x) => `<a class="chip-link${x === t ? ' on' : ''}" href="${topicPath(x, pv)}">${esc(x.short)}<em>${topicJobs(x, pv).length}</em></a>`).join('')}</div></div>` : ''}
         ${sameTopic.length ? `<div class="side-box"><h2>${esc(t.short)} theo tỉnh</h2><div class="chip-links">${(pv ? [{ t, pv: null, n: topicJobs(t).length }] : []).map((x) => `<a class="chip-link" href="${topicPath(t)}">Toàn quốc<em>${x.n}</em></a>`).join('')}${sameTopic.map(chip).join('')}</div></div>` : ''}
         <div class="side-box"><h2>Tìm kiếm nhiều${pv ? ' tại ' + esc(pv.name) : ''}</h2><div class="chip-links">${(samePlace.length ? samePlace : all.filter((x) => !x.pv && x.t !== t)).map(chip).join('')}</div></div>

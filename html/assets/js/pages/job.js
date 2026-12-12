@@ -1,3 +1,4 @@
+import { sponHtml } from '../partners.js';
 import { roleById } from '../structure.js';
 import { TOPICS, topicPath } from '../topics.js';
 import { jobRole } from '../core.js';
@@ -110,6 +111,7 @@ export default function ({ params: [id] }) {
 
     <aside class="aside">
       ${apply}
+      ${sponHtml('trang-con', { wide: false, max: 4 })}
       <div class="box">
         <div class="co-mini">${mono(c)}<div><b>${esc(c.name)}</b>${c.rating ? `<span class="stars">★ ${c.rating}</span> <span class="mute">(${c.reviews} đánh giá)</span>` : ''}</div></div>
         <ul class="kv">
