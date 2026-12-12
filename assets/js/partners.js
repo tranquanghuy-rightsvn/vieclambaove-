@@ -1,22 +1,56 @@
-// Quảng cáo công ty bảo vệ: chọn quảng cáo theo vị trí, đúng thứ tự quản trị đã xếp.
+// Quảng cáo công ty bảo vệ. Mỗi khu vực (trang chủ, tin tức, video, trang con) có các ô đánh số:
+// ô công ty đã mua đứng đúng vị trí, ô còn trống lấp bằng quảng cáo quản trị đặt (đúng thứ tự đã xếp).
 // Class đặt "spon" (không dùng "ad", "banner") để trình chặn quảng cáo không ẩn nhầm.
-import { V, esc, icon } from './core.js';
+import { V, esc, icon, company } from './core.js';
+import { PLACES } from './ads-data.js';
 
 export const PARTNER_PAGE = '/quang-cao-cong-ty-bao-ve';
+export const BUY_PAGE_AD = '/trang-quan-ly-tuyen-dung/quang-cao';
+const live = (a) => !a.expiresAt || a.expiresAt > Date.now();
+
+// Quảng cáo quản trị đặt ở 1 khu vực
 export const partnersIn = (slot) => (V.partners || [])
-  .filter((a) => a.slots?.[slot] != null && (!a.expiresAt || a.expiresAt > Date.now()))
+  .filter((a) => !a.company && a.slots?.[slot] != null && live(a))
   .sort((a, b) => a.slots[slot] - b.slots[slot] || a.id - b.id);
+
+// Quảng cáo công ty tự mua: dạng giống quảng cáo quản trị (tên, logo, SĐT theo công ty)
+const fromSpot = (s) => {
+  const c = company(s.company);
+  if (!c) return null;
+  return { id: 'cty-' + c.id, company: c.id, name: c.name, title: s.title || '', desc: s.desc || '', img: c.logo || '', link: s.link || '/cong-ty/' + c.id, phone: c.phone || '' };
+};
+export const paidSpots = (place) => (V.spots || []).filter((s) => s.place === place && live({ expiresAt: s.endsAt }));
+
+// Danh sách hiển thị theo thứ tự ô 1..n
+export function placeAds(place) {
+  const n = PLACES[place]?.n || 6;
+  const paid = new Map(paidSpots(place).map((s) => [s.pos, fromSpot(s)]).filter((x) => x[1]));
+  const house = partnersIn(place);
+  const out = [];
+  for (let pos = 1; pos <= n; pos++) {
+    const a = paid.get(pos) || house.shift();
+    if (a) out.push(a);
+  }
+  return out;
+}
+
+// Trang /quang-cao-cong-ty-bao-ve: công ty đang mua quảng cáo (mỗi công ty 1 lần) rồi quảng cáo quản trị
+export function allAds() {
+  const seen = new Set();
+  const paid = (V.spots || []).filter((s) => (s.place || 'top') !== 'top' && live({ expiresAt: s.endsAt }))
+    .sort((a, b) => a.pos - b.pos).map(fromSpot).filter((a) => a && !seen.has(a.company) && seen.add(a.company));
+  return [...paid, ...partnersIn('trang')];
+}
 
 const href = (a) => (!a.link ? `href="${PARTNER_PAGE}#cty-${a.id}"` : a.link.startsWith('/') ? `href="${esc(a.link)}"` : `href="${esc(a.link)}" target="_blank" rel="sponsored nofollow noopener"`);
 const pic = (a) => (a.img ? `<span class="spon-img"><img src="${esc(a.img)}" alt="${esc(a.name)}" loading="lazy"></span>` : `<span class="spon-img spon-ph">${icon('shield')}</span>`);
 const card = (a) => `<a class="spon-card" ${href(a)}>${pic(a)}<span class="spon-body"><b>${esc(a.title || a.name)}</b>${a.title ? `<span>${esc(a.name)}</span>` : ''}</span></a>`;
-export const BUY_PAGE_AD = '/trang-quan-ly-tuyen-dung/quang-cao#qc-trang';
 const empty = `<a class="spon-empty" href="${BUY_PAGE_AD}">${icon('plus', 'ico-s')}<b>Vị trí quảng cáo công ty bảo vệ</b><span>Nhà tuyển dụng mua ngay tại đây</span></a>`;
 
 // wide: hàng ngang trong trang; không wide: cột bên
 export function sponHtml(slot, { wide = true, max = 6 } = {}) {
-  const list = partnersIn(slot).slice(0, max);
-  return `<section class="spon${wide ? ' spon-wide' : ''}" aria-label="Quảng cáo">
+  const list = placeAds(slot).slice(0, max);
+  return `<section class="spon${wide ? ' spon-wide' : ''}" aria-label="Quảng cáo" data-ad-place="${slot}">
     <p class="spon-k"><span>Quảng cáo</span>${list.length ? `<span class="spon-links">${list.length < max ? `<a href="${BUY_PAGE_AD}">Đặt quảng cáo</a>` : ''}<a href="${PARTNER_PAGE}">Xem tất cả</a></span>` : ''}</p>
     <div class="spon-list n${Math.min(3, list.length)}">${list.length ? list.map(card).join('') : empty}</div>
   </section>`;

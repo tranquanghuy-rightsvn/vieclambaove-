@@ -11,7 +11,7 @@ export const companyList = () => {
 const inBuild = !!globalThis.process?.versions?.node;
 export function topCompanies(size) {
   const all = companyList();
-  const paid = new Map((V.spots || []).filter((s) => s.endsAt > Date.now()).map((s) => [s.pos, all.find((x) => x.c.id === s.company)]).filter((x) => x[1]));
+  const paid = new Map((V.spots || []).filter((s) => (s.place || 'top') === 'top' && s.endsAt > Date.now()).map((s) => [s.pos, all.find((x) => x.c.id === s.company)]).filter((x) => x[1]));
   const held = new Set([...paid.values()]);
   const rand = (list) => (inBuild ? list : list.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]));
   const free = all.filter((x) => !held.has(x));

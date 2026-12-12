@@ -1,5 +1,7 @@
 import { V, $, $$, esc, icon, url, mono, jobRow, activeJobs, inTarget, pagerHtml, company, province, SITE } from '../core.js';
 import { companyList, topCompanies, coBox } from './companies.js';
+import { sponHtml } from '../partners.js';
+import { PLACES } from '../ads-data.js';
 import { card as videoCard } from './video.js';
 import { TOPICS } from '../topics.js';
 import { go } from '../router.js';
@@ -59,6 +61,8 @@ export default function () {
       <div class="tiles">${tiles.map(([t, h, ic, n]) => `<a class="tile" href="${h}"><span class="tile-ic">${icon(ic)}</span><b>${esc(t)}</b><small>${n} việc làm</small></a>`).join('')}</div>
     </section>
 
+    ${sponHtml('trang-chu')}
+
     ${hot && hotCo ? `<a class="hbanner" href="${url.job(hot)}">
       <span class="hb-ad">Nổi bật</span>
       <div class="hb-text">
@@ -83,8 +87,8 @@ export default function () {
     </section>
 
     <section class="panel-box" aria-labelledby="coH">
-      <div class="pb-head"><h2 id="coH">Công ty bảo vệ tuyển dụng tiêu biểu</h2>${tops.length > 18 ? `<a class="more" href="/cong-ty-tuyen-dung">Xem tất cả ${tops.length} công ty ${icon('arrow', 'ico-s')}</a>` : ''}</div>
-      <div class="cogrid">${topCompanies(18).map(coBox).join('')}</div>
+      <div class="pb-head"><h2 id="coH">Công ty bảo vệ tuyển dụng tiêu biểu</h2>${tops.length > PLACES.top.n ? `<a class="more" href="/cong-ty-tuyen-dung">Xem tất cả ${tops.length} công ty ${icon('arrow', 'ico-s')}</a>` : ''}</div>
+      <div class="cogrid" data-ad-place="top">${topCompanies(PLACES.top.n).map(coBox).join('')}</div>
     </section>
 
 

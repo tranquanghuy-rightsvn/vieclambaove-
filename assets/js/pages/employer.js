@@ -1,7 +1,7 @@
 import { V, $, $$, esc, icon, user, toast, deskNav, url, num, modal, closeModal, api, busy, syncMe, mono, uploadImage, hasLink, jobRole } from '../core.js';
 import { JOB_GROUPS } from '../structure.js';
 import { go } from '../router.js';
-import { adsView, adsMount } from '../ads-page.js';
+import { adsView, adsMount, payView, payMount } from '../ads-page.js';
 import { aiPageView, aiPageMount } from '../ai-page.js';
 
 const DAY = 864e5;
@@ -40,7 +40,7 @@ export default async function ({ params: [tab = ''], query }) {
   }
   const { company: c, jobs, applications: apps, approveMode } = data;
   const newApps = apps.filter((a) => a.status === 'new').length;
-  const tabs = [['', 'Tổng quan', 'chart'], ['dang-tin', 'Đăng tin', 'plus'], ['tin-dang', 'Tin đã đăng', 'list', jobs.length || ''], ['ung-vien', 'Ứng viên', 'users', newApps || ''], ['tim-ung-vien', 'Tìm ứng viên', 'search'], ['xac-thuc', 'Xác thực công ty', 'shield'], ['cong-ty', 'Thông tin công ty', 'building'], ['trang-cong-ty', 'Trang công ty bằng AI', 'bolt'], ['quang-cao', 'Quảng cáo', 'star']];
+  const tabs = [['', 'Tổng quan', 'chart'], ['dang-tin', 'Đăng tin', 'plus'], ['tin-dang', 'Tin đã đăng', 'list', jobs.length || ''], ['ung-vien', 'Ứng viên', 'users', newApps || ''], ['tim-ung-vien', 'Tìm ứng viên', 'search'], ['xac-thuc', 'Xác thực công ty', 'shield'], ['cong-ty', 'Thông tin công ty', 'building'], ['trang-cong-ty', 'Trang công ty bằng AI', 'bolt'], ['quang-cao', 'Quảng cáo', 'star'], ['thanh-toan', 'Thanh toán', 'card']];
   if (!tabs.some((t) => t[0] === tab)) return { redirect: '/trang-quan-ly-tuyen-dung' };
   // Tìm ứng viên: tải khi mở tab; lọc tỉnh ở máy chủ, các điều kiện khác lọc ngay trên trình duyệt
   let cands = [];
@@ -48,7 +48,7 @@ export default async function ({ params: [tab = ''], query }) {
     try { cands = (await api('/employer/candidates?tinh=' + encodeURIComponent(query.get('tinh') || ''))).items; } catch (e) { toast(e.message, 'alert'); }
   }
   let ads = null;
-  if (tab === 'quang-cao') {
+  if (tab === 'quang-cao' || tab === 'thanh-toan') {
     try { ads = await api('/employer/ads'); } catch (e) { toast(e.message, 'alert'); }
   }
   let pg = null;
@@ -209,6 +209,8 @@ export default async function ({ params: [tab = ''], query }) {
 
     'quang-cao': () => adsView(ads),
 
+    'thanh-toan': () => payView(ads),
+
     'trang-cong-ty': () => aiPageView(c, pg),
 
     'cong-ty': () => `
@@ -234,6 +236,7 @@ export default async function ({ params: [tab = ''], query }) {
     const reload = () => go(location.pathname + location.search, { replace: true, keepScroll: true });
 
     if (tab === 'quang-cao' && ads) adsMount(root, ads, reload);
+    if (tab === 'thanh-toan' && ads) payMount(root, ads, reload);
     if (tab === 'trang-cong-ty' && pg) aiPageMount(root, c, pg, reload);
 
     /* Đăng / sửa tin */

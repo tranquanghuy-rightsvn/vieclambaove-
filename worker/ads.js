@@ -1,48 +1,42 @@
-// Nạp tiền + mua vị trí mục "Công ty bảo vệ tuyển dụng tiêu biểu": /api/employer/ads* và phần quản trị
+// Thanh toán (nạp tiền chuyển khoản, quản trị xác nhận) + mua vị trí quảng cáo bằng số dư: /api/employer/ads* và phần quản trị
 import { fail, json, now, DAY, body, str, rateLimit } from './lib.js';
 import { markDirty, getKv, setKv } from './publish.js';
-import { AD_SPOTS, adPrice, AD_DAYS_MAX, DEP_MIN, DEP_MAX, BANKS, PAGE_SLOTS, PAGE_AD_PRICE, PAGE_AD_MAX } from '../assets/js/ads-data.js';
+import { PLACES, adPrice, posName, AD_DAYS_MAX, DEP_MIN, DEP_MAX, BANKS } from '../assets/js/ads-data.js';
 
+// Số dư = tiền đã xác nhận - tiền mua vị trí - tiền mua quảng cáo trên trang theo cách cũ (page_ad_orders)
 const BALANCE = `(COALESCE((SELECT SUM(received) FROM deposits WHERE company_id = ?1 AND status = 'done'), 0)
   - COALESCE((SELECT SUM(amount) FROM ad_bookings WHERE company_id = ?1), 0)
   - COALESCE((SELECT SUM(amount) FROM page_ad_orders WHERE company_id = ?1), 0))`;
 export const balanceOf = (env, id) => env.DB.prepare(`SELECT ${BALANCE} AS n`).bind(id).first('n');
-const activeSpots = async (env) => (await env.DB.prepare(`SELECT b.pos, b.company_id, b.ends_at, c.name FROM ad_bookings b JOIN companies c ON c.id = b.company_id
-  WHERE b.ends_at > ? ORDER BY b.pos`).bind(now()).all()).results;
 
-// Quảng cáo trên trang do NTD mua: dòng partners có company_id, có vị trí `slot`
-const inSlot = (slot) => `json_extract(slots, '$."${slot}"') IS NOT NULL`;
-const usedIn = (env, slot, co) => env.DB.prepare(`SELECT COUNT(*) AS n FROM partners WHERE company_id != '' AND company_id != ? AND published = 1 AND expires_at > ? AND ${inSlot(slot)}`).bind(co, now()).first('n');
+// Ô đang có người mua: gộp các lần gia hạn (cùng công ty, cùng ô) thành 1, hạn = lần gia hạn cuối
+const activeSpots = async (env) => (await env.DB.prepare(`SELECT b.place, b.pos, b.company_id, MAX(b.ends_at) AS ends_at, c.name, c.locked
+  FROM ad_bookings b JOIN companies c ON c.id = b.company_id WHERE b.ends_at > ? GROUP BY b.place, b.pos, b.company_id ORDER BY b.place, b.pos`).bind(now()).all()).results;
 
-async function pageState(env, co) {
-  const mine = (await env.DB.prepare("SELECT id, title, descr, link, slots, expires_at FROM partners WHERE company_id = ? ORDER BY updated_at DESC").bind(co.id).all()).results;
-  const slots = await Promise.all(PAGE_SLOTS.map(async ([id, name]) => {
-    const own = mine.find((x) => JSON.parse(x.slots || '{}')[id] != null);
-    return { id, name, used: await usedIn(env, id, co.id), endsAt: own?.expires_at > now() ? own.expires_at : 0 };
-  }));
-  const last = mine[0];
-  const orders = (await env.DB.prepare('SELECT slot, days, price, amount, created_at FROM page_ad_orders WHERE company_id = ? ORDER BY id DESC LIMIT 50').bind(co.id).all()).results;
-  return { slots, orders, content: last ? { title: last.title, desc: last.descr, link: last.link } : null };
-}
-
-// Nội dung quảng cáo NTD nhập: tiêu đề, mô tả ngắn, link (không bắt buộc, mặc định trang công ty)
+// Nội dung quảng cáo công ty nhập: tiêu đề, mô tả ngắn, link (không bắt buộc, mặc định trang công ty)
 function adContent(b) {
   const title = str(b.title, 120), desc = str(b.desc, 300), link = str(b.link, 300);
   if (title.length < 5) fail(400, 'Tiêu đề quảng cáo cần ít nhất 5 ký tự.');
   if (link && !/^https?:\/\/[^\s<>"]+\.[^\s<>"]+$/i.test(link)) fail(400, 'Link website không hợp lệ (bắt đầu bằng https://).');
   return { title, desc, link };
 }
+const saveContent = (env, co, c) => env.DB.prepare(`INSERT INTO ad_content (company_id, title, descr, link, updated_at) VALUES (?, ?, ?, ?, ?)
+  ON CONFLICT(company_id) DO UPDATE SET title = excluded.title, descr = excluded.descr, link = excluded.link, updated_at = excluded.updated_at`)
+  .bind(co.id, c.title, c.desc, c.link, now()).run();
 
 async function state(env, co) {
-  const [balance, spots, deps, books, bank, page] = await Promise.all([
+  const [balance, spots, deps, books, orders, content, bank] = await Promise.all([
     balanceOf(env, co.id), activeSpots(env),
-    env.DB.prepare('SELECT id, code, amount, received, status, note, created_at FROM deposits WHERE company_id = ? ORDER BY id DESC LIMIT 50').bind(co.id).all(),
-    env.DB.prepare('SELECT pos, days, price, amount, starts_at, ends_at FROM ad_bookings WHERE company_id = ? ORDER BY id DESC LIMIT 50').bind(co.id).all(),
-    getKv(env, 'bank', null),
-    pageState(env, co)
+    env.DB.prepare('SELECT id, code, amount, received, status, note, created_at, done_at FROM deposits WHERE company_id = ? ORDER BY id DESC LIMIT 100').bind(co.id).all(),
+    env.DB.prepare('SELECT place, pos, days, price, amount, starts_at, ends_at, created_at FROM ad_bookings WHERE company_id = ? ORDER BY id DESC LIMIT 100').bind(co.id).all(),
+    env.DB.prepare('SELECT slot, days, price, amount, created_at FROM page_ad_orders WHERE company_id = ? ORDER BY id DESC LIMIT 50').bind(co.id).all(),
+    env.DB.prepare('SELECT title, descr, link FROM ad_content WHERE company_id = ?').bind(co.id).first(),
+    getKv(env, 'bank', null)
   ]);
-  return json({ balance, bank, deposits: deps.results, bookings: books.results, page,
-    spots: spots.map((s) => ({ pos: s.pos, name: s.name, mine: s.company_id === co.id, endsAt: s.ends_at })) });
+  return json({
+    balance, bank, content: content ? { title: content.title, desc: content.descr, link: content.link } : null, deposits: deps.results, bookings: books.results, orders: orders.results,
+    spots: spots.map((s) => ({ place: s.place, pos: s.pos, company: s.company_id, name: s.name, mine: s.company_id === co.id, endsAt: s.ends_at }))
+  });
 }
 
 export async function employerAds(req, env, co, p, m) {
@@ -68,83 +62,68 @@ export async function employerAds(req, env, co, p, m) {
     await env.DB.prepare("UPDATE deposits SET status = 'cancelled', done_at = ? WHERE id = ? AND company_id = ? AND status = 'pending'").bind(now(), Number(cm[1]), co.id).run();
     return state(env, co);
   }
+  // Mua 1 ô cụ thể (hoặc gia hạn ô công ty đang giữ)
   if (p === '/ads/buy') {
     await rateLimit(req, 'ad-buy', 30, 3600);
-    const pos = Number(b.pos), days = Number(b.days);
-    if (!Number.isInteger(pos) || pos < 1 || pos > AD_SPOTS) fail(400, 'Chọn vị trí muốn mua.');
+    const place = PLACES[b.place] ? b.place : '', pos = Number(b.pos), days = Number(b.days);
+    if (!place) fail(400, 'Chọn khu vực quảng cáo.');
+    if (!Number.isInteger(pos) || pos < 1 || pos > PLACES[place].n) fail(400, 'Chọn vị trí muốn mua.');
     if (!Number.isInteger(days) || days < 1 || days > AD_DAYS_MAX) fail(400, `Số ngày từ 1 đến ${AD_DAYS_MAX}.`);
-    const price = adPrice(pos), amount = price * days, t = now();
+    const price = adPrice(place, pos), amount = price * days, t = now();
     if (Number(b.total) !== amount) fail(409, 'Giá vừa thay đổi. Vui lòng tải lại trang.');
-    // 1 câu lệnh duy nhất: vị trí phải trống, công ty chưa giữ vị trí nào, số dư đủ → không bán trùng, không âm tiền
-    const r = await env.DB.prepare(`INSERT INTO ad_bookings (company_id, pos, days, price, amount, starts_at, ends_at)
-      SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7
-      WHERE NOT EXISTS (SELECT 1 FROM ad_bookings WHERE ends_at > ?6 AND (pos = ?2 OR company_id = ?1)) AND ${BALANCE} >= ?5`)
-      .bind(co.id, pos, days, price, amount, t, t + days * DAY).run();
+    // Quảng cáo trên trang cần nội dung (tiêu đề...); gửi kèm thì lưu luôn
+    if (place !== 'top') {
+      if (b.title != null) await saveContent(env, co, adContent(b));
+      else if (!(await env.DB.prepare('SELECT 1 AS x FROM ad_content WHERE company_id = ?').bind(co.id).first('x'))) fail(400, 'Nhập tiêu đề quảng cáo trước khi mua.');
+    }
+    // 1 câu lệnh: ô không do công ty khác giữ, công ty chưa giữ ô khác ở khu vực này, số dư đủ → không bán trùng, không âm tiền.
+    // Gia hạn: bắt đầu từ hạn hiện tại của chính ô đó.
+    const r = await env.DB.prepare(`INSERT INTO ad_bookings (company_id, place, pos, days, price, amount, starts_at, ends_at, created_at)
+      SELECT ?1, ?2, ?3, ?4, ?5, ?6, s, s + ?7, ?8 FROM (SELECT MAX(?8, COALESCE((SELECT MAX(ends_at) FROM ad_bookings WHERE company_id = ?1 AND place = ?2 AND pos = ?3), 0)) AS s)
+      WHERE NOT EXISTS (SELECT 1 FROM ad_bookings WHERE place = ?2 AND ends_at > ?8 AND ((pos = ?3 AND company_id != ?1) OR (pos != ?3 AND company_id = ?1)))
+        AND ${BALANCE} >= ?6`)
+      .bind(co.id, place, pos, days, price, amount, days * DAY, t).run();
     if (!r.meta.changes) {
-      const spots = await activeSpots(env);
-      if (spots.some((s) => s.company_id === co.id)) fail(409, 'Công ty đang giữ một vị trí. Hết hạn mới mua vị trí khác được.');
-      if (spots.some((s) => s.pos === pos)) fail(409, `Top ${pos} đã có công ty mua. Vui lòng chọn vị trí còn trống.`);
-      fail(402, 'Số dư không đủ. Vui lòng nạp thêm tiền.');
+      const spots = (await activeSpots(env)).filter((s) => s.place === place);
+      const own = spots.find((s) => s.company_id === co.id);
+      if (own && own.pos !== pos) fail(409, `Công ty đang giữ ${posName(place, own.pos)}. Mỗi khu vực chỉ giữ 1 vị trí, hết hạn mới mua vị trí khác được.`);
+      if (spots.some((s) => s.pos === pos)) fail(409, `${posName(place, pos)} vừa có công ty khác mua. Vui lòng chọn vị trí còn trống.`);
+      fail(402, 'Số dư không đủ. Vui lòng nạp thêm tiền ở mục Thanh toán.');
     }
     await markDirty(env);
     return state(env, co);
   }
-  if (p === '/ads/page/buy') {
-    await rateLimit(req, 'ad-buy', 30, 3600);
-    const slot = PAGE_SLOTS.find((x) => x[0] === b.slot)?.[0], days = Number(b.days);
-    if (!slot) fail(400, 'Chọn trang muốn đặt quảng cáo.');
-    if (!Number.isInteger(days) || days < 1 || days > AD_DAYS_MAX) fail(400, `Số ngày từ 1 đến ${AD_DAYS_MAX}.`);
-    const c = adContent(b), amount = PAGE_AD_PRICE * days, t = now();
-    if (Number(b.total) !== amount) fail(409, 'Giá vừa thay đổi. Vui lòng tải lại trang.');
-    const own = (await env.DB.prepare(`SELECT id, expires_at FROM partners WHERE company_id = ? AND ${inSlot(slot)} LIMIT 1`).bind(co.id).first());
-    const active = own && own.expires_at > t;
-    // 1 câu lệnh: số dư đủ và (đang có quảng cáo ở trang này → gia hạn, hoặc trang còn chỗ) → không âm tiền, không quá số chỗ
-    const r = await env.DB.prepare(`INSERT INTO page_ad_orders (company_id, slot, days, price, amount, created_at)
-      SELECT ?1, ?2, ?3, ?4, ?5, ?6
-      WHERE ${BALANCE} >= ?5 AND (?7 OR (SELECT COUNT(*) FROM partners WHERE company_id != '' AND company_id != ?1 AND published = 1 AND expires_at > ?6 AND ${inSlot(slot)}) < ?8)`)
-      .bind(co.id, slot, days, PAGE_AD_PRICE, amount, t, active ? 1 : 0, PAGE_AD_MAX).run();
-    if (!r.meta.changes) {
-      if (!active && (await usedIn(env, slot, co.id)) >= PAGE_AD_MAX) fail(409, 'Trang này đã đủ chỗ quảng cáo. Vui lòng chọn trang khác hoặc quay lại sau.');
-      fail(402, 'Số dư không đủ. Vui lòng nạp thêm tiền.');
-    }
-    const ends = (active ? own.expires_at : t) + days * DAY;
-    const next = async (s) => ((await env.DB.prepare(`SELECT MAX(json_extract(slots, '$."${s}"')) AS n FROM partners`).first('n')) || 0) + 1;
-    if (own) {
-      await env.DB.prepare('UPDATE partners SET title = ?, descr = ?, link = ?, published = 1, expires_at = ?, updated_at = ? WHERE id = ?').bind(c.title, c.desc, c.link, ends, t, own.id).run();
-    } else {
-      const slots = JSON.stringify({ trang: await next('trang'), [slot]: await next(slot) });
-      await env.DB.prepare("INSERT INTO partners (company_id, name, title, descr, image, link, phone, slots, published, expires_at, created_at, updated_at) VALUES (?, ?, ?, ?, '', ?, '', ?, 1, ?, ?, ?)")
-        .bind(co.id, co.name, c.title, c.desc, c.link, slots, ends, t, t).run();
-    }
-    // Nội dung quảng cáo dùng chung cho mọi trang của công ty
-    await env.DB.prepare('UPDATE partners SET title = ?, descr = ?, link = ?, updated_at = ? WHERE company_id = ?').bind(c.title, c.desc, c.link, t, co.id).run();
-    await markDirty(env);
-    return state(env, co);
-  }
-  if (p === '/ads/page/content') {
+  if (p === '/ads/content') {
     await rateLimit(req, 'ad-content', 30, 3600);
-    const c = adContent(b);
-    const r = await env.DB.prepare('UPDATE partners SET title = ?, descr = ?, link = ?, updated_at = ? WHERE company_id = ?').bind(c.title, c.desc, c.link, now(), co.id).run();
-    if (!r.meta.changes) fail(400, 'Công ty chưa mua quảng cáo trên trang.');
+    await saveContent(env, co, adContent(b));
     await markDirty(env);
     return state(env, co);
   }
   fail(404, 'Không tìm thấy.');
 }
 
-/* Vị trí đang có hiệu lực, đưa ra website */
-export const publicSpots = async (env) => (await activeSpots(env)).map((s) => ({ pos: s.pos, company: s.company_id, endsAt: s.ends_at }));
+/* Vị trí đang có hiệu lực, đưa ra website. Quảng cáo trên trang kèm nội dung công ty đã nhập. */
+export async function publicSpots(env) {
+  const [spots, content] = await Promise.all([activeSpots(env), env.DB.prepare('SELECT * FROM ad_content').all()]);
+  const cmap = new Map(content.results.map((c) => [c.company_id, c]));
+  return spots.filter((s) => !s.locked).map((s) => {
+    const c = s.place === 'top' ? null : cmap.get(s.company_id);
+    return { place: s.place, pos: s.pos, company: s.company_id, endsAt: s.ends_at, ...(c ? { title: c.title, desc: c.descr, link: c.link } : {}) };
+  });
+}
 
-/* Quản trị: danh sách lệnh nạp, vị trí đang bán, xác nhận tiền, tài khoản nhận tiền */
+/* Quản trị: lệnh nạp, vị trí đã bán, xác nhận tiền, tài khoản nhận tiền */
 export async function adminAds(req, env, p, m) {
   const list = async () => json({
     ok: true, bank: await getKv(env, 'bank', null),
-    deposits: (await env.DB.prepare("SELECT d.*, c.name FROM deposits d JOIN companies c ON c.id = d.company_id ORDER BY (d.status = 'pending') DESC, d.id DESC LIMIT 200").all()).results,
-    bookings: (await env.DB.prepare('SELECT b.*, c.name FROM ad_bookings b JOIN companies c ON c.id = b.company_id ORDER BY (b.ends_at > ?) DESC, b.pos, b.id DESC LIMIT 200').bind(now()).all()).results,
-    // Quảng cáo trên trang NTD tự mua; ends_at = hạn hiện tại của quảng cáo đó
-    pageOrders: (await env.DB.prepare(`SELECT o.*, c.name, (SELECT MAX(a.expires_at) FROM partners a WHERE a.company_id = o.company_id AND json_extract(a.slots, '$."' || o.slot || '"') IS NOT NULL) AS ends_at
-      FROM page_ad_orders o JOIN companies c ON c.id = o.company_id ORDER BY o.id DESC LIMIT 200`).all()).results
-      .map((x) => ({ ...x, slotName: (PAGE_SLOTS.find((s) => s[0] === x.slot) || [x.slot, x.slot])[1] }))
+    deposits: (await env.DB.prepare("SELECT d.*, c.name FROM deposits d JOIN companies c ON c.id = d.company_id ORDER BY (d.status = 'pending') DESC, d.id DESC LIMIT 300").all()).results,
+    bookings: (await env.DB.prepare('SELECT b.*, c.name FROM ad_bookings b JOIN companies c ON c.id = b.company_id ORDER BY (b.ends_at > ?) DESC, b.id DESC LIMIT 300').bind(now()).all()).results
+      .map((x) => ({ ...x, posName: posName(x.place, x.pos), placeName: PLACES[x.place]?.name || x.place })),
+    // Quảng cáo trên trang mua theo cách cũ (trước khi chọn ô cố định), chỉ để đối soát
+    pageOrders: (await env.DB.prepare('SELECT o.*, c.name FROM page_ad_orders o JOIN companies c ON c.id = o.company_id ORDER BY o.id DESC LIMIT 200').all()).results
+      .map((x) => ({ ...x, slotName: PLACES[x.slot]?.name || x.slot })),
+    balances: (await env.DB.prepare(`SELECT c.id, c.name, ${BALANCE.replaceAll('?1', 'c.id')} AS balance FROM companies c
+      WHERE c.id IN (SELECT company_id FROM deposits WHERE status = 'done') ORDER BY balance DESC LIMIT 200`).all()).results
   });
   if (p === '/ads' && m === 'GET') return list();
   const b = await body(req);

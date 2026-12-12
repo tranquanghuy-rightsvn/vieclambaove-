@@ -20,8 +20,8 @@ export const categories = async (env) => ({
   shifts: await getKv(env, 'shifts', [])
 });
 
-// Vị trí quảng cáo công ty bảo vệ. 'trang' = trang con /quang-cao-cong-ty-bao-ve (mọi quảng cáo đều có mặt)
-export const SLOTS = ['trang', 'tin-tuc', 'video'];
+// Vị trí quảng cáo công ty bảo vệ do quản trị đặt (lấp các ô chưa có công ty mua). 'trang' = trang /quang-cao-cong-ty-bao-ve
+export const SLOTS = ['trang', 'trang-chu', 'tin-tuc', 'video', 'trang-con'];
 export const SOCIALS = ['facebook', 'tiktok', 'zalo', 'instagram', 'youtube', 'linkedin'];
 // Quảng cáo NTD tự mua (company_id): tên, logo, SĐT theo công ty hiện tại; không nhập link thì dẫn về trang công ty
 export const publicPartner = (a) => ({
@@ -98,7 +98,7 @@ export async function markDirty(env) {
 /* ---------- /data/site.js trực tiếp từ D1 ---------- */
 // Tăng số này mỗi khi đổi khuôn dữ liệu công khai (thêm/bớt trường, thêm mục như posts):
 // bản đã lưu từ code cũ sẽ tự dựng lại ngay lần đọc đầu tiên sau khi deploy.
-const LIVE_VERSION = 6;
+const LIVE_VERSION = 7;
 export async function buildLive(env) {
   const data = await buildData(env);
   const body = `/* Dữ liệu trực tiếp lúc ${new Date().toISOString()} - không sửa tay */

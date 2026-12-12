@@ -106,7 +106,7 @@ const pub = [];          // [path, lastmod, inSitemap]: trang dựng tĩnh; ch�
 const add = (path, lastmod = BUILT, map = true) => pub.push([path, lastmod, map]);
 const live = V.jobs.filter((j) => !j.expiresAt || j.expiresAt > BUILT); // tin còn hạn lúc dựng
 const newest = (jobs) => Math.max(0, ...jobs.map((j) => j.updatedAt || j.postedAt || 0)) || BUILT;
-add('/', newest(live)); add('/viec-lam-bao-ve', newest(live)); add('/tin-tuc'); add('/quang-cao-cong-ty-bao-ve', BUILT, !!(V.partners || []).length); add('/video', (V.videos || []).length ? undefined : BUILT, !!(V.videos || []).length); add('/cong-ty-tuyen-dung');
+add('/', newest(live)); add('/viec-lam-bao-ve', newest(live)); add('/tin-tuc'); add('/quang-cao-cong-ty-bao-ve', BUILT, !!((V.partners || []).length || (V.spots || []).some((x) => x.place && x.place !== 'top'))); add('/video', (V.videos || []).length ? undefined : BUILT, !!(V.videos || []).length); add('/cong-ty-tuyen-dung');
 ['dieu-khoan', 'bao-mat', 'quy-che', 'lien-he'].forEach((s) => add('/chinh-sach/' + s));
 V.provinces.forEach((p) => {
   const pj = live.filter((j) => j.province === p.slug);
@@ -141,7 +141,7 @@ const PRIVATE = {
   '/dang-nhap': 'Đăng nhập',
   '/ung-vien': 'Hồ sơ của tôi', '/ung-vien/da-ung-tuyen': 'Đã ứng tuyển', '/ung-vien/da-luu': 'Việc đã lưu', '/ung-vien/cai-dat': 'Cài đặt', '/viec-da-luu': 'Việc đã lưu', '/tim-kiem': 'Tìm kiếm chi tiết',
   '/trang-quan-ly-tuyen-dung': 'Nhà tuyển dụng', '/trang-quan-ly-tuyen-dung/dang-tin': 'Đăng tin', '/trang-quan-ly-tuyen-dung/tin-dang': 'Tin đã đăng', '/trang-quan-ly-tuyen-dung/ung-vien': 'Ứng viên', '/trang-quan-ly-tuyen-dung/tim-ung-vien': 'Tìm ứng viên',
-  '/trang-quan-ly-tuyen-dung/xac-thuc': 'Xác thực công ty', '/trang-quan-ly-tuyen-dung/cong-ty': 'Thông tin công ty', '/trang-quan-ly-tuyen-dung/trang-cong-ty': 'Trang công ty bằng AI', '/trang-quan-ly-tuyen-dung/quang-cao': 'Quảng cáo'
+  '/trang-quan-ly-tuyen-dung/xac-thuc': 'Xác thực công ty', '/trang-quan-ly-tuyen-dung/cong-ty': 'Thông tin công ty', '/trang-quan-ly-tuyen-dung/trang-cong-ty': 'Trang công ty bằng AI', '/trang-quan-ly-tuyen-dung/quang-cao': 'Quảng cáo', '/trang-quan-ly-tuyen-dung/thanh-toan': 'Thanh toán'
 };
 const loading = '<div class="wrap" style="padding:80px 0;text-align:center"><p class="mute">Đang tải…</p></div>';
 for (const [path, title] of Object.entries(PRIVATE)) {
