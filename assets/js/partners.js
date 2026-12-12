@@ -2,7 +2,7 @@
 // ô công ty đã mua đứng đúng vị trí, ô còn trống lấp bằng quảng cáo quản trị đặt (đúng thứ tự đã xếp).
 // Class đặt "spon" (không dùng "ad", "banner") để trình chặn quảng cáo không ẩn nhầm.
 import { V, esc, icon, company } from './core.js';
-import { PLACES, STRIP } from './ads-data.js';
+import { PLACES, STRIP, STRIP_SIZES } from './ads-data.js';
 
 export const PARTNER_PAGE = '/quang-cao-cong-ty-bao-ve';
 // Công ty đăng nhập thấy ô trống để mua ngay trên trang (assets/js/ad-buy.js)
@@ -48,9 +48,17 @@ const pic = (a) => (a.img ? `<span class="spon-img"><img src="${esc(a.img)}" alt
 const card = (a) => `<a class="spon-card" ${href(a)}>${pic(a)}<span class="spon-body"><b>${esc(a.title || a.name)}</b>${a.title ? `<span>${esc(a.name)}</span>` : ''}</span></a>`;
 export const sponCard = card;
 // Dải tuyển dụng: 1 hình ngang, bấm vào mở tin tuyển dụng / trang công ty
-export const stripLink = (a) => `<a class="strip-a" ${href(a)}><img src="${esc(a.img)}" alt="${esc(a.title || 'Tuyển dụng - ' + a.name)}" width="${STRIP.w}" height="${STRIP.h}" loading="lazy"></a>`;
+// Dải tuyển dụng: hình máy tính / máy tính bảng / điện thoại, trình duyệt tự chọn theo bề rộng màn hình
+const SRC = { image: 'img', image_md: 'imgMd', image_sm: 'imgSm' };
+export const stripLink = (a) => {
+  const [lg, md, sm] = STRIP_SIZES, u = (s) => a[SRC[s.key]] || a.img;
+  return `<a class="strip-a" ${href(a)}><picture>
+    <source media="${lg.media}" srcset="${esc(u(lg))}" width="${lg.w}" height="${lg.h}">
+    <source media="${md.media}" srcset="${esc(u(md))}" width="${md.w}" height="${md.h}">
+    <img src="${esc(u(sm))}" alt="${esc(a.title || 'Tuyển dụng - ' + a.name)}" width="${sm.w}" height="${sm.h}" loading="lazy"></picture></a>`;
+};
 function stripHtml(slot) {
-  const s = paidSpots(slot).find((x) => x.pos === 1), a = s && s.img && fromSpot(s);
+  const s = paidSpots(slot).find((x) => x.pos === 1), a = s && s.img && { ...fromSpot(s), imgMd: s.imgMd, imgSm: s.imgSm };
   return `<section class="spon-strip" aria-label="Quảng cáo tuyển dụng" data-ad-place="${slot}"${a ? '' : ' hidden'}>
     <p class="spon-k"><span>Quảng cáo tuyển dụng</span></p>
     <div class="strip-box">${a ? stripLink(a) : ''}</div>

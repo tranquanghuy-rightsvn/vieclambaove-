@@ -543,13 +543,13 @@ async function saveJob(env, req, co, old) {
 
 // Ảnh công khai (đã được trình duyệt nén ≤1200px): lưu R2 "img/<base>-<băm>.<đuôi>", trả tên file
 export const IMG_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
-export async function putImage(env, req, base) {
+export async function putImage(env, req, base, maxKb = 2048) {
   await rateLimit(req, 'img', 60, 3600);
   const form = await req.formData().catch(() => fail(400, 'Không đọc được ảnh.'));
   const file = form.get('file');
   if (!file || typeof file === 'string') fail(400, 'Chưa chọn ảnh.');
   if (!IMG_TYPES[file.type]) fail(400, 'Chỉ nhận ảnh JPG, PNG hoặc WEBP.');
-  if (file.size > 2 * 1024 * 1024) fail(400, 'Ảnh tối đa 2MB.');
+  if (file.size > maxKb * 1024) fail(400, maxKb >= 1024 ? `Ảnh tối đa ${maxKb / 1024}MB.` : `Ảnh quá lớn (${Math.ceil(file.size / 1024)}KB), tối đa ${maxKb}KB. Nên lưu dạng .webp.`);
   const buf = await file.arrayBuffer();
   const name = `${base}-${(await sha256(String.fromCharCode(...new Uint8Array(buf.slice(0, 4096))) + buf.byteLength + Date.now())).slice(0, 8)}.${IMG_TYPES[file.type]}`;
   await env.FILES.put('img/' + name, buf, { httpMetadata: { contentType: file.type, cacheControl: 'public, max-age=31536000, immutable' } });

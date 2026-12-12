@@ -4,7 +4,7 @@
 // Quản trị duyệt thì quảng cáo chạy (tính ngày từ lúc duyệt); không duyệt thì hoàn tiền và công ty thấy lý do.
 // Người xem khác không tải file này. Top công ty mua ở trang quản lý tuyển dụng, không ở đây.
 import { $, $$, esc, icon, api, busy, toast, modal, closeModal, company, uploadImage, user, activeJobs, url } from './core.js';
-import { PLACES, adPrice, posName, AD_DAYS_MAX, vnd, STRIP } from './ads-data.js';
+import { PLACES, adPrice, posName, AD_DAYS_MAX, vnd, STRIP, STRIP_SIZES, stripSize } from './ads-data.js';
 import { sponCard, stripLink } from './partners.js';
 
 const PAY = '/trang-quan-ly-tuyen-dung/thanh-toan';
@@ -31,10 +31,13 @@ function cell(a, place, pos) {
 }
 
 // Dải tuyển dụng (trang chủ, tin tức, video): 1 ô ngang
-const strip = (s) => stripLink({ name: s.name || me().name, title: s.title, img: s.img, link: s.link || '/cong-ty/' + (s.company || me().id) });
+const strip = (s) => stripLink({ name: s.name || me().name, title: s.title, img: s.img, imgMd: s.imgMd, imgSm: s.imgSm, link: s.link || '/cong-ty/' + (s.company || me().id) });
+// Hình của lượt đang mua (image, image_md, image_sm) → dạng hiển thị
+const fImgs = (f) => ({ img: f.image, imgMd: f.image_md, imgSm: f.image_sm });
+const allImgs = (f) => STRIP_SIZES.every((z) => f[z.key]);
 function stripCell(a, place) {
-  const s = a.spots.find((x) => x.place === place && x.pos === 1), size = `Hình ngang ${STRIP.w}×${STRIP.h}`;
-  if (trial && trial.place === place) return `<div class="buy-cell buy-try">${strip({ ...trial, img: trial.image })}<p class="buy-st">Đang ướm thử</p></div>`;
+  const s = a.spots.find((x) => x.place === place && x.pos === 1), size = '3 hình: máy tính, máy tính bảng, điện thoại';
+  if (trial && trial.place === place) return `<div class="buy-cell buy-try">${strip({ ...trial, ...fImgs(trial) })}<p class="buy-st">Đang ướm thử</p></div>`;
   if (!s) return `<button type="button" class="strip-free" data-buy="${place}:1">${icon('plus')}<b>Dải quảng cáo tuyển dụng · ${vnd(adPrice(place, 1))}/ngày</b><small>Còn trống. Bấm để mua · ${size}</small></button>`;
   if (!s.mine && s.pending) return `<div class="strip-free strip-taken"><b>Đã có công ty đặt</b><small>Đang chờ duyệt</small></div>`;
   if (!s.mine) return `<div class="buy-cell buy-other">${strip(s)}<p class="buy-st">Đã bán, đến ${day(s.endsAt)}</p></div>`;
@@ -74,7 +77,7 @@ function bar(a) {
 async function submit(btn, a) {
   const t = trial, stop = busy(btn, 'Đang gửi…');
   try {
-    const res = await api('/employer/ads/buy', { method: 'POST', body: { place: t.place, pos: t.pos, days: t.days, total: t.days * adPrice(t.place, t.pos), image: t.image, title: t.title, link: t.link } });
+    const res = await api('/employer/ads/buy', { method: 'POST', body: { place: t.place, pos: t.pos, days: t.days, total: t.days * adPrice(t.place, t.pos), image: t.image, image_md: t.image_md, image_sm: t.image_sm, title: t.title, link: t.link } });
     trial = null; bar(a); closeModal(); refresh(res);
     toast(`Đã trừ ${vnd(t.days * adPrice(t.place, t.pos))}, quảng cáo đang chờ duyệt. Không duyệt sẽ được hoàn tiền.`);
   } catch (err) { stop(); toast(err.message, 'alert'); }
@@ -85,18 +88,27 @@ function buyBox(a, place, pos) {
   const own = a.spots.find((s) => s.place === place && s.mine);
   if (own && own.pos !== pos) { toast(`Công ty đang giữ ${posName(place, own.pos)} ở khu vực này. Mỗi khu vực chỉ giữ 1 vị trí.`, 'alert'); return; }
   const renew = own && own.pos === pos && !own.pending;
-  const f = trial && trial.place === place && trial.pos === pos ? { ...trial } : { place, pos, days: 7, image: '', title: '', link: '' };
+  const f = trial && trial.place === place && trial.pos === pos ? { ...trial } : { place, pos, days: 7, image: '', image_md: '', image_sm: '', title: '', link: '' };
   // Link khi bấm: tin tuyển dụng đang đăng của công ty, trang công ty, hoặc website khác
   const myJobs = activeJobs().filter((j) => j.company === me().id);
   const home = '/cong-ty/' + me().id, opts = [[home, 'Trang công ty'], ...myJobs.map((j) => [url.job(j), 'Tin: ' + j.title])];
   const other = f.link && !opts.some((o) => o[0] === f.link);
   const imgHint = P.strip ? `Hình dải ngang ${STRIP.w}×${STRIP.h} (tỉ lệ 5:1), tối đa 2MB. Nên ghi rõ vị trí tuyển, lương, số điện thoại` : 'Hình quảng cáo (ảnh ngang, nên tỉ lệ 16:10, tối đa 2MB)';
-  const preview = () => (f.image ? (P.strip ? strip({ ...f, img: f.image }) : card({ ...f, img: f.image, name: me().name })) : `<p class="mute buy-noimg">${icon('file')}Chọn hình để xem trước</p>`);
+  const noImg = (t) => `<p class="mute buy-noimg">${icon('file')}${t}</p>`;
+  // Dải tuyển dụng: xem trước đủ 3 cỡ màn hình
+  const preview = () => (P.strip
+    ? `<div class="sv-list">${STRIP_SIZES.map((z) => `<figure class="sv sv-${z.key}"><figcaption>${z.name}</figcaption>${f[z.key] ? `<img src="${esc(f[z.key])}" alt="">` : noImg('Chưa có hình')}</figure>`).join('')}</div>`
+    : f.image ? card({ ...f, img: f.image, name: me().name }) : noImg('Chọn hình để xem trước'));
+  const upRow = (key, label) => `<label class="btn btn-quiet btn-s upload" style="position:relative;align-self:flex-start">${icon('file')}<span data-imgl="${key}">${f[key] ? 'Đổi hình' : 'Chọn hình'}</span><input type="file" data-img="${key}" accept="image/jpeg,image/png,image/webp" aria-label="${esc(label)}"></label>`;
+  const upHtml = P.strip
+    ? `<div class="field"><span>Hình dải tuyển dụng: cần đủ 3 phiên bản, trang tự hiện hình hợp với màn hình người xem. Nên lưu dạng <b>.webp</b> cho nhẹ. Nên ghi rõ vị trí tuyển, lương, số điện thoại.</span>
+        <ul class="sv-up">${STRIP_SIZES.map((z) => `<li><span><b>${z.name}</b><small>Đề xuất ${z.w}×${z.h} px (tỉ lệ ${z.ratio}), tối đa ${z.kb}KB</small><em data-imgw="${z.key}" hidden></em></span>${f[z.key] ? `<i class="sv-ok">${icon('check', 'ico-s')}</i>` : ''}${upRow(z.key, 'Hình ' + z.name)}</li>`).join('')}</ul></div>`
+    : `<div class="field"><span>${imgHint}</span>${upRow('image', 'Hình quảng cáo')}</div>`;
   const box = modal(`<h2>${renew ? 'Gia hạn' : 'Mua'} ${esc(posName(place, pos))}</h2>
     <p class="mute">${esc(P.where)}. Giá <b>${vnd(price)}</b> một ngày. ${renew ? `Cộng thêm ngày vào hạn hiện tại (${day(own.endsAt)}), giữ nguyên hình.` : 'Trả bằng số dư. Quảng cáo chạy sau khi quản trị duyệt, số ngày tính từ lúc duyệt. Không duyệt sẽ hoàn tiền và báo lý do.'}</p>
     ${renew ? '' : `<div class="buy-form">
       <div class="stack">
-        <div class="field"><span>${imgHint}</span><label class="btn btn-quiet btn-s upload" style="position:relative;align-self:flex-start">${icon('file')}<span id="buyImgL">${f.image ? 'Đổi hình' : 'Chọn hình'}</span><input type="file" id="buyImg" accept="image/jpeg,image/png,image/webp"></label></div>
+        ${upHtml}
         <label class="field"><span>${P.strip ? 'Nội dung tuyển dụng ngắn (không bắt buộc, dùng làm chú thích hình)' : 'Dòng tiêu đề (không bắt buộc, bỏ trống hiện tên công ty)'}</span><input class="input" id="buyTitle" maxlength="120" value="${esc(f.title)}" placeholder="Tuyển 50 bảo vệ, lương 9-11 triệu"></label>
         <label class="field"><span>Bấm vào mở</span><select class="input" id="buySel">${opts.map(([v, t]) => `<option value="${esc(v)}"${v === (f.link || home) ? ' selected' : ''}>${esc(t)}</option>`).join('')}<option value="khac"${other ? ' selected' : ''}>Website khác</option></select></label>
         <label class="field" id="buyLinkF"${other ? '' : ' style="display:none"'}><span>Link website</span><input class="input" id="buyLink" type="url" maxlength="300" value="${other ? esc(f.link) : ''}" placeholder="https://"></label>
@@ -123,22 +135,37 @@ function buyBox(a, place, pos) {
     const ok = Number.isInteger(f.days) && f.days >= 1 && f.days <= AD_DAYS_MAX, sum = ok ? f.days * price : 0;
     $('#buySum', box).textContent = ok ? vnd(sum) : '';
     $('#buyShort', box).hidden = !ok || sum <= a.balance;
-    $('#buyOk', box).disabled = !ok || sum > a.balance || (!renew && !f.image);
+    const imgs = P.strip ? allImgs(f) : !!f.image;
+    $('#buyOk', box).disabled = !ok || sum > a.balance || (!renew && !imgs);
     if (!renew) {
-      $('#buyTry', box).disabled = !ok || !f.image;
+      $('#buyTry', box).disabled = !ok || !imgs;
       $('#buyPrev', box).innerHTML = preview();
     }
   };
   $$('input, select', box).forEach((i) => i.type !== 'file' && i.addEventListener('input', draw2));
   $$('[data-days]', box).forEach((b) => b.addEventListener('click', () => { $('#buyDays', box).value = b.dataset.days; draw2(); }));
   $('#buyShort a', box).addEventListener('click', () => closeModal());
-  $('#buyImg', box)?.addEventListener('change', async (e) => {
-    const file = e.target.files[0];
+  // Tải hình; dải tuyển dụng báo nếu tỉ lệ hình lệch nhiều so với cỡ yêu cầu (vẫn cho dùng)
+  const ratioOf = (file) => new Promise((ok) => { const i = new Image(); i.onload = () => { ok(i.naturalWidth / i.naturalHeight); URL.revokeObjectURL(i.src); }; i.onerror = () => ok(0); i.src = URL.createObjectURL(file); });
+  $$('[data-img]', box).forEach((inp) => inp.addEventListener('change', async (e) => {
+    const file = e.target.files[0], key = inp.dataset.img, lab = $(`[data-imgl="${key}"]`, box);
     if (!file) return;
-    $('#buyImgL', box).textContent = 'Đang tải…';
-    try { f.image = (await uploadImage('/employer/ads/image', file)).url; $('#buyImgL', box).textContent = 'Đổi hình'; draw2(); } catch (err) { $('#buyImgL', box).textContent = 'Chọn hình'; toast(err.message, 'alert'); }
+    const z = stripSize(key), warn = P.strip && $(`[data-imgw="${key}"]`, box);
+    if (warn) { const r = await ratioOf(file), want = z.w / z.h; warn.hidden = !r || Math.abs(r - want) / want < 0.12; warn.textContent = `Hình đang tỉ lệ ${r.toFixed(1)}:1, nên dùng ${z.ratio} kẻo bị cắt mất chữ`; }
+    // Dải tuyển dụng: gửi nguyên hình (không nén lại để chữ không bị mờ), quá dung lượng thì từ chối
+    if (P.strip) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { toast('Chỉ nhận ảnh WEBP, JPG hoặc PNG.', 'alert'); e.target.value = ''; return; }
+      if (file.size > z.kb * 1024) { toast(`Hình ${z.name} quá lớn (${Math.ceil(file.size / 1024)}KB), tối đa ${z.kb}KB. Hãy lưu lại dạng .webp hoặc giảm chất lượng.`, 'alert'); e.target.value = ''; return; }
+    }
+    lab.textContent = 'Đang tải…';
+    try {
+      const up = () => { const fd = new FormData(); fd.append('file', file, file.name); return api('/employer/ads/image?v=' + key, { method: 'POST', body: fd }); };
+      f[key] = (await (P.strip ? up() : uploadImage('/employer/ads/image', file))).url; lab.textContent = 'Đổi hình';
+      if (P.strip && !inp.closest('li').querySelector('.sv-ok')) inp.closest('label').insertAdjacentHTML('beforebegin', `<i class="sv-ok">${icon('check', 'ico-s')}</i>`);
+      draw2();
+    } catch (err) { lab.textContent = f[key] ? 'Đổi hình' : 'Chọn hình'; toast(err.message, 'alert'); }
     e.target.value = '';
-  });
+  }));
   draw2();
   $('#buyTry', box)?.addEventListener('click', () => {
     read(); trial = f; closeModal(); draw(a); bar(a);

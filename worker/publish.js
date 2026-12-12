@@ -153,7 +153,7 @@ function wantedImages(data) {
   // Ảnh trong trang riêng của công ty
   data.companies.forEach((c) => c.page && (JSON.stringify(c.page).match(/\/images\/companies\/[a-z0-9-]+\.(?:jpg|png|webp)/g) || []).forEach((u) => set.add(u.slice(8))));
   (data.partners || []).forEach((a) => a.img?.startsWith('/images/') && set.add(a.img.slice(8)));
-  (data.spots || []).forEach((s) => s.img?.startsWith('/images/') && set.add(s.img.slice(8)));
+  (data.spots || []).forEach((s) => [s.img, s.imgMd, s.imgSm].forEach((u) => u?.startsWith('/images/') && set.add(u.slice(8))));
   // Ảnh bài tin tức: ảnh đại diện + ảnh chèn trong nội dung
   (data.posts || []).forEach((p) => p.img?.startsWith('/images/') && set.add(p.img.slice(8)));
   Object.values(data.postContents || {}).forEach((html) => (String(html).match(/\/images\/posts\/[a-z0-9-]+\.(?:jpg|png|webp)/g) || []).forEach((u) => set.add(u.slice(8))));

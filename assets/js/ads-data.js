@@ -21,5 +21,12 @@ export const PLACES = {
 export const PLACE_IDS = Object.keys(PLACES);
 export const adPrice = (place, pos) => (place === 'top' ? TOP_ROW_PRICES[Math.ceil(pos / 6) - 1] : Math.round(PLACES[place].price));
 export const posName = (place, pos) => (place === 'top' ? `Top ${pos}` : PLACES[place]?.strip ? `Dải tuyển dụng ${PLACES[place].short}` : `${PLACES[place]?.short || place} - vị trí ${pos}`);
-// Kích thước hình dải tuyển dụng (tỉ lệ 5:1)
+// Dải tuyển dụng: 3 phiên bản hình, trang tự chọn theo cỡ màn hình
 export const STRIP = { w: 1200, h: 240 };
+export const STRIP_SIZES = [
+  // kb: dung lượng tối đa (nên dùng .webp chất lượng 80-85: thường 40-80KB máy tính, 25-50KB điện thoại)
+  { key: 'image', name: 'Máy tính', w: 1200, h: 240, ratio: '5:1', kb: 200, media: '(min-width: 1024px)' },
+  { key: 'image_md', name: 'Máy tính bảng', w: 960, h: 320, ratio: '3:1', kb: 200, media: '(min-width: 641px)' },
+  { key: 'image_sm', name: 'Điện thoại', w: 640, h: 320, ratio: '2:1', kb: 150, media: '' }
+];
+export const stripSize = (key) => STRIP_SIZES.find((z) => z.key === key);
