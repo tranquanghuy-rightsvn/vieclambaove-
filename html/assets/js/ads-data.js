@@ -12,11 +12,14 @@ export const HOME_AD_PRICE = 150000;
 export const TOP_ROW_PRICES = [100000, 70000, 50000, 30000];
 export const PLACES = {
   top: { name: 'Top công ty tiêu biểu', short: 'Top', n: 24, page: '/', where: 'Trang chủ, mục "Công ty bảo vệ tuyển dụng tiêu biểu"' },
-  'trang-chu': { name: 'Quảng cáo trang chủ', short: 'Trang chủ', n: 6, page: '/', price: HOME_AD_PRICE, where: 'Khối "Quảng cáo" trên trang chủ' },
-  'tin-tuc': { name: 'Quảng cáo trang Tin tức', short: 'Tin tức', n: 6, page: '/tin-tuc', price: HOME_AD_PRICE / 3, where: 'Trang Tin tức và cột bên mỗi bài viết' },
-  video: { name: 'Quảng cáo trang Video', short: 'Video', n: 6, page: '/video', price: HOME_AD_PRICE / 3, where: 'Trang Video và cột bên mỗi video' },
+  // Dải tuyển dụng: 1 hình ngang cả bề rộng trang, bấm vào mở tin tuyển dụng
+  'trang-chu': { name: 'Dải tuyển dụng trang chủ', short: 'Trang chủ', n: 1, strip: true, page: '/', price: HOME_AD_PRICE, where: 'Dải ngang trên trang chủ, ngay dưới mục loại công việc' },
+  'tin-tuc': { name: 'Dải tuyển dụng trang Tin tức', short: 'Tin tức', n: 1, strip: true, page: '/tin-tuc', price: HOME_AD_PRICE / 3, where: 'Dải ngang trên đầu danh sách bài viết' },
+  video: { name: 'Dải tuyển dụng trang Video', short: 'Video', n: 1, strip: true, page: '/video', price: HOME_AD_PRICE / 3, where: 'Dải ngang trên đầu danh sách video' },
   'trang-con': { name: 'Quảng cáo trang con', short: 'Trang con', n: 6, page: '/viec-lam-bao-ve', price: HOME_AD_PRICE / 2, where: 'Cột bên trang danh sách việc làm, chi tiết tin, trang chủ đề' }
 };
 export const PLACE_IDS = Object.keys(PLACES);
 export const adPrice = (place, pos) => (place === 'top' ? TOP_ROW_PRICES[Math.ceil(pos / 6) - 1] : Math.round(PLACES[place].price));
-export const posName = (place, pos) => (place === 'top' ? `Top ${pos}` : `${PLACES[place]?.short || place} - vị trí ${pos}`);
+export const posName = (place, pos) => (place === 'top' ? `Top ${pos}` : PLACES[place]?.strip ? `Dải tuyển dụng ${PLACES[place].short}` : `${PLACES[place]?.short || place} - vị trí ${pos}`);
+// Kích thước hình dải tuyển dụng (tỉ lệ 5:1)
+export const STRIP = { w: 1200, h: 240 };

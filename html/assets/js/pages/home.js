@@ -1,4 +1,4 @@
-import { V, $, $$, esc, icon, url, mono, jobRow, activeJobs, inTarget, pagerHtml, company, province, SITE } from '../core.js';
+import { V, $, $$, esc, icon, url, mono, jobRow, activeJobs, inTarget, pagerHtml, company, province, SITE, user } from '../core.js';
 import { companyList, topCompanies, coBox } from './companies.js';
 import { sponHtml } from '../partners.js';
 import { PLACES } from '../ads-data.js';
@@ -87,7 +87,7 @@ export default function () {
     </section>
 
     <section class="panel-box" aria-labelledby="coH">
-      <div class="pb-head"><h2 id="coH">Công ty bảo vệ tuyển dụng tiêu biểu</h2>${tops.length > PLACES.top.n ? `<a class="more" href="/cong-ty-tuyen-dung">Xem tất cả ${tops.length} công ty ${icon('arrow', 'ico-s')}</a>` : ''}</div>
+      <div class="pb-head"><h2 id="coH">Công ty bảo vệ tuyển dụng tiêu biểu</h2><span class="pb-acts">${user()?.role === 'employer' ? `<a class="btn btn-gold btn-s" href="/trang-quan-ly-tuyen-dung/top-cong-ty">${icon('star')}Mua vị trí</a>` : ''}${tops.length > PLACES.top.n ? `<a class="more" href="/cong-ty-tuyen-dung">Xem tất cả ${tops.length} công ty ${icon('arrow', 'ico-s')}</a>` : ''}</span></div>
       <div class="cogrid" data-ad-place="top">${topCompanies(PLACES.top.n).map(coBox).join('')}</div>
     </section>
 

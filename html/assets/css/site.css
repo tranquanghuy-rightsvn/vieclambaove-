@@ -2259,3 +2259,22 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .pick-legend .lg-free { outline: 2px dashed #c9a24e; outline-offset: -2px; background: #fbf4e2; }
 .pick-legend .lg-mine { outline: 2px solid #1b6a3a; outline-offset: -2px; background: #e3f1e7; }
 .pick-legend .lg-taken { outline: 1px solid #c9d0dd; outline-offset: -1px; background: #e6eaf1; }
+
+/* Dải quảng cáo tuyển dụng (trang chủ, tin tức, video): 1 hình ngang tỉ lệ 5:1 */
+.spon-strip { margin: 20px 0; }
+.spon-strip .spon-k { margin: 0 0 6px; }
+.strip-a { display: block; border-radius: var(--r-card, 12px); overflow: hidden; box-shadow: var(--card-sh); background: #fff; }
+.strip-a img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 1; object-fit: cover; }
+.strip-free { width: 100%; aspect-ratio: 5 / 1; min-height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 12px; border-radius: var(--r-card, 12px); outline: 2px dashed var(--gold); outline-offset: -2px; background: var(--gold-wash); font: inherit; color: var(--ink); cursor: pointer; }
+.strip-free .ico { color: var(--gold-ink); }
+.strip-free b { font-size: 16px; }
+.strip-free small { font-size: 13px; color: var(--mute); }
+.strip-free:hover { background: #f6e6bd; outline-style: solid; }
+.strip-taken { background: var(--paper-2); outline: 0; cursor: not-allowed; }
+.spon-strip.spon-buy { padding: 10px; border-radius: 12px; }
+.buy-mine .strip-a { outline: 3px solid var(--ok); outline-offset: -3px; }
+.buy-wait .strip-a { outline: 3px dashed var(--navy-2); outline-offset: -3px; }
+.buy-try .strip-a { outline: 3px solid var(--gold); outline-offset: -3px; box-shadow: 0 0 0 6px var(--gold-wash); }
+.buy-other .strip-a { opacity: .75; }
+.buy-prev-strip .buy-noimg { aspect-ratio: 5 / 1; min-height: 76px; border-radius: 10px; background: var(--paper); }
+.pb-acts { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
