@@ -5,61 +5,61 @@
 Việc Làm Bảo Vệ là nền tảng đăng tin tuyển dụng độc lập, không phải công ty dịch vụ bảo vệ và không trực tiếp tuyển người. Mỗi tin tuyển dụng thuộc về nhà tuyển dụng đứng tên trong tin; một số tin được tổng hợp từ nguồn công khai và có ghi rõ nguồn.
 
 ## Trang chính
-- [Trang chủ](https://vieclambaove.web100-vn.workers.dev/): tin bảo vệ mới nhất và tuyển gấp
-- [Việc làm bảo vệ](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve): toàn bộ 130 tin đang tuyển, lọc theo tỉnh, ca làm, mức lương
-- [Nhà tuyển dụng](https://vieclambaove.web100-vn.workers.dev/cong-ty-tuyen-dung): danh sách công ty đang tuyển
-- [Tin tức nghề bảo vệ](https://vieclambaove.web100-vn.workers.dev/tin-tuc)
-- [Cảnh báo lừa đảo](https://vieclambaove.web100-vn.workers.dev/tin-tuc/dau-hieu-cong-ty-bao-ve-lua-dao): dấu hiệu công ty bảo vệ lừa đảo người tìm việc
+- [Trang chủ](https://vieclambaove.vn/): tin bảo vệ mới nhất và tuyển gấp
+- [Việc làm bảo vệ](https://vieclambaove.vn/viec-lam-bao-ve): toàn bộ 130 tin đang tuyển, lọc theo tỉnh, ca làm, mức lương
+- [Nhà tuyển dụng](https://vieclambaove.vn/cong-ty-tuyen-dung): danh sách công ty đang tuyển
+- [Tin tức nghề bảo vệ](https://vieclambaove.vn/tin-tuc)
+- [Cảnh báo lừa đảo](https://vieclambaove.vn/tin-tuc/dau-hieu-cong-ty-bao-ve-lua-dao): dấu hiệu công ty bảo vệ lừa đảo người tìm việc
 
 ## Việc làm theo tỉnh
-- [Việc làm bảo vệ TP. Hồ Chí Minh](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/tp-hcm)
-- [Việc làm bảo vệ Hà Nội](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/ha-noi)
-- [Việc làm bảo vệ Bình Dương](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/binh-duong)
-- [Việc làm bảo vệ Đồng Nai](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/dong-nai)
-- [Việc làm bảo vệ Bắc Ninh](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/bac-ninh)
-- [Việc làm bảo vệ Đà Nẵng](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve/da-nang)
+- [Việc làm bảo vệ TP. Hồ Chí Minh](https://vieclambaove.vn/viec-lam-bao-ve/tp-hcm)
+- [Việc làm bảo vệ Hà Nội](https://vieclambaove.vn/viec-lam-bao-ve/ha-noi)
+- [Việc làm bảo vệ Bình Dương](https://vieclambaove.vn/viec-lam-bao-ve/binh-duong)
+- [Việc làm bảo vệ Đồng Nai](https://vieclambaove.vn/viec-lam-bao-ve/dong-nai)
+- [Việc làm bảo vệ Bắc Ninh](https://vieclambaove.vn/viec-lam-bao-ve/bac-ninh)
+- [Việc làm bảo vệ Đà Nẵng](https://vieclambaove.vn/viec-lam-bao-ve/da-nang)
 
 ## Việc làm theo nhu cầu
-- [Bảo vệ chung cư](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-chung-cu)
-- [Bảo vệ nhà máy](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khu-cong-nghiep)
-- [Bảo vệ ngân hàng](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ngan-hang)
-- [Bảo vệ trường học, bệnh viện](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-truong-hoc-benh-vien)
-- [Bảo vệ ca đêm](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-dem)
-- [Bảo vệ ca 12 tiếng](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-12-tieng)
-- [Bảo vệ ca 8 tiếng](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ca-8-tieng)
-- [Bảo vệ bao ăn ở](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-bao-an-o)
-- [Bảo vệ lương cao](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-luong-cao)
-- [Bảo vệ tuyển gấp](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-tuyen-gap)
-- [Không cần kinh nghiệm](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-khong-can-kinh-nghiem)
-- [Bảo vệ nội bộ](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-noi-bo)
-- [Bảo vệ giữ xe](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-giu-xe)
-- [Bảo vệ siêu thị](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-sieu-thi)
-- [Bảo vệ thời vụ](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-thoi-vu)
-- [Bảo vệ lớn tuổi](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-lon-tuoi)
-- [Bảo vệ sự kiện](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-su-kien)
-- [Vệ sĩ](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-ve-si)
-- [Tất cả việc bảo vệ](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-nhan-vien)
-- [Bảo vệ cố định](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-co-dinh)
-- [Bảo vệ cơ động](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-co-dong)
-- [Tất cả việc quản lý](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-quan-ly)
-- [Giám sát khu vực](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-giam-sat-khu-vuc)
-- [Chỉ huy mục tiêu](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-chi-huy-muc-tieu)
-- [Tất cả việc hành chính](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-hanh-chinh)
-- [Thủ kho](https://vieclambaove.web100-vn.workers.dev/viec-lam-bao-ve-thu-kho)
+- [Bảo vệ chung cư](https://vieclambaove.vn/viec-lam-bao-ve-chung-cu)
+- [Bảo vệ nhà máy](https://vieclambaove.vn/viec-lam-bao-ve-khu-cong-nghiep)
+- [Bảo vệ ngân hàng](https://vieclambaove.vn/viec-lam-bao-ve-ngan-hang)
+- [Bảo vệ trường học, bệnh viện](https://vieclambaove.vn/viec-lam-bao-ve-truong-hoc-benh-vien)
+- [Bảo vệ ca đêm](https://vieclambaove.vn/viec-lam-bao-ve-ca-dem)
+- [Bảo vệ ca 12 tiếng](https://vieclambaove.vn/viec-lam-bao-ve-ca-12-tieng)
+- [Bảo vệ ca 8 tiếng](https://vieclambaove.vn/viec-lam-bao-ve-ca-8-tieng)
+- [Bảo vệ bao ăn ở](https://vieclambaove.vn/viec-lam-bao-ve-bao-an-o)
+- [Bảo vệ lương cao](https://vieclambaove.vn/viec-lam-bao-ve-luong-cao)
+- [Bảo vệ tuyển gấp](https://vieclambaove.vn/viec-lam-bao-ve-tuyen-gap)
+- [Không cần kinh nghiệm](https://vieclambaove.vn/viec-lam-bao-ve-khong-can-kinh-nghiem)
+- [Bảo vệ nội bộ](https://vieclambaove.vn/viec-lam-bao-ve-noi-bo)
+- [Bảo vệ giữ xe](https://vieclambaove.vn/viec-lam-bao-ve-giu-xe)
+- [Bảo vệ siêu thị](https://vieclambaove.vn/viec-lam-bao-ve-sieu-thi)
+- [Bảo vệ thời vụ](https://vieclambaove.vn/viec-lam-bao-ve-thoi-vu)
+- [Bảo vệ lớn tuổi](https://vieclambaove.vn/viec-lam-bao-ve-lon-tuoi)
+- [Bảo vệ sự kiện](https://vieclambaove.vn/viec-lam-bao-ve-su-kien)
+- [Vệ sĩ](https://vieclambaove.vn/viec-lam-bao-ve-ve-si)
+- [Tất cả việc bảo vệ](https://vieclambaove.vn/viec-lam-bao-ve-nhan-vien)
+- [Bảo vệ cố định](https://vieclambaove.vn/viec-lam-bao-ve-co-dinh)
+- [Bảo vệ cơ động](https://vieclambaove.vn/viec-lam-bao-ve-co-dong)
+- [Tất cả việc quản lý](https://vieclambaove.vn/viec-lam-bao-ve-quan-ly)
+- [Giám sát khu vực](https://vieclambaove.vn/viec-lam-bao-ve-giam-sat-khu-vuc)
+- [Chỉ huy mục tiêu](https://vieclambaove.vn/viec-lam-bao-ve-chi-huy-muc-tieu)
+- [Tất cả việc hành chính](https://vieclambaove.vn/viec-lam-bao-ve-hanh-chinh)
+- [Thủ kho](https://vieclambaove.vn/viec-lam-bao-ve-thu-kho)
 
 ## Bài viết
-- [Lương bảo vệ 2026: bảng lương theo khu vực, ca trực và cách tính](https://vieclambaove.web100-vn.workers.dev/tin-tuc/bang-luong-bao-ve-2026): Lương bảo vệ 2026 theo khu vực, loại mục tiêu, ca 8 và 12 tiếng từ tin đang tuyển; lương tối thiểu vùng, phụ cấp làm đêm, làm thêm giờ và cách so sánh tin.
-- [Công ty bảo vệ lừa đảo: 7 dấu hiệu nhận biết và cách xử lý](https://vieclambaove.web100-vn.workers.dev/tin-tuc/dau-hieu-cong-ty-bao-ve-lua-dao): Nhận biết công ty bảo vệ lừa đảo: thu phí đồng phục, giữ giấy tờ gốc, lương cao bất thường. Quy định pháp luật, cách kiểm tra công ty, cách xử lý khi bị lừa.
-- [Quy trình tuần tra bảo vệ tòa nhà, chung cư và xử lý khi có cháy](https://vieclambaove.web100-vn.workers.dev/tin-tuc/quy-trinh-tuan-tra-pccc): Quy trình tuần tra bảo vệ trước ca, trong ca, giao ca, ghi sổ; các điểm cần kiểm tra, cách xử lý khi phát hiện cháy, gọi 114 và nghĩa vụ PCCC theo luật mới.
-- [Kinh nghiệm phỏng vấn bảo vệ: hồ sơ, 10 câu hỏi và cách trả lời](https://vieclambaove.web100-vn.workers.dev/tin-tuc/kinh-nghiem-phong-van-bao-ve): Kinh nghiệm phỏng vấn bảo vệ: hồ sơ cần mang, trang phục, 10 câu hỏi thường gặp kèm gợi ý trả lời, câu nên hỏi lại về lương, ca, BHXH và dấu hiệu lừa đảo.
-- [Ca 12 tiếng bảo vệ có đúng luật? Giờ làm thêm, lương đêm 2026](https://vieclambaove.web100-vn.workers.dev/tin-tuc/ca-12-tieng-co-dung-luat): Ca 12 tiếng bảo vệ có đúng luật không? Giới hạn làm thêm 40 giờ/tháng, 200 giờ/năm, tiền tăng ca 150-300%, làm đêm cộng 30% và ví dụ tính lương dễ hiểu.
-- [Chứng chỉ bảo vệ cần có gì? Nghiệp vụ, PCCC, sơ cứu, võ thuật](https://vieclambaove.web100-vn.workers.dev/tin-tuc/chung-chi-bao-ve-can-co): Chứng chỉ bảo vệ theo Nghị định 96/2016 sửa đổi: ai bắt buộc phải có, học nghiệp vụ ở đâu, chứng nhận PCCC, sơ cấp cứu, võ thuật và lợi ích về lương.
+- [Lương bảo vệ 2026: bảng lương theo khu vực, ca trực và cách tính](https://vieclambaove.vn/tin-tuc/bang-luong-bao-ve-2026): Lương bảo vệ 2026 theo khu vực, loại mục tiêu, ca 8 và 12 tiếng từ tin đang tuyển; lương tối thiểu vùng, phụ cấp làm đêm, làm thêm giờ và cách so sánh tin.
+- [Công ty bảo vệ lừa đảo: 7 dấu hiệu nhận biết và cách xử lý](https://vieclambaove.vn/tin-tuc/dau-hieu-cong-ty-bao-ve-lua-dao): Nhận biết công ty bảo vệ lừa đảo: thu phí đồng phục, giữ giấy tờ gốc, lương cao bất thường. Quy định pháp luật, cách kiểm tra công ty, cách xử lý khi bị lừa.
+- [Quy trình tuần tra bảo vệ tòa nhà, chung cư và xử lý khi có cháy](https://vieclambaove.vn/tin-tuc/quy-trinh-tuan-tra-pccc): Quy trình tuần tra bảo vệ trước ca, trong ca, giao ca, ghi sổ; các điểm cần kiểm tra, cách xử lý khi phát hiện cháy, gọi 114 và nghĩa vụ PCCC theo luật mới.
+- [Kinh nghiệm phỏng vấn bảo vệ: hồ sơ, 10 câu hỏi và cách trả lời](https://vieclambaove.vn/tin-tuc/kinh-nghiem-phong-van-bao-ve): Kinh nghiệm phỏng vấn bảo vệ: hồ sơ cần mang, trang phục, 10 câu hỏi thường gặp kèm gợi ý trả lời, câu nên hỏi lại về lương, ca, BHXH và dấu hiệu lừa đảo.
+- [Ca 12 tiếng bảo vệ có đúng luật? Giờ làm thêm, lương đêm 2026](https://vieclambaove.vn/tin-tuc/ca-12-tieng-co-dung-luat): Ca 12 tiếng bảo vệ có đúng luật không? Giới hạn làm thêm 40 giờ/tháng, 200 giờ/năm, tiền tăng ca 150-300%, làm đêm cộng 30% và ví dụ tính lương dễ hiểu.
+- [Chứng chỉ bảo vệ cần có gì? Nghiệp vụ, PCCC, sơ cứu, võ thuật](https://vieclambaove.vn/tin-tuc/chung-chi-bao-ve-can-co): Chứng chỉ bảo vệ theo Nghị định 96/2016 sửa đổi: ai bắt buộc phải có, học nghiệp vụ ở đâu, chứng nhận PCCC, sơ cấp cứu, võ thuật và lợi ích về lương.
 
 ## Chính sách
-- [Điều khoản sử dụng](https://vieclambaove.web100-vn.workers.dev/chinh-sach/dieu-khoan)
-- [Chính sách bảo mật](https://vieclambaove.web100-vn.workers.dev/chinh-sach/bao-mat)
-- [Quy chế hoạt động](https://vieclambaove.web100-vn.workers.dev/chinh-sach/quy-che)
-- [Liên hệ](https://vieclambaove.web100-vn.workers.dev/chinh-sach/lien-he)
+- [Điều khoản sử dụng](https://vieclambaove.vn/chinh-sach/dieu-khoan)
+- [Chính sách bảo mật](https://vieclambaove.vn/chinh-sach/bao-mat)
+- [Quy chế hoạt động](https://vieclambaove.vn/chinh-sach/quy-che)
+- [Liên hệ](https://vieclambaove.vn/chinh-sach/lien-he)
 
 ## Optional
-- [Sitemap](https://vieclambaove.web100-vn.workers.dev/sitemap.xml): danh sách đầy đủ các trang tin tuyển dụng
+- [Sitemap](https://vieclambaove.vn/sitemap.xml): danh sách đầy đủ các trang tin tuyển dụng
