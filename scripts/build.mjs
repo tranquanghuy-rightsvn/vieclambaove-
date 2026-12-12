@@ -12,7 +12,7 @@ import { SITE_LOCKED } from '../assets/js/site-config.js';
 
 const root = new URL('..', import.meta.url).pathname;
 const out = join(root, 'html');
-const SITE = (process.env.SITE_URL || 'https://vieclambaove.web100-vn.workers.dev').replace(/\/+$/, '');
+const SITE = (process.env.SITE_URL || 'https://vieclambaove.vn').replace(/\/+$/, '');
 const BUILT = Date.now();
 
 /* ---------- Dữ liệu ---------- */

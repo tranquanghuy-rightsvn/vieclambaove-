@@ -31,7 +31,7 @@ jobs:
       - name: Sinh trang tĩnh (scripts/build.mjs không cần cài thư viện)
         run: node scripts/build.mjs
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://vieclambaove.web100-vn.workers.dev' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://vieclambaove.vn' }}
       - name: Commit html/
         run: |
           git config user.name "vieclambaove-ci"
