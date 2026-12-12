@@ -40,7 +40,7 @@ export function payView(a) {
   return `<div class="desk-title"><div><h1>Thanh toán</h1><p>Nạp tiền vào tài khoản bằng chuyển khoản qua mã QR. Quản trị xác minh xong, số dư dùng để mua quảng cáo và các dịch vụ khác của website.</p></div></div>
   <ol class="pay-steps"><li><b>1</b>Chọn số tiền</li><li><b>2</b>Quét mã QR, chuyển khoản đúng nội dung</li><li><b>3</b>Quản trị xác minh, cộng vào số dư</li><li><b>4</b>Dùng số dư mua dịch vụ</li></ol>
   <div class="ad-top">
-    <section class="formcard ad-bal"><span>Số dư</span><b>${vnd(a.balance)}</b>${wait.length ? `<small class="mute">${wait.length} lệnh nạp chờ xác minh</small>` : ''}<a class="btn btn-soft btn-s" href="/trang-quan-ly-tuyen-dung/top-cong-ty">${icon('star')}Mua Top công ty</a></section>
+    <section class="formcard ad-bal"><span>Số dư</span><b>${vnd(a.balance)}</b>${wait.length ? `<small class="mute">${wait.length} lệnh nạp chờ xác minh</small>` : ''}<a class="btn btn-soft btn-s" href="/trang-quan-ly-tuyen-dung/top-cong-ty">${icon('star')}Mua quảng cáo công ty</a></section>
     <section class="formcard"><h3>Nạp tiền</h3>
       ${a.bank ? `<div class="ad-quick">${[200000, 500000, 1000000, 2000000, 5000000].map((n) => `<button type="button" class="btn btn-quiet btn-s" data-amt="${n}">${vnd(n)}</button>`).join('')}</div>
       <form id="adDep" class="ad-dep"><label class="field"><span>Hoặc nhập số tiền (từ ${vnd(DEP_MIN)})</span><input class="input" name="amount" inputmode="numeric" placeholder="500.000" required></label><button class="btn btn-primary" type="submit">${icon('card')}Tạo mã QR</button></form>` : '<p class="mute">Chưa mở nạp tiền. Vui lòng liên hệ 09 86 86 48 78.</p>'}
@@ -87,7 +87,7 @@ function topCell(a, pos) {
 
 export function adsView(a) {
   if (!a) return failBox('/trang-quan-ly-tuyen-dung/top-cong-ty');
-  return `<div class="desk-title"><div><h1>Top công ty tiêu biểu</h1><p>${esc(TOP.where)}: ${TOP.n} vị trí. Bấm ô còn trống để mua, hiện ngay sau khi mua. Hàng trên giá cao hơn.</p></div>
+  return `<div class="desk-title"><div><h1>Quảng cáo công ty</h1><p>${esc(TOP.where)}: ${TOP.n} vị trí. Bấm ô còn trống để mua, hiện ngay sau khi mua. Hàng trên giá cao hơn.</p></div>
     <div class="ad-balpill"><span>Số dư <b>${vnd(a.balance)}</b></span><a class="btn btn-primary btn-s" href="${PAY}">${icon('plus')}Nạp tiền</a></div></div>
   <div class="pick-legend"><span><i class="lg-free"></i>Còn trống, bấm để mua</span><span><i class="lg-mine"></i>Của công ty bạn, bấm để gia hạn</span><span><i class="lg-taken"></i>Đã có công ty mua</span></div>
   <section class="panel-box top-pick"><div class="pb-head"><h2>Công ty bảo vệ tuyển dụng tiêu biểu</h2></div>
