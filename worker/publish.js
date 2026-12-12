@@ -98,7 +98,7 @@ export async function markDirty(env) {
 /* ---------- /data/site.js trực tiếp từ D1 ---------- */
 // Tăng số này mỗi khi đổi khuôn dữ liệu công khai (thêm/bớt trường, thêm mục như posts):
 // bản đã lưu từ code cũ sẽ tự dựng lại ngay lần đọc đầu tiên sau khi deploy.
-const LIVE_VERSION = 8;
+const LIVE_VERSION = 9;
 export async function buildLive(env) {
   const data = await buildData(env);
   const body = `/* Dữ liệu trực tiếp lúc ${new Date().toISOString()} - không sửa tay */

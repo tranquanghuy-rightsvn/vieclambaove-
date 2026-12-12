@@ -67,7 +67,7 @@ export default function ({ params: [slug] }) {
           <a class="btn btn-line btn-s" href="https://www.youtube.com/watch?v=${esc(v.yt)}" target="_blank" rel="noopener">${icon('play', 'ico-s')}Xem trên YouTube</a>
         </p>
         ${v.desc ? `<p class="vlead">${esc(v.desc)}</p>` : ''}
-        ${v.content ? `<div class="prose vbody">${prose(v.content)}</div>` : ''}
+        ${v.content ? `<section class="vtext"><p class="vtext-k">${icon('file', 'ico-s')}Bài viết theo chủ đề video</p><div class="prose vbody">${prose(v.content)}</div></section>` : ''}
         <div class="vcta"><div><b>Đang tìm việc bảo vệ?</b><span>Hàng trăm tin tuyển dụng bảo vệ mới mỗi tuần, ứng tuyển miễn phí.</span></div><a class="btn btn-gold" href="/viec-lam-bao-ve">${icon('search')}Xem việc làm bảo vệ</a></div>
         ${more.length ? `<section class="sec vmore"><div class="sec-head"><h2>Video khác</h2><a class="more" href="/video">Xem tất cả ${icon('arrow', 'ico-s')}</a></div><div class="vgrid">${more.map(card).join('')}</div></section>` : ''}
       </article>

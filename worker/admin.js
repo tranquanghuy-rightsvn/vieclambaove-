@@ -3,7 +3,7 @@
 import { fail, json, now, DAY, MAX_LIFE, body, str, sha256, slugify, hasLink, normPhone } from './lib.js';
 import { createCompany, putImage, IMG_TYPES } from './api.js';
 import { adminAds } from './ads.js';
-import { aiKeyStatus, saveAiKey } from './ai.js';
+import { aiKeyStatus, saveAiKey, askJson } from './ai.js';
 import { VIDEO_CATS, RESERVED_POST_SLUGS, RESERVED_VIDEO_SLUGS } from '../assets/js/structure.js';
 import { markDirty, getKv, setKv, categories, publish, publishStatus, buildData, SLOTS, SOCIALS } from './publish.js';
 import { crawl, statsText, logoFromPage, isOrg } from './crawl.js';
@@ -368,10 +368,31 @@ async function adminRoute(req, env, url, p) {
     return json({ ok: true });
   }
 
-  /* ---------- Video YouTube ---------- */
+  // Chỉ dẫn cho AI viết bài dưới video: dựa trên chủ đề, không bịa lời trong video
+const VIDEO_WRITER = `Bạn viết bài cho chuyên trang việc làm bảo vệ vieclambaove.vn. Bài đặt ngay dưới một video YouTube, người đọc là nhân viên bảo vệ (nhiều người mới vào nghề, đọc trên điện thoại).
+Viết một bài tiếng Việt có dấu, 450 đến 700 chữ, theo đúng CHỦ ĐỀ của video (tiêu đề, mô tả). Bạn KHÔNG xem được video: không viết "trong video, tác giả nói...", không trích lời, không bịa số liệu, mức phạt hay điều luật cụ thể. Viết kiến thức chung, đúng thực tế nghề bảo vệ ở Việt Nam, thực tế và dễ làm theo.
+Cách trình bày (văn bản thường, không HTML, không markdown khác):
+- Mở đầu 1 đến 2 đoạn ngắn nói vì sao chủ đề này quan trọng.
+- 3 đến 5 mục, mỗi mục bắt đầu bằng dòng "## Tiêu đề mục", trong mục dùng đoạn văn ngắn và gạch đầu dòng "- ".
+- Kết bằng mục "## Lời khuyên" ngắn.
+- Để trống 1 dòng giữa các đoạn. Câu ngắn, từ ngữ bình dân. Không dùng link, không quảng cáo công ty nào.
+Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
+
+/* ---------- Video YouTube ---------- */
   if (p === '/videos' && m === 'GET') {
     const r = await env.DB.prepare('SELECT * FROM videos ORDER BY created_at DESC').all();
     return json({ items: r.results });
+  }
+  // AI viết bài nội dung theo chủ đề video (tiêu đề, mô tả, chuyên mục); quản trị xem lại rồi mới lưu
+  if (p === '/videos/write' && m === 'POST') {
+    const b = await body(req);
+    const title = str(b.title, 150);
+    if (!title) fail(400, 'Nhập tiêu đề video trước.');
+    const cat = VIDEO_CATS.find((c) => c.slug === b.cat)?.name || '';
+    const r = await askJson(env, VIDEO_WRITER, `Tiêu đề video: ${title}\nChuyên mục: ${cat || 'tự chọn theo tiêu đề'}\nMô tả: ${str(b.desc, 1500) || '(không có)'}`);
+    const content = String(r?.content || '').replace(/\r/g, '').trim().slice(0, 20000);
+    if (content.length < 200) fail(502, 'AI chưa viết được nội dung, vui lòng bấm lại.');
+    return json({ ok: true, content });
   }
   const vm = p.match(/^\/videos(?:\/(\d+))?$/);
   if (vm && (m === 'POST' || m === 'PUT')) {
