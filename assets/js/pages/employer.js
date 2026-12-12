@@ -40,7 +40,7 @@ export default async function ({ params: [tab = ''], query }) {
   }
   const { company: c, jobs, applications: apps, approveMode } = data;
   const newApps = apps.filter((a) => a.status === 'new').length;
-  const tabs = [['', 'Tổng quan', 'chart'], ['dang-tin', 'Đăng tin', 'plus'], ['tin-dang', 'Tin đã đăng', 'list', jobs.length || ''], ['ung-vien', 'Ứng viên', 'users', newApps || ''], ['tim-ung-vien', 'Tìm ứng viên', 'search'], ['xac-thuc', 'Xác thực công ty', 'shield'], ['cong-ty', 'Thông tin công ty', 'building'], ['trang-cong-ty', 'Trang công ty bằng AI', 'bolt'], ['top-cong-ty', 'Top công ty', 'star'], ['thanh-toan', 'Thanh toán', 'card']];
+  const tabs = [['', 'Tổng quan', 'chart'], ['dang-tin', 'Đăng tin', 'plus'], ['tin-dang', 'Tin đã đăng', 'list', jobs.length || ''], ['ung-vien', 'Ứng viên', 'users', newApps || ''], ['tim-ung-vien', 'Tìm ứng viên', 'search'], ['xac-thuc', 'Xác thực công ty', 'shield'], ['cong-ty', 'Thông tin công ty', 'building'], ['trang-cong-ty', 'Trang công ty bằng AI', 'bolt'], ['top-cong-ty', 'Quảng cáo công ty', 'star'], ['thanh-toan', 'Thanh toán', 'card']];
   if (tab === 'quang-cao') return { redirect: '/trang-quan-ly-tuyen-dung/top-cong-ty' };
   if (!tabs.some((t) => t[0] === tab)) return { redirect: '/trang-quan-ly-tuyen-dung' };
   // Tìm ứng viên: tải khi mở tab; lọc tỉnh ở máy chủ, các điều kiện khác lọc ngay trên trình duyệt
