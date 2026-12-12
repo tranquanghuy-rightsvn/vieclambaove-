@@ -2158,8 +2158,29 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .ap-colors { display: grid; gap: 10px; margin: 14px 0; } .ap-colors-h .mute { margin-left: 6px; font-size: 14px; }
 .ap-color { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .ap-color-on { display: flex; align-items: center; gap: 8px; min-width: 150px; cursor: pointer; }
-.ap-color input[type="color"] { width: 44px; height: 34px; padding: 2px; border: 1px solid #d5dbe5; border-radius: 6px; background: #fff; cursor: pointer; }
-.ap-sw { display: flex; gap: 6px; } .ap-sw button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #d5dbe5; cursor: pointer; padding: 0; }
+.ap-color { position: relative; }
+.ap-colors-b { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.ap-colors-l { display: grid; gap: 10px; flex: 1; min-width: 280px; }
+.ap-pick { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px #d5dbe5; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+.ap-pick:hover, .ap-pick[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--navy); }
+.ap-pick i { width: 26px; height: 26px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.ap-pop { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; width: 336px; max-width: calc(100vw - 32px); padding: 12px; border-radius: 12px; background: #fff; box-shadow: 0 12px 36px rgba(15,23,42,.22), 0 0 0 1px #e3e8ef; }
+.ap-pop-h { margin: 0 0 8px; font-size: 13px; color: var(--mute); }
+.ap-grid { display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; }
+.ap-grid button { aspect-ratio: 1; width: 100%; border-radius: 6px; border: 0; padding: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); transition: transform .08s; }
+.ap-grid button:hover { transform: scale(1.25); position: relative; z-index: 1; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink); }
+.ap-grid button.on { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gold); }
+.ap-more { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--mute); cursor: pointer; }
+.ap-more input { width: 36px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; }
+/* Mẫu trang thu nhỏ */
+.ap-mini { width: 230px; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #e3e8ef, 0 6px 18px rgba(15,23,42,.08); font-size: 12px; }
+.ap-mini-top { background: var(--m); color: #fff; padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 2px; transition: background .12s; }
+.ap-mini-top b { font-size: 14px; } .ap-mini-top small { opacity: .8; }
+.ap-mini-btn { align-self: flex-start; margin-top: 10px; padding: 5px 10px; border-radius: 999px; background: var(--a); color: #111; font-weight: 700; transition: background .12s; }
+.ap-mini-body { padding: 12px 14px; display: grid; gap: 6px; }
+.ap-mini-body i { display: block; height: 7px; border-radius: 4px; background: #e5e9f0; } .ap-mini-body i.s { width: 60%; }
+.ap-mini-tag { justify-self: start; margin-top: 4px; padding: 2px 8px; border-radius: 999px; color: var(--m); box-shadow: inset 0 0 0 1.5px var(--a); font-weight: 600; }
+@media (max-width: 640px) { .ap-mini { width: 100%; } .ap-grid { grid-template-columns: repeat(8, 1fr); } }
 .ap-color-v { font-size: 13px; font-family: ui-monospace, monospace; }
 #apColors .form-foot { display: flex; align-items: center; gap: 12px; }
 .ap-prev { border-radius: 8px; overflow: hidden; box-shadow: 0 4px 24px rgba(20, 26, 40, .12); }
@@ -2306,3 +2327,4 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .pay-wait { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; outline: 2px solid var(--gold); outline-offset: -2px; background: var(--gold-wash); }
 .pay-wait > .ico { color: var(--gold-ink); flex: none; margin-top: 2px; }
 .pay-wait p { margin: 4px 0; }
+.ap-pick em { font-style: normal; font-size: 12px; color: var(--mute); }

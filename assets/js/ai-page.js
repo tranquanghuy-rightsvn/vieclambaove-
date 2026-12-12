@@ -1,5 +1,5 @@
 // Tài khoản nhà tuyển dụng: viết tự do + tối đa 5 ảnh + logo + màu chủ đạo/màu phụ → AI dựng trang → xem trước → nhờ sửa → đăng
-import { $, esc, icon, api, busy, toast, mono, uploadImage, hasLink } from './core.js';
+import { $, $$, esc, icon, api, busy, toast, mono, uploadImage, hasLink } from './core.js';
 import { TEXT_MAX, TEXT_MIN, IMG_MAX } from './company-page-data.js';
 import { pageHtml, pageMount } from './company-page.js';
 
@@ -13,14 +13,32 @@ const media = (c) => `<div class="ap-media">
 // Màu chủ đạo (nền đậm, chữ trắng) và màu phụ (điểm nhấn); bỏ chọn = để AI chọn theo logo
 const MAIN = ['#1e2a6e', '#0f4c81', '#14532d', '#7f1d1d', '#3b0764', '#1f2937'];
 const ACCENT = ['#e0a526', '#f97316', '#22c55e', '#38bdf8', '#f472b6', '#facc15'];
-const colorRow = (name, label, on, val, list) => `<div class="ap-color">
+// Bảng màu: 12 sắc × 3 độ đậm. Màu chủ đạo đậm (chữ trắng đọc được), màu phụ tươi
+const hsl = (h, s, l) => { l /= 100; const a = (s / 100) * Math.min(l, 1 - l), f = (n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return `#${f(0)}${f(8)}${f(4)}`; };
+const HUES = [0, 20, 35, 50, 90, 140, 165, 190, 210, 230, 260, 290];
+const PAL = {
+  color: [...MAIN, ...[20, 28, 36].flatMap((l) => HUES.map((h) => hsl(h, 62, l))), '#111827', '#374151'],
+  accent: [...ACCENT, ...[45, 55, 66].flatMap((l) => HUES.map((h) => hsl(h, 88, l))), '#ffffff', '#9ca3af']
+};
+const colorRow = (name, label, on, val) => `<div class="ap-color">
   <label class="ap-color-on"><input type="checkbox" data-on="${name}"${on ? ' checked' : ''}><b>${label}</b></label>
-  <input type="color" name="${name}" value="${esc(val)}" aria-label="${label}">
-  <span class="ap-sw">${list.map((x) => `<button type="button" data-sw="${name}" data-v="${x}" style="background:${x}" aria-label="${x}"></button>`).join('')}</span>
-  <span class="mute ap-color-v">${on ? esc(val) : 'AI tự chọn'}</span></div>`;
-const colors = (pg) => `<div class="ap-colors"><div class="ap-colors-h"><b>Màu trang</b> <span class="mute">Tích chọn để tự đặt màu, bỏ tích thì AI chọn theo logo</span></div>
-  ${colorRow('color', 'Màu chủ đạo', !!pg.color, pg.color || pg.draft?.design.color || MAIN[0], MAIN)}
-  ${colorRow('accent', 'Màu phụ', !!pg.accent, pg.accent || pg.draft?.design.accent || ACCENT[0], ACCENT)}</div>`;
+  <input type="hidden" name="${name}" value="${esc(val)}">
+  <button type="button" class="ap-pick" data-pick="${name}" aria-expanded="false"><i style="background:${esc(val)}"></i><span>Chọn màu</span><em aria-hidden="true">▾</em></button>
+  <span class="mute ap-color-v">${on ? esc(val) : 'AI tự chọn'}</span>
+  <div class="ap-pop" data-pop="${name}" hidden>
+    <p class="ap-pop-h">Rê chuột lên màu để xem trước, bấm để chọn</p>
+    <div class="ap-grid">${PAL[name].map((x) => `<button type="button" data-sw="${name}" data-v="${x}" style="background:${x}" title="${x}" aria-label="${x}"></button>`).join('')}</div>
+    <label class="ap-more">Màu khác <input type="color" data-custom="${name}" value="${esc(val)}"></label>
+  </div></div>`;
+// Mẫu trang thu nhỏ: đổi màu ngay khi rê chuột lên bảng màu
+const mini = (pg) => `<div class="ap-mini" style="--m:${esc(pg.color || pg.draft?.design.color || MAIN[0])};--a:${esc(pg.accent || pg.draft?.design.accent || ACCENT[0])}">
+  <div class="ap-mini-top"><b>Công ty của bạn</b><small>Tuyển bảo vệ uy tín</small><span class="ap-mini-btn">Ứng tuyển ngay</span></div>
+  <div class="ap-mini-body"><i></i><i></i><i class="s"></i><span class="ap-mini-tag">Đang tuyển</span></div></div>`;
+const colors = (pg) => `<div class="ap-colors"><div class="ap-colors-h"><b>Màu trang</b> <span class="mute">Bấm "Chọn màu" để mở bảng màu. Bỏ tích thì AI chọn theo logo</span></div>
+  <div class="ap-colors-b"><div class="ap-colors-l">
+  ${colorRow('color', 'Màu chủ đạo', !!pg.color, pg.color || pg.draft?.design.color || MAIN[0])}
+  ${colorRow('accent', 'Màu phụ', !!pg.accent, pg.accent || pg.draft?.design.accent || ACCENT[0])}</div>
+  ${mini(pg)}</div></div>`;
 const colorVals = (form) => Object.fromEntries(['color', 'accent'].map((n) => [n, $(`[data-on="${n}"]`, form).checked ? form.elements[n].value : '']));
 
 export function aiPageView(c, pg) {
@@ -60,18 +78,36 @@ function waiting(btn) {
 export function aiPageMount(root, c, pg, reload) {
   let list = pg.images;
   pageMount(root);
-  // Ô màu: chọn màu hoặc bấm ô mẫu thì tự tích; bỏ tích = AI chọn
+  // Ô màu: bấm "Chọn màu" mở bảng; rê chuột lên màu thì mẫu trang đổi theo; bấm để chọn (tự tích); bỏ tích = AI chọn
   for (const f of root.querySelectorAll('.ap-colors')) {
-    const show = (n) => { const on = $(`[data-on="${n}"]`, f).checked; $(`[name="${n}"]`, f).closest('.ap-color').querySelector('.ap-color-v').textContent = on ? $(`[name="${n}"]`, f).value : 'AI tự chọn'; };
-    f.addEventListener('input', (e) => { if (e.target.type === 'color') $(`[data-on="${e.target.name}"]`, f).checked = true; show(e.target.name || e.target.dataset.on); });
+    const mini = $('.ap-mini', f), VAR = { color: '--m', accent: '--a' };
+    const val = (n) => $(`[name="${n}"]`, f).value;
+    const paint = (n, v) => mini?.style.setProperty(VAR[n], v);
+    const show = (n) => {
+      const on = $(`[data-on="${n}"]`, f).checked, row = $(`[name="${n}"]`, f).closest('.ap-color');
+      row.querySelector('.ap-color-v').textContent = on ? val(n) : 'AI tự chọn';
+      row.querySelector('.ap-pick i').style.background = val(n);
+      $$(`[data-sw="${n}"]`, f).forEach((b) => b.classList.toggle('on', b.dataset.v === val(n)));
+      paint(n, val(n));
+    };
+    const set = (n, v) => { $(`[name="${n}"]`, f).value = v; $(`[data-on="${n}"]`, f).checked = true; show(n); };
+    const close = () => $$('[data-pop]', f).forEach((p) => { if (!p.hidden) { p.hidden = true; paint(p.dataset.pop, val(p.dataset.pop)); $(`[data-pick="${p.dataset.pop}"]`, f).setAttribute('aria-expanded', 'false'); } });
+    ['color', 'accent'].forEach(show);
+    f.addEventListener('mouseover', (e) => { const b = e.target.closest('[data-sw]'); if (b) paint(b.dataset.sw, b.dataset.v); });
+    f.addEventListener('mouseout', (e) => { const p = e.target.closest('[data-pop]'); if (p && !p.contains(e.relatedTarget)) paint(p.dataset.pop, val(p.dataset.pop)); });
+    f.addEventListener('input', (e) => { if (e.target.dataset.custom) set(e.target.dataset.custom, e.target.value); });
     f.addEventListener('change', (e) => { if (e.target.dataset.on) show(e.target.dataset.on); });
     f.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-sw]');
-      if (!b) return;
-      $(`[name="${b.dataset.sw}"]`, f).value = b.dataset.v;
-      $(`[data-on="${b.dataset.sw}"]`, f).checked = true;
-      show(b.dataset.sw);
+      const pick = e.target.closest('[data-pick]'), b = e.target.closest('[data-sw]');
+      if (pick) {
+        const p = $(`[data-pop="${pick.dataset.pick}"]`, f), open = p.hidden;
+        close(); p.hidden = !open; pick.setAttribute('aria-expanded', String(open));
+        return;
+      }
+      if (b) { set(b.dataset.sw, b.dataset.v); close(); }
     });
+    document.addEventListener('click', (e) => { if (!f.isConnected) return; if (!e.target.closest('.ap-color')) close(); });
+    f.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   }
   $('#apColors', root)?.addEventListener('submit', async (e) => {
     e.preventDefault();
