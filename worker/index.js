@@ -77,6 +77,8 @@ export default {
     if (/^\/nha-tuyen-dung(\/|$)/.test(url.pathname)) return Response.redirect(url.origin + url.pathname.replace(/^\/nha-tuyen-dung/, '/trang-quan-ly-tuyen-dung').replace(/\/+$/, '') + url.search, 301);
     // Danh sách việc làm đổi sang URL chuẩn /viec-lam-bao-ve (/viec-lam/tp-hcm → /viec-lam-bao-ve/tp-hcm)
     if (/^\/viec-lam(\/|$)/.test(url.pathname)) return Response.redirect(url.origin + url.pathname.replace(/^\/viec-lam/, '/viec-lam-bao-ve').replace(/\/+$/, '') + url.search, 301);
+    // Chuyên mục cũ của site trước → trang chủ
+    if (/^\/chuyen-muc\/viec-lam-moi-nhat\/?$/.test(url.pathname)) return Response.redirect(url.origin + '/', 301);
     if (/^\/cong-ty\/?$/.test(url.pathname)) return Response.redirect(url.origin + '/cong-ty-tuyen-dung' + url.search, 301);
     // Toàn site thống nhất KHÔNG có / cuối: /slug/ → /slug (301, giữ query)
     if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
