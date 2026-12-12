@@ -92,7 +92,10 @@ export async function employerAds(req, env, co, p, m) {
         const link = str(b.link, 300);
         c = { image: str(b.image, 200), title: str(b.title, 120), link };
         if (!ownImage(co, c.image)) fail(400, 'Tải hình quảng cáo trước khi mua.');
-        if (link && !/^https?:\/\/[^\s<>"]+\.[^\s<>"]+$/i.test(link)) fail(400, 'Link website không hợp lệ (bắt đầu bằng https://).');
+        // Link: tin tuyển dụng của chính công ty, trang công ty, hoặc website (https://)
+        const jm = link.match(/^\/tin\/[a-z0-9-]+-(\d+)$/);
+        if (jm) { if (!(await env.DB.prepare('SELECT 1 AS x FROM jobs WHERE id = ? AND company_id = ?').bind(Number(jm[1]), co.id).first('x'))) fail(400, 'Tin tuyển dụng không thuộc công ty của bạn.'); }
+        else if (link && link !== '/cong-ty/' + co.id && !/^https?:\/\/[^\s<>"]+\.[^\s<>"]+$/i.test(link)) fail(400, 'Link website không hợp lệ (bắt đầu bằng https://).');
         status = 'pending';
       }
     }

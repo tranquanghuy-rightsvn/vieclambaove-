@@ -2,7 +2,7 @@
 // ô công ty đã mua đứng đúng vị trí, ô còn trống lấp bằng quảng cáo quản trị đặt (đúng thứ tự đã xếp).
 // Class đặt "spon" (không dùng "ad", "banner") để trình chặn quảng cáo không ẩn nhầm.
 import { V, esc, icon, company } from './core.js';
-import { PLACES } from './ads-data.js';
+import { PLACES, STRIP } from './ads-data.js';
 
 export const PARTNER_PAGE = '/quang-cao-cong-ty-bao-ve';
 // Công ty đăng nhập thấy ô trống để mua ngay trên trang (assets/js/ad-buy.js)
@@ -47,8 +47,18 @@ const href = (a) => (!a.link ? `href="${PARTNER_PAGE}#cty-${a.id}"` : a.link.sta
 const pic = (a) => (a.img ? `<span class="spon-img"><img src="${esc(a.img)}" alt="${esc(a.name)}" loading="lazy"></span>` : `<span class="spon-img spon-ph">${icon('shield')}</span>`);
 const card = (a) => `<a class="spon-card" ${href(a)}>${pic(a)}<span class="spon-body"><b>${esc(a.title || a.name)}</b>${a.title ? `<span>${esc(a.name)}</span>` : ''}</span></a>`;
 export const sponCard = card;
+// Dải tuyển dụng: 1 hình ngang, bấm vào mở tin tuyển dụng / trang công ty
+export const stripLink = (a) => `<a class="strip-a" ${href(a)}><img src="${esc(a.img)}" alt="${esc(a.title || 'Tuyển dụng - ' + a.name)}" width="${STRIP.w}" height="${STRIP.h}" loading="lazy"></a>`;
+function stripHtml(slot) {
+  const s = paidSpots(slot).find((x) => x.pos === 1), a = s && s.img && fromSpot(s);
+  return `<section class="spon-strip" aria-label="Quảng cáo tuyển dụng" data-ad-place="${slot}"${a ? '' : ' hidden'}>
+    <p class="spon-k"><span>Quảng cáo tuyển dụng</span></p>
+    <div class="strip-box">${a ? stripLink(a) : ''}</div>
+  </section>`;
+}
 // wide: hàng ngang trong trang; không wide: cột bên. Chưa có quảng cáo thì ẩn khối (tài khoản công ty vẫn thấy ô để mua)
 export function sponHtml(slot, { wide = true, max = 6 } = {}) {
+  if (PLACES[slot]?.strip) return wide ? stripHtml(slot) : ''; // dải chỉ đặt ngang trang, không đặt ở cột bên
   const list = placeAds(slot).slice(0, max);
   return `<section class="spon${wide ? ' spon-wide' : ''}" aria-label="Quảng cáo" data-ad-place="${slot}"${list.length ? '' : ' hidden'}>
     <p class="spon-k"><span>Quảng cáo</span><span class="spon-links"><a href="${PARTNER_PAGE}">Xem tất cả</a></span></p>
