@@ -2299,3 +2299,10 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .sv-image_md img, .sv-image_md .buy-noimg { aspect-ratio: 3 / 1; }
 .sv-image_sm img, .sv-image_sm .buy-noimg { aspect-ratio: 2 / 1; }
 .sv .buy-noimg { min-height: 0; border-radius: 8px; background: var(--paper); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; margin: 0; }
+
+/* Nạp tiền: báo đã chuyển khoản */
+.pay-done { margin-top: 12px; display: grid; gap: 10px; }
+.pay-done-acts { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pay-wait { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; outline: 2px solid var(--gold); outline-offset: -2px; background: var(--gold-wash); }
+.pay-wait > .ico { color: var(--gold-ink); flex: none; margin-top: 2px; }
+.pay-wait p { margin: 4px 0; }

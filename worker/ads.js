@@ -27,7 +27,7 @@ const ownImage = (co, url) => url.startsWith(`/images/partners/${co.id}-`) && /^
 async function state(env, co) {
   const [balance, spots, deps, books, orders, bank] = await Promise.all([
     balanceOf(env, co.id), activeSpots(env),
-    env.DB.prepare('SELECT id, code, amount, received, status, note, created_at, done_at FROM deposits WHERE company_id = ? ORDER BY id DESC LIMIT 100').bind(co.id).all(),
+    env.DB.prepare('SELECT id, code, amount, received, status, note, created_at, done_at, paid_at, payer FROM deposits WHERE company_id = ? ORDER BY id DESC LIMIT 100').bind(co.id).all(),
     env.DB.prepare('SELECT id, place, pos, days, price, amount, starts_at, ends_at, created_at, status, image, image_md, image_sm, title, link, note, reviewed_at FROM ad_bookings WHERE company_id = ? ORDER BY id DESC LIMIT 100').bind(co.id).all(),
     env.DB.prepare('SELECT slot, days, price, amount, created_at FROM page_ad_orders WHERE company_id = ? ORDER BY id DESC LIMIT 50').bind(co.id).all(),
     getKv(env, 'bank', null)
@@ -63,9 +63,18 @@ export async function employerAds(req, env, co, p, m) {
     }
     fail(500, 'Chưa tạo được lệnh nạp, vui lòng thử lại.');
   }
+  // Huỷ lệnh nạp: chỉ khi chưa báo đã chuyển khoản
   const cm = p.match(/^\/ads\/deposit\/(\d+)\/cancel$/);
   if (cm) {
-    await env.DB.prepare("UPDATE deposits SET status = 'cancelled', done_at = ? WHERE id = ? AND company_id = ? AND status = 'pending'").bind(now(), Number(cm[1]), co.id).run();
+    const u = await env.DB.prepare("UPDATE deposits SET status = 'cancelled', done_at = ? WHERE id = ? AND company_id = ? AND status = 'pending' AND paid_at = 0").bind(now(), Number(cm[1]), co.id).run();
+    if (!u.meta.changes) fail(409, 'Lệnh này đã báo chuyển khoản, đang chờ quản trị xác minh nên không huỷ được.');
+    return state(env, co);
+  }
+  // Công ty báo đã chuyển khoản → vào danh sách chờ quản trị xác minh
+  const pm = p.match(/^\/ads\/deposit\/(\d+)\/paid$/);
+  if (pm) {
+    const u = await env.DB.prepare("UPDATE deposits SET paid_at = ?, payer = ? WHERE id = ? AND company_id = ? AND status = 'pending' AND paid_at = 0").bind(now(), str(b.payer, 120), Number(pm[1]), co.id).run();
+    if (!u.meta.changes) fail(409, 'Lệnh nạp này đã báo chuyển khoản hoặc đã được xử lý.');
     return state(env, co);
   }
   // Huỷ quảng cáo đang chờ duyệt → hoàn tiền
@@ -137,7 +146,7 @@ export const publicSpots = async (env) => (await activeSpots(env)).filter((s) =>
 export async function adminAds(req, env, p, m) {
   const list = async () => json({
     ok: true, bank: await getKv(env, 'bank', null),
-    deposits: (await env.DB.prepare("SELECT d.*, c.name FROM deposits d JOIN companies c ON c.id = d.company_id ORDER BY (d.status = 'pending') DESC, d.id DESC LIMIT 300").all()).results,
+    deposits: (await env.DB.prepare("SELECT d.*, c.name FROM deposits d JOIN companies c ON c.id = d.company_id ORDER BY (d.status = 'pending' AND d.paid_at > 0) DESC, (d.status = 'pending') DESC, d.id DESC LIMIT 300").all()).results,
     bookings: (await env.DB.prepare("SELECT b.*, c.name FROM ad_bookings b JOIN companies c ON c.id = b.company_id ORDER BY (b.status = 'pending') DESC, (b.status = 'live' AND b.ends_at > ?) DESC, b.id DESC LIMIT 300").bind(now()).all()).results
       .map((x) => ({ ...x, posName: posName(x.place, x.pos), placeName: PLACES[x.place]?.name || x.place })),
     // Quảng cáo trên trang mua theo cách cũ (trước khi chọn ô cố định), chỉ để đối soát
@@ -153,7 +162,6 @@ export async function adminAds(req, env, p, m) {
     const bank = BANKS.find((x) => x[0] === bin);
     if (!bank) fail(400, 'Chọn ngân hàng.');
     if (!/^[A-Za-z0-9]{4,19}$/.test(account)) fail(400, 'Số tài khoản không hợp lệ.');
-    if (!holder) fail(400, 'Nhập tên chủ tài khoản.');
     await setKv(env, 'bank', { bin, bank: bank[1], account, holder });
     return list();
   }
