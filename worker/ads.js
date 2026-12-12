@@ -1,47 +1,52 @@
-// Thanh toán (nạp tiền chuyển khoản, quản trị xác nhận) + mua vị trí quảng cáo bằng số dư: /api/employer/ads* và phần quản trị
+// Thanh toán (nạp tiền chuyển khoản, quản trị xác nhận) + mua quảng cáo bằng số dư: /api/employer/ads* và phần quản trị.
+// Top công ty: mua là chạy ngay. Quảng cáo trên trang: tải ảnh, trả tiền (tạm trừ) rồi chờ quản trị duyệt; không duyệt thì hoàn tiền.
 import { fail, json, now, DAY, body, str, rateLimit } from './lib.js';
 import { markDirty, getKv, setKv } from './publish.js';
+import { putImage } from './api.js';
 import { PLACES, adPrice, posName, AD_DAYS_MAX, DEP_MIN, DEP_MAX, BANKS } from '../assets/js/ads-data.js';
 
-// Số dư = tiền đã xác nhận - tiền mua vị trí - tiền mua quảng cáo trên trang theo cách cũ (page_ad_orders)
+// Số dư = tiền đã xác nhận - tiền mua quảng cáo (trừ lượt bị từ chối / đã huỷ) - quảng cáo mua theo cách cũ (page_ad_orders)
 const BALANCE = `(COALESCE((SELECT SUM(received) FROM deposits WHERE company_id = ?1 AND status = 'done'), 0)
-  - COALESCE((SELECT SUM(amount) FROM ad_bookings WHERE company_id = ?1), 0)
+  - COALESCE((SELECT SUM(amount) FROM ad_bookings WHERE company_id = ?1 AND status NOT IN ('rejected', 'cancelled')), 0)
   - COALESCE((SELECT SUM(amount) FROM page_ad_orders WHERE company_id = ?1), 0))`;
 export const balanceOf = (env, id) => env.DB.prepare(`SELECT ${BALANCE} AS n`).bind(id).first('n');
+// Ô đang bị giữ: đang chạy hoặc đang chờ duyệt (t = tham số lúc này)
+const HOLD = (t) => `(status = 'pending' OR (status = 'live' AND ends_at > ${t}))`;
 
-// Ô đang có người mua: gộp các lần gia hạn (cùng công ty, cùng ô) thành 1, hạn = lần gia hạn cuối
-const activeSpots = async (env) => (await env.DB.prepare(`SELECT b.place, b.pos, b.company_id, MAX(b.ends_at) AS ends_at, c.name, c.locked
-  FROM ad_bookings b JOIN companies c ON c.id = b.company_id WHERE b.ends_at > ? GROUP BY b.place, b.pos, b.company_id ORDER BY b.place, b.pos`).bind(now()).all()).results;
+// Ô đang giữ, gộp các lần gia hạn (cùng công ty, cùng ô); ảnh, tiêu đề, link theo lượt mua mới nhất
+const activeSpots = async (env) => (await env.DB.prepare(`SELECT b.place, b.pos, b.company_id, MAX(b.ends_at) AS ends_at, MAX(b.status = 'pending') AS pending,
+    (SELECT x.id FROM ad_bookings x WHERE x.company_id = b.company_id AND x.place = b.place AND x.pos = b.pos AND x.status = 'pending' LIMIT 1) AS pending_id,
+    (SELECT x.image || char(9) || x.title || char(9) || x.link FROM ad_bookings x WHERE x.company_id = b.company_id AND x.place = b.place AND x.pos = b.pos AND x.status IN ('live', 'pending') ORDER BY x.id DESC LIMIT 1) AS content,
+    c.name, c.locked
+  FROM ad_bookings b JOIN companies c ON c.id = b.company_id WHERE ${HOLD('?1')} GROUP BY b.place, b.pos, b.company_id ORDER BY b.place, b.pos`).bind(now()).all()).results
+  .map((s) => { const [img = '', title = '', link = ''] = (s.content || '').split('\t'); return { ...s, img, title, link }; });
 
-// Nội dung quảng cáo công ty nhập: tiêu đề, mô tả ngắn, link (không bắt buộc, mặc định trang công ty)
-function adContent(b) {
-  const title = str(b.title, 120), desc = str(b.desc, 300), link = str(b.link, 300);
-  if (title.length < 5) fail(400, 'Tiêu đề quảng cáo cần ít nhất 5 ký tự.');
-  if (link && !/^https?:\/\/[^\s<>"]+\.[^\s<>"]+$/i.test(link)) fail(400, 'Link website không hợp lệ (bắt đầu bằng https://).');
-  return { title, desc, link };
-}
-const saveContent = (env, co, c) => env.DB.prepare(`INSERT INTO ad_content (company_id, title, descr, link, updated_at) VALUES (?, ?, ?, ?, ?)
-  ON CONFLICT(company_id) DO UPDATE SET title = excluded.title, descr = excluded.descr, link = excluded.link, updated_at = excluded.updated_at`)
-  .bind(co.id, c.title, c.desc, c.link, now()).run();
+// Ảnh quảng cáo công ty tải lên: /images/partners/<công ty>-<mã>.<đuôi>
+const ownImage = (co, url) => url.startsWith(`/images/partners/${co.id}-`) && /^\/images\/partners\/[a-z0-9-]+\.(jpg|png|webp)$/.test(url);
 
 async function state(env, co) {
-  const [balance, spots, deps, books, orders, content, bank] = await Promise.all([
+  const [balance, spots, deps, books, orders, bank] = await Promise.all([
     balanceOf(env, co.id), activeSpots(env),
     env.DB.prepare('SELECT id, code, amount, received, status, note, created_at, done_at FROM deposits WHERE company_id = ? ORDER BY id DESC LIMIT 100').bind(co.id).all(),
-    env.DB.prepare('SELECT place, pos, days, price, amount, starts_at, ends_at, created_at FROM ad_bookings WHERE company_id = ? ORDER BY id DESC LIMIT 100').bind(co.id).all(),
+    env.DB.prepare('SELECT id, place, pos, days, price, amount, starts_at, ends_at, created_at, status, image, title, link, note, reviewed_at FROM ad_bookings WHERE company_id = ? ORDER BY id DESC LIMIT 100').bind(co.id).all(),
     env.DB.prepare('SELECT slot, days, price, amount, created_at FROM page_ad_orders WHERE company_id = ? ORDER BY id DESC LIMIT 50').bind(co.id).all(),
-    env.DB.prepare('SELECT title, descr, link FROM ad_content WHERE company_id = ?').bind(co.id).first(),
     getKv(env, 'bank', null)
   ]);
   return json({
-    balance, bank, content: content ? { title: content.title, desc: content.descr, link: content.link } : null, deposits: deps.results, bookings: books.results, orders: orders.results,
-    spots: spots.map((s) => ({ place: s.place, pos: s.pos, company: s.company_id, name: s.name, mine: s.company_id === co.id, endsAt: s.ends_at }))
+    balance, bank, deposits: deps.results, bookings: books.results, orders: orders.results,
+    // Ô công ty khác đang chờ duyệt: chỉ biết là đã có người đặt
+    spots: spots.filter((s) => !s.locked).map((s) => {
+      const mine = s.company_id === co.id, show = mine || !s.pending;
+      return { place: s.place, pos: s.pos, company: s.company_id, name: s.name, mine, pending: !!s.pending, endsAt: s.ends_at, ...(mine && s.pending ? { bookingId: s.pending_id } : {}), ...(show ? { img: s.img, title: s.title, link: s.link } : {}) };
+    })
   });
 }
 
 export async function employerAds(req, env, co, p, m) {
   if (p === '/ads' && m === 'GET') return state(env, co);
   if (m !== 'POST') fail(404, 'Không tìm thấy.');
+  // Ảnh quảng cáo (tải trước khi mua để ướm thử)
+  if (p === '/ads/image') return json({ ok: true, url: '/images/' + await putImage(env, req, `partners/${co.id}`) });
   const b = await body(req);
 
   if (p === '/ads/deposit') {
@@ -62,7 +67,14 @@ export async function employerAds(req, env, co, p, m) {
     await env.DB.prepare("UPDATE deposits SET status = 'cancelled', done_at = ? WHERE id = ? AND company_id = ? AND status = 'pending'").bind(now(), Number(cm[1]), co.id).run();
     return state(env, co);
   }
-  // Mua 1 ô cụ thể (hoặc gia hạn ô công ty đang giữ)
+  // Huỷ quảng cáo đang chờ duyệt → hoàn tiền
+  const bm = p.match(/^\/ads\/booking\/(\d+)\/cancel$/);
+  if (bm) {
+    const u = await env.DB.prepare("UPDATE ad_bookings SET status = 'cancelled', reviewed_at = ? WHERE id = ? AND company_id = ? AND status = 'pending'").bind(now(), Number(bm[1]), co.id).run();
+    if (!u.meta.changes) fail(409, 'Quảng cáo này đã được duyệt hoặc đã huỷ.');
+    return state(env, co);
+  }
+  // Mua 1 ô cụ thể, hoặc gia hạn ô công ty đang chạy
   if (p === '/ads/buy') {
     await rateLimit(req, 'ad-buy', 30, 3600);
     const place = PLACES[b.place] ? b.place : '', pos = Number(b.pos), days = Number(b.days);
@@ -71,53 +83,53 @@ export async function employerAds(req, env, co, p, m) {
     if (!Number.isInteger(days) || days < 1 || days > AD_DAYS_MAX) fail(400, `Số ngày từ 1 đến ${AD_DAYS_MAX}.`);
     const price = adPrice(place, pos), amount = price * days, t = now();
     if (Number(b.total) !== amount) fail(409, 'Giá vừa thay đổi. Vui lòng tải lại trang.');
-    // Quảng cáo trên trang cần nội dung (tiêu đề...); gửi kèm thì lưu luôn
+    const live = await env.DB.prepare("SELECT image, title, link FROM ad_bookings WHERE company_id = ? AND place = ? AND pos = ? AND status = 'live' AND ends_at > ? ORDER BY id DESC LIMIT 1").bind(co.id, place, pos, t).first();
+    // Top công ty và gia hạn: chạy ngay. Quảng cáo trên trang mua mới: cần ảnh, chờ duyệt.
+    let c = { image: '', title: '', link: '' }, status = 'live';
     if (place !== 'top') {
-      if (b.title != null) await saveContent(env, co, adContent(b));
-      else if (!(await env.DB.prepare('SELECT 1 AS x FROM ad_content WHERE company_id = ?').bind(co.id).first('x'))) fail(400, 'Nhập tiêu đề quảng cáo trước khi mua.');
+      if (live) c = live;
+      else {
+        const link = str(b.link, 300);
+        c = { image: str(b.image, 200), title: str(b.title, 120), link };
+        if (!ownImage(co, c.image)) fail(400, 'Tải hình quảng cáo trước khi mua.');
+        if (link && !/^https?:\/\/[^\s<>"]+\.[^\s<>"]+$/i.test(link)) fail(400, 'Link website không hợp lệ (bắt đầu bằng https://).');
+        status = 'pending';
+      }
     }
-    // 1 câu lệnh: ô không do công ty khác giữ, công ty chưa giữ ô khác ở khu vực này, số dư đủ → không bán trùng, không âm tiền.
-    // Gia hạn: bắt đầu từ hạn hiện tại của chính ô đó.
-    const r = await env.DB.prepare(`INSERT INTO ad_bookings (company_id, place, pos, days, price, amount, starts_at, ends_at, created_at)
-      SELECT ?1, ?2, ?3, ?4, ?5, ?6, s, s + ?7, ?8 FROM (SELECT MAX(?8, COALESCE((SELECT MAX(ends_at) FROM ad_bookings WHERE company_id = ?1 AND place = ?2 AND pos = ?3), 0)) AS s)
-      WHERE NOT EXISTS (SELECT 1 FROM ad_bookings WHERE place = ?2 AND ends_at > ?8 AND ((pos = ?3 AND company_id != ?1) OR (pos != ?3 AND company_id = ?1)))
+    // 1 câu lệnh: ô không do công ty khác giữ; công ty không giữ ô khác ở khu vực này và không có lượt chờ duyệt; số dư đủ.
+    // Gia hạn bắt đầu từ hạn hiện tại; chờ duyệt thì thời gian tính từ lúc duyệt.
+    const r = await env.DB.prepare(`INSERT INTO ad_bookings (company_id, place, pos, days, price, amount, starts_at, ends_at, created_at, status, image, title, link)
+      SELECT ?1, ?2, ?3, ?4, ?5, ?6, s, CASE WHEN ?9 = 'pending' THEN 0 ELSE s + ?7 END, ?8, ?9, ?10, ?11, ?12
+      FROM (SELECT CASE WHEN ?9 = 'pending' THEN 0 ELSE MAX(?8, COALESCE((SELECT MAX(ends_at) FROM ad_bookings WHERE company_id = ?1 AND place = ?2 AND pos = ?3 AND status = 'live'), 0)) END AS s)
+      WHERE NOT EXISTS (SELECT 1 FROM ad_bookings WHERE place = ?2 AND ${HOLD('?8')} AND ((pos = ?3 AND company_id != ?1) OR (company_id = ?1 AND (pos != ?3 OR status = 'pending'))))
         AND ${BALANCE} >= ?6`)
-      .bind(co.id, place, pos, days, price, amount, days * DAY, t).run();
+      .bind(co.id, place, pos, days, price, amount, days * DAY, t, status, c.image, c.title, c.link).run();
     if (!r.meta.changes) {
       const spots = (await activeSpots(env)).filter((s) => s.place === place);
       const own = spots.find((s) => s.company_id === co.id);
       if (own && own.pos !== pos) fail(409, `Công ty đang giữ ${posName(place, own.pos)}. Mỗi khu vực chỉ giữ 1 vị trí, hết hạn mới mua vị trí khác được.`);
-      if (spots.some((s) => s.pos === pos)) fail(409, `${posName(place, pos)} vừa có công ty khác mua. Vui lòng chọn vị trí còn trống.`);
+      if (own?.pending) fail(409, 'Quảng cáo ở vị trí này đang chờ duyệt.');
+      if (spots.some((s) => s.pos === pos)) fail(409, `${posName(place, pos)} vừa có công ty khác đặt. Vui lòng chọn vị trí còn trống.`);
       fail(402, 'Số dư không đủ. Vui lòng nạp thêm tiền ở mục Thanh toán.');
     }
-    await markDirty(env);
-    return state(env, co);
-  }
-  if (p === '/ads/content') {
-    await rateLimit(req, 'ad-content', 30, 3600);
-    await saveContent(env, co, adContent(b));
-    await markDirty(env);
+    if (status === 'live') await markDirty(env);
     return state(env, co);
   }
   fail(404, 'Không tìm thấy.');
 }
 
-/* Vị trí đang có hiệu lực, đưa ra website. Quảng cáo trên trang kèm nội dung công ty đã nhập. */
-export async function publicSpots(env) {
-  const [spots, content] = await Promise.all([activeSpots(env), env.DB.prepare('SELECT * FROM ad_content').all()]);
-  const cmap = new Map(content.results.map((c) => [c.company_id, c]));
-  return spots.filter((s) => !s.locked).map((s) => {
-    const c = s.place === 'top' ? null : cmap.get(s.company_id);
-    return { place: s.place, pos: s.pos, company: s.company_id, endsAt: s.ends_at, ...(c ? { title: c.title, desc: c.descr, link: c.link } : {}) };
-  });
-}
+/* Ô đang chạy, đưa ra website (không gồm ô chờ duyệt). Ảnh, tiêu đề, link theo lượt mua. */
+export const publicSpots = async (env) => (await activeSpots(env)).filter((s) => !s.locked && !s.pending).map((s) => ({
+  place: s.place, pos: s.pos, company: s.company_id, endsAt: s.ends_at,
+  ...(s.place === 'top' ? {} : { img: s.img, title: s.title, link: s.link })
+}));
 
-/* Quản trị: lệnh nạp, vị trí đã bán, xác nhận tiền, tài khoản nhận tiền */
+/* Quản trị: lệnh nạp, quảng cáo chờ duyệt / đã bán, xác nhận tiền, tài khoản nhận tiền */
 export async function adminAds(req, env, p, m) {
   const list = async () => json({
     ok: true, bank: await getKv(env, 'bank', null),
     deposits: (await env.DB.prepare("SELECT d.*, c.name FROM deposits d JOIN companies c ON c.id = d.company_id ORDER BY (d.status = 'pending') DESC, d.id DESC LIMIT 300").all()).results,
-    bookings: (await env.DB.prepare('SELECT b.*, c.name FROM ad_bookings b JOIN companies c ON c.id = b.company_id ORDER BY (b.ends_at > ?) DESC, b.id DESC LIMIT 300').bind(now()).all()).results
+    bookings: (await env.DB.prepare("SELECT b.*, c.name FROM ad_bookings b JOIN companies c ON c.id = b.company_id ORDER BY (b.status = 'pending') DESC, (b.status = 'live' AND b.ends_at > ?) DESC, b.id DESC LIMIT 300").bind(now()).all()).results
       .map((x) => ({ ...x, posName: posName(x.place, x.pos), placeName: PLACES[x.place]?.name || x.place })),
     // Quảng cáo trên trang mua theo cách cũ (trước khi chọn ô cố định), chỉ để đối soát
     pageOrders: (await env.DB.prepare('SELECT o.*, c.name FROM page_ad_orders o JOIN companies c ON c.id = o.company_id ORDER BY o.id DESC LIMIT 200').all()).results
@@ -144,6 +156,19 @@ export async function adminAds(req, env, p, m) {
     const r = await env.DB.prepare("UPDATE deposits SET status = ?, received = ?, note = ?, done_at = ? WHERE id = ? AND status IN ('pending', 'cancelled')")
       .bind(ok ? 'done' : 'rejected', ok ? received : 0, str(b.note, 200), now(), Number(dm[1])).run();
     if (!r.meta.changes) fail(409, 'Lệnh nạp này đã được xử lý.');
+    return list();
+  }
+  // Duyệt quảng cáo: chạy từ lúc duyệt đủ số ngày đã mua. Không duyệt: hoàn tiền (số dư tự cộng lại), công ty thấy lý do.
+  const am = p.match(/^\/ads\/bookings\/(\d+)$/);
+  if (am && m === 'POST') {
+    const ok = b.action === 'approve', note = str(b.note, 300), t = now();
+    if (!ok && b.action !== 'reject') fail(400, 'Thao tác không hợp lệ.');
+    if (!ok && !note) fail(400, 'Nhập lý do không duyệt (công ty sẽ thấy).');
+    const r = ok
+      ? await env.DB.prepare("UPDATE ad_bookings SET status = 'live', starts_at = ?1, ends_at = ?1 + days * ?2, reviewed_at = ?1 WHERE id = ?3 AND status = 'pending'").bind(t, DAY, Number(am[1])).run()
+      : await env.DB.prepare("UPDATE ad_bookings SET status = 'rejected', note = ?, reviewed_at = ? WHERE id = ? AND status = 'pending'").bind(note, t, Number(am[1])).run();
+    if (!r.meta.changes) fail(409, 'Quảng cáo này đã được xử lý hoặc công ty đã huỷ.');
+    if (ok) await markDirty(env);
     return list();
   }
   fail(404, 'Không tìm thấy.');

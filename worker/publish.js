@@ -98,7 +98,7 @@ export async function markDirty(env) {
 /* ---------- /data/site.js trực tiếp từ D1 ---------- */
 // Tăng số này mỗi khi đổi khuôn dữ liệu công khai (thêm/bớt trường, thêm mục như posts):
 // bản đã lưu từ code cũ sẽ tự dựng lại ngay lần đọc đầu tiên sau khi deploy.
-const LIVE_VERSION = 7;
+const LIVE_VERSION = 8;
 export async function buildLive(env) {
   const data = await buildData(env);
   const body = `/* Dữ liệu trực tiếp lúc ${new Date().toISOString()} - không sửa tay */
@@ -153,6 +153,7 @@ function wantedImages(data) {
   // Ảnh trong trang riêng của công ty
   data.companies.forEach((c) => c.page && (JSON.stringify(c.page).match(/\/images\/companies\/[a-z0-9-]+\.(?:jpg|png|webp)/g) || []).forEach((u) => set.add(u.slice(8))));
   (data.partners || []).forEach((a) => a.img?.startsWith('/images/') && set.add(a.img.slice(8)));
+  (data.spots || []).forEach((s) => s.img?.startsWith('/images/') && set.add(s.img.slice(8)));
   // Ảnh bài tin tức: ảnh đại diện + ảnh chèn trong nội dung
   (data.posts || []).forEach((p) => p.img?.startsWith('/images/') && set.add(p.img.slice(8)));
   Object.values(data.postContents || {}).forEach((html) => (String(html).match(/\/images\/posts\/[a-z0-9-]+\.(?:jpg|png|webp)/g) || []).forEach((u) => set.add(u.slice(8))));

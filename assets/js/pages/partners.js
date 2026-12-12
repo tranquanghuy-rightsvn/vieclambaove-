@@ -25,9 +25,9 @@ export default function () {
       <div class="pt-list">${list.length ? list.map(row).join('') : '<div class="empty"><h3>Chưa có công ty quảng cáo</h3><p class="mute">Công ty của bạn có thể xuất hiện đầu tiên tại đây.</p></div>'}</div>
       <section class="pt-cta">
         <div><h2>Đặt quảng cáo công ty bảo vệ</h2>
-        <p>Hiện ở trang chủ, trang tin tức, trang video, các trang việc làm và trang này. Nhà tuyển dụng chọn ô muốn mua, trả bằng số dư tài khoản, hiện ngay sau khi mua.</p>
+        <p>Hiện ở trang chủ, trang tin tức, trang video, các trang việc làm và trang này. Đăng nhập tài khoản công ty, các ô còn trống hiện ngay trên trang: bấm ô, tải hình, ướm thử rồi thanh toán bằng số dư. Quảng cáo chạy sau khi quản trị duyệt, không duyệt được hoàn tiền.</p>
         <div class="pt-shots"><img src="/assets/img/ads/vi-tri-tin-tuc.webp" alt="Vị trí quảng cáo ở trang Tin tức" width="1098" height="531" loading="lazy"><img src="/assets/img/ads/vi-tri-video.webp" alt="Vị trí quảng cáo ở trang Video" width="1098" height="531" loading="lazy"></div></div>
-        <p class="pt-act"><a class="btn btn-gold" href="${BUY_PAGE_AD}">${icon('star')}Mua quảng cáo</a><a class="btn btn-ghost" href="tel:0986864878">${icon('phone')}09 86 86 48 78</a><a class="btn btn-ghost" href="mailto:vieclambaove@gmail.com">${icon('send')}Gửi email</a></p>
+        <p class="pt-act"><a class="btn btn-gold" href="${BUY_PAGE_AD}">${icon('star')}Đăng nhập để mua quảng cáo</a><a class="btn btn-ghost" href="tel:0986864878">${icon('phone')}09 86 86 48 78</a><a class="btn btn-ghost" href="mailto:vieclambaove@gmail.com">${icon('send')}Gửi email</a></p>
       </section>
     </div>`
   };
