@@ -2874,6 +2874,36 @@
  ],
  "jobs": [
   {
+   "id": 206,
+   "title": "Bảo Vệ Ca 12h Chủ Nhật Nghỉ Ở Quận 3 Lương 6tr8",
+   "company": "bao-ve-phu-an-viet-nam",
+   "province": "tp-hcm",
+   "district": "Quận 3",
+   "address": "Quận 3, TP.HCM",
+   "target": "toa-nha",
+   "shift": "12h",
+   "qty": 1,
+   "salaryMin": 7,
+   "salaryMax": 7,
+   "housing": false,
+   "meals": true,
+   "urgent": false,
+   "tier": "normal",
+   "age": "",
+   "height": "",
+   "desc": "BẢO VỆ CA NGÀY TỪ 7H-19H ở 250 ĐIỆN BIÊN PHỦ, QUẬN 3, CHỦ NHẬT NGHỈ\nĐịa Chỉ: 250 Điện Biên Phủ, Phường Võ Thị Sáu, Quận 3.\n* THỜI GIAN + LƯƠNG:\nCa 12h(7h-19h) chủ nhật nghỉ - Lương 6.800.000\n* CÔNG VIỆC: Trực an ninh, trông coi xe khách ra vào ở quán cà phê\n* CHẾ ĐỘ: Lễ x 200%, Tết x300%...\n* YÊU CẦU: Nam từ 20 - 60 tuổi, sức khỏe tốt, lý lịch rõ ràng, có CCCD gốc, Không xăm trổ, nghiêm túc xin và làm việc.\nLIÊN HỆ TRỰC TIẾP: Phòng nhân sự để phỏng vấn và nhận việc\nCÔNG TY BẢO VỆ PHÚ AN\nĐịa chỉ: 103 Bùi Tá Hán, P. Bình Trưng, TP. Hồ Chí Minh.",
+   "phone": "",
+   "views": 0,
+   "calls": 0,
+   "images": [],
+   "source": {
+    "name": "muaban.net"
+   },
+   "postedAt": 1797202901818,
+   "expiresAt": 1799794901818,
+   "updatedAt": 1797202901818
+  },
+  {
    "id": 205,
    "title": "Nhân viên Bảo Vệ - Đóng BHXH, công việc ổn định, bao cơm",
    "company": "trung-tam-hoi-nghi-tiec-cuoi-diamond-place",
