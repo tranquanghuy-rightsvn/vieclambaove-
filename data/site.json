@@ -4828,36 +4828,6 @@
    "updatedAt": 1796166115230
   },
   {
-   "id": 145,
-   "title": "Nhân Viên Bảo Vệ Tòa Nhà",
-   "company": "tap-doan-ha-duong",
-   "province": "ha-noi",
-   "district": "Cầu Giấy",
-   "address": "Cầu Giấy, Cầu Giấy",
-   "target": "toa-nha",
-   "shift": "12h",
-   "qty": 20,
-   "salaryMin": 6.5,
-   "salaryMax": 9,
-   "housing": true,
-   "meals": true,
-   "urgent": false,
-   "tier": "normal",
-   "age": "",
-   "height": "",
-   "desc": "Mô tả công việc:\n- Đảm bảo an ninh, trật tự và an toàn tại khu vực tòa nhà, chung cư hoặc vị trí được phân công.\n- Hướng dẫn, sắp xếp xe máy và ô tô của cư dân, khách ra vào đúng vị trí quy định; đảm bảo bãi xe gọn gàng, thông thoáng.\n- Thực hiện quẹt thẻ xe, kiểm tra và kiểm soát người, phương tiện ra vào; hạn chế tối đa tình trạng nhầm lẫn, thất thoát tài sản.\n- Theo dõi tình hình an ninh trong ca trực, kịp thời phát hiện và báo cáo các trường hợp bất thường hoặc sự cố phát sinh.\n- Hỗ trợ hướng dẫn khách, cư dân và khách đến liên hệ công tác với thái độ lịch sự, chuyên nghiệp.\n- Thực hiện bàn giao ca và các nhiệm vụ khác theo sự phân công của quản lý.\nYêu cầu công việc:\n- Nam từ 18-63 tuổi; nữ từ 18-52 tuổi.\n- Có sức khỏe tốt, tác phong nghiêm túc, trung thực, có tinh thần trách nhiệm.\n- Có thể làm việc theo ca 12 tiếng, luân phiên ca ngày và ca đêm; tuân thủ nội quy và quy trình làm việc.\n- Ưu tiên ứng viên có kinh nghiệm bảo vệ tại tòa nhà, chung cư, văn phòng, khu dân cư.\n- Ưu tiên bộ đội, công an xuất ngũ và ứng viên từng làm công tác bảo vệ.\n- Biết lái ô tô là một lợi thế.\n- Bố trí chỗ ở miễn phí, giúp tiết kiệm chi phí sinh hoạt cho nhân viên ở xa.\n- Được cấp phát đồng phục phục vụ công việc.\n- Tham gia đầy đủ BHXH, BHYT, BHTN và hưởng phép năm theo quy định.\n- Hưởng chế độ thưởng chuyên cần, thưởng lễ, Tết, sinh nhật, du lịch và các phúc lợi khác theo chính sách Công ty.\n- Công đoàn quan tâm, hỗ trợ kịp thời trong các trường hợp ốm đau, hiếu hỷ và những hoàn cảnh cần hỗ trợ.\n- Cơ hội thăng tiến lên Ca trưởng, Đội trưởng bảo vệ dành cho nhân viên có năng lực, tinh thần trách nhiệm và gắn bó lâu dài.\n- Môi trường làm việc ổn định, có quy trình và sự hướng dẫn trong công việc.\nKhông yêu cầu",
-   "phone": "",
-   "views": 0,
-   "calls": 0,
-   "images": [],
-   "source": {
-    "name": "vieclam24h.vn"
-   },
-   "postedAt": 1796083200000,
-   "expiresAt": 1797292799999,
-   "updatedAt": 1796166115230
-  },
-  {
    "id": 144,
    "title": "Tuyển dụng bảo vệ tại Nhà máy Vĩnh Tân Bình Thuận",
    "company": "binh-an-2",
@@ -6627,36 +6597,6 @@
    "updatedAt": 1795647789508
   },
   {
-   "id": 84,
-   "title": "Tuyển dụng bảo vệ tại Nhà máy Vĩnh Tân Bình Thuận",
-   "company": "binh-an",
-   "province": "binh-duong",
-   "district": "Tân Uyên",
-   "address": "Huyện Tuy Phong, Bình Thuận , Tuy Phong",
-   "target": "kcn",
-   "shift": "",
-   "qty": 8,
-   "salaryMin": 6,
-   "salaryMax": 6.5,
-   "housing": false,
-   "meals": false,
-   "urgent": false,
-   "tier": "normal",
-   "age": "",
-   "height": "",
-   "desc": "- Cần tuyển gấp nhân viên bảo vệ làm việc tại nhà máy Xã Vĩnh Tân, huyện Tuy Phong, tỉnh Bình Thuận, nay là Vĩnh Hảo\n- Lâm Đồng.\n- Công việc trực cổng, tuần tra.\n- Có nhà đội miễn phí tại mục tiêu.\n- Có thể đi làm ngay.",
-   "phone": "",
-   "views": 2,
-   "calls": 0,
-   "images": [],
-   "source": {
-    "name": "123job.vn"
-   },
-   "postedAt": 1795564800000,
-   "expiresAt": 1797292799999,
-   "updatedAt": 1795647789508
-  },
-  {
    "id": 83,
    "title": "Nhân Viên Bảo Vệ",
    "company": "tap-doan-hung-thinh",
@@ -7163,5 +7103,12 @@
  ],
  "partners": [],
  "social": {},
- "spots": []
+ "spots": [
+  {
+   "place": "top",
+   "pos": 3,
+   "company": "dat-viet",
+   "endsAt": 1797381874978
+  }
+ ]
 }
