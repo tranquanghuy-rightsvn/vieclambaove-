@@ -7,6 +7,12 @@ import { now } from './lib.js';
 import { crawlDaily } from './admin.js';
 import { SITE_LOCKED } from '../assets/js/site-config.js';
 
+// URL bài viết của site cũ còn Google index (2026-12-16)
+const OLD_301 = {
+  '/tuyen-bao-ve-van-phong-cong-ty-tai-quan-10': '/viec-lam-bao-ve/quan-10-tp-hcm',
+  '/nhan-vien-bao-ve-benh-vien-chuyen-nghiep-lam-cong-viec-gi': '/viec-lam-bao-ve-truong-hoc-benh-vien'
+};
+
 const isTemporaryHost = (url) => url.hostname.endsWith('.workers.dev') || url.hostname === 'localhost' || url.hostname === '127.0.0.1';
 
 function robots(url) {
@@ -79,6 +85,9 @@ export default {
     if (/^\/viec-lam(\/|$)/.test(url.pathname)) return Response.redirect(url.origin + url.pathname.replace(/^\/viec-lam/, '/viec-lam-bao-ve').replace(/\/+$/, '') + url.search, 301);
     // Chuyên mục cũ của site trước → trang chủ
     if (/^\/chuyen-muc\/viec-lam-moi-nhat\/?$/.test(url.pathname)) return Response.redirect(url.origin + '/', 301);
+    // Bài cũ của site trước còn trên Google: bài cùng chủ đề → 301 sang trang tương ứng, bài lạc chủ đề để 404
+    const oldPath = url.pathname.replace(/\/+$/, '');
+    if (OLD_301[oldPath]) return Response.redirect(url.origin + OLD_301[oldPath], 301);
     if (/^\/cong-ty\/?$/.test(url.pathname)) return Response.redirect(url.origin + '/cong-ty-tuyen-dung' + url.search, 301);
     // Toàn site thống nhất KHÔNG có / cuối: /slug/ → /slug (301, giữ query)
     if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
