@@ -137,7 +137,7 @@ export default function ({ params: [id] }) {
     nav: 'jobs', mbar: !off, html, mount,
     title: off ? `[Hết hạn] ${j.title}` : `${j.title} - ${pay(j)} triệu`,
     desc: `${c.short} tuyển ${j.qty} bảo vệ tại ${j.district}, ${p.short}. Lương ${pay(j)} triệu/tháng, ${sh.name.toLowerCase()}${j.housing ? ', bao ở' : ''}.`,
-    canonical, noindex: off,
+    canonical,
     ld: off ? [] : {
       '@context': 'https://schema.org', '@type': 'JobPosting',
       title: j.title, description: j.desc || desc.join(' '), ...(j.images?.length ? { image: j.images.map((u) => SITE + u) } : {}), datePosted: posted.toISOString().slice(0, 10), validThrough: until.toISOString().slice(0, 10),

@@ -35,7 +35,6 @@ export default function ({ params: [slug] }) {
     return {
       nav: 'video', title: cat ? `${cat.name} - Video nghề bảo vệ` : 'Video nghề bảo vệ',
       desc: cat ? `Video ${cat.name.toLowerCase()} dành cho người làm nghề bảo vệ.` : 'Video hướng dẫn nghiệp vụ, kinh nghiệm phỏng vấn và giới thiệu công việc bảo vệ.',
-      noindex: !!cat && !list.length,
       html: `<div class="wrap" style="padding-top:20px">
         ${crumbs([['Trang chủ', '/'], ['Video', cat ? '/video' : null], ...(cat ? [[cat.name, null]] : [])])}
         <h1 class="page-h">${cat ? esc(cat.name) : 'Video nghề bảo vệ'}</h1>

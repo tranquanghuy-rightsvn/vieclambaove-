@@ -74,7 +74,6 @@ export default function ({ params: [rest], query }) {
     nav: 'jobs', html, mount,
     title: `${h1} mới nhất${jobs.length ? ` - ${jobs.length} tin đang tuyển` : ''}`,
     desc: `${h1}: ${jobs.length ? `${jobs.length} tin đang tuyển, lương ${fmt(lo)} - ${fmt(hi)} triệu/tháng. ` : ''}Tin đã kiểm duyệt, ứng tuyển nhanh, không thu phí người tìm việc.`.slice(0, 160),
-    noindex: !jobs.length,
     ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: h1, url: SITE + path }
   };
 }

@@ -37,5 +37,5 @@ export default function ({ params: [catSlug], query }) {
       <p class="meta">${p.date} · ${p.read} phút đọc</p>
     </article>`).join('')}</div>` : (lead ? '' : '<div class="empty"><h3>Chuyên mục đang cập nhật</h3><p class="mute">Bài viết mới sẽ sớm có. Xem <a href="/tin-tuc">tất cả tin tức</a>.</p></div>')}
   </div>`;
-  return { nav: 'blog', html, title: cat ? `${cat.name} - Tin tức nghề bảo vệ` : 'Tin tức nghề bảo vệ', desc: cat ? `${cat.name}: tin tức, bài viết về nghề bảo vệ.` : 'Bảng lương bảo vệ, quyền lợi theo luật, kinh nghiệm phỏng vấn và cảnh báo lừa đảo.', noindex: !!cat && !posts.length };
+  return { nav: 'blog', html, title: cat ? `${cat.name} - Tin tức nghề bảo vệ` : 'Tin tức nghề bảo vệ', desc: cat ? `${cat.name}: tin tức, bài viết về nghề bảo vệ.` : 'Bảng lương bảo vệ, quyền lợi theo luật, kinh nghiệm phỏng vấn và cảnh báo lừa đảo.' };
 }
