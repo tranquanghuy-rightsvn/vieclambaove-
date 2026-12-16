@@ -6,7 +6,7 @@ Việc Làm Bảo Vệ là nền tảng đăng tin tuyển dụng độc lập, 
 
 ## Trang chính
 - [Trang chủ](https://vieclambaove.vn/): tin bảo vệ mới nhất và tuyển gấp
-- [Việc làm bảo vệ](https://vieclambaove.vn/viec-lam-bao-ve): toàn bộ 138 tin đang tuyển, lọc theo tỉnh, ca làm, mức lương
+- [Việc làm bảo vệ](https://vieclambaove.vn/viec-lam-bao-ve): toàn bộ 126 tin đang tuyển, lọc theo tỉnh, ca làm, mức lương
 - [Nhà tuyển dụng](https://vieclambaove.vn/cong-ty-tuyen-dung): danh sách công ty đang tuyển
 - [Tin tức nghề bảo vệ](https://vieclambaove.vn/tin-tuc)
 - [Cảnh báo lừa đảo](https://vieclambaove.vn/tin-tuc/dau-hieu-cong-ty-bao-ve-lua-dao): dấu hiệu công ty bảo vệ lừa đảo người tìm việc
