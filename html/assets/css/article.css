@@ -397,3 +397,9 @@
   .tv-step-icon{width:40px;height:40px;border-radius:12px}
   .post-detail-body .tv-step-head h3{font-size:17px}
 }
+
+/* ---------- Ảnh kèm chú thích trong bài (tv-fig) ---------- */
+.post-detail-body .tv-fig{margin:22px 0 24px}
+.post-detail-body .tv-fig img{width:100%;height:auto;border-radius:14px}
+.post-detail-body .tv-fig figcaption{margin-top:8px;font-size:13.5px;line-height:1.5;font-style:italic;color:var(--color-text-muted);text-align:center}
+.post-detail-body .tv-fig--logo img{width:200px;margin:0 auto;border-radius:12px}
