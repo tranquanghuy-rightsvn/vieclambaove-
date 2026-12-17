@@ -3040,14 +3040,12 @@
    "phone": "09 66 76 44 22",
    "views": 7,
    "calls": 0,
-   "images": [
-    "/images/jobs/216-8267ae01.jpg"
-   ],
+   "images": [],
    "role": "giam-sat-khu-vuc",
    "quickContact": true,
    "postedAt": 1797421998360,
    "expiresAt": 1800014231524,
-   "updatedAt": 1797477719124
+   "updatedAt": 1797477890134
   },
   {
    "id": 218,
