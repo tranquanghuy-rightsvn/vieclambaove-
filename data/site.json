@@ -2890,6 +2890,22 @@
    "aggregated": true
   },
   {
+   "id": "ve-sinh",
+   "name": "Vệ sinh",
+   "short": "Vệ sinh",
+   "initials": "V",
+   "color": "#0f6b4f",
+   "phone": "0988788072",
+   "about": "",
+   "size": "",
+   "founded": "",
+   "rating": null,
+   "reviews": 0,
+   "mst": "",
+   "license": "",
+   "verified": false
+  },
+  {
    "id": "xuong-gom-su-viet-long",
    "name": "Xưởng gốm sứ Việt Long",
    "short": "Xưởng gốm sứ Việt Long",
@@ -2977,6 +2993,35 @@
  ],
  "jobs": [
   {
+   "id": 225,
+   "title": "Tuyển nhân viên bảo vệ thời vụ cho trường học tại Bình Thạnh cũ",
+   "company": "ve-sinh",
+   "province": "tp-hcm",
+   "district": "Bình Thạnh",
+   "address": "92 Đinh Bộ Lĩnh",
+   "target": "truong-hoc",
+   "shift": "gay",
+   "qty": 2,
+   "salaryMin": 6,
+   "salaryMax": 7,
+   "housing": false,
+   "meals": false,
+   "urgent": true,
+   "tier": "normal",
+   "age": "",
+   "height": "",
+   "desc": "Làm công việc giữ an ninh tại cổng chính trường học",
+   "phone": "0988788072",
+   "views": 0,
+   "calls": 0,
+   "images": [],
+   "role": "thoi-vu",
+   "quickContact": true,
+   "postedAt": 1797575694439,
+   "expiresAt": 1799994894439,
+   "updatedAt": 1797575694439
+  },
+  {
    "id": 223,
    "title": "Bảo Vệ Ca 24h Văn Phòng Lương 11tr Ở Quận 2",
    "company": "bao-ve-phu-an-viet-nam",
@@ -2996,7 +3041,7 @@
    "height": "",
    "desc": "BẢO VỆ CA 24H TRÔNG CÔNG TY CỔ PHẦN SHARON.\nĐịa Chỉ : Số 02-04 Trương Gia Mô, phường Cát Lái, Thành phố Hồ Chí Minh.\n* THỜI GIAN + LƯƠNG:\n- Ca 24h: - Lương 11.000.000\n* CÔNG VIỆC: Trực an ninh, trông coi kiểm soát xe nhân viên văn phòng ra vào tại tòa nhà văn phòng.\n* CHẾ ĐỘ: Lễ x 200%, Tết x300%...\n* YÊU CẦU: Nam từ 20-50 tuổi, sức khỏe tốt, lý lịch rõ ràng, có CCCD gốc, Không xăm trổ, nghiêm túc xin và làm việc.\nLIÊN HỆ TRỰC TIẾP: Nhi nhân sự\nCÔNG TY BẢO VỆ PHÚ AN VIỆT NAM\nĐịa chỉ: 103 Bùi Tá Hán, P.Bình Trưng, TP. Hồ Chí Minh - Xin cảm ơn",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -3146,7 +3191,7 @@
    "height": "",
    "desc": "CÔNG TY BẢO VỆ GIA MINH TUYỂN DỤNG 10 NHÂN VIÊN BẢO VỆ TRỰC CÔNG TRƯỜNG\nĐịa điểm làm việc: Công trường Coteccons tại Thủ Đức - Quận 2 - Nhà Bè.\nMỨC LƯƠNG: 7.500.000 ĐỒNG/THÁNG\nTHÔNG TIN TUYỂN DỤNG:\n* Số lượng: 10 nhân viên bảo vệ.\n* Công việc: Trực bảo vệ, giám sát và đảm bảo an ninh tại công trường.\n* Ca ngày: 7h00 - 19h00.\n* Ca đêm: 19h00 - 7h00.\nQUYỀN LỢI:\nĐược hỗ trợ chỗ ở.\nNhận lương 2 lần/tháng.\nĐịa điểm làm việc cụ thể, ổn định.\nCƠ HỘI VIỆC LÀM ĐANG CHỜ BẠN!\nAnh em có nhu cầu tìm việc làm bảo vệ vui lòng liên hệ đăng ký ngay. Số lượng tuyển dụng có hạn!\nLiên hệ ứng tuyển ngay!",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -3176,7 +3221,7 @@
    "height": "1m7",
    "desc": "Mô tả công việc\n\nGiám sát & kiểm tra mục tiêu: Cơ động tuần tra, kiểm tra chất lượng trực, tuân thủ nội quy và tình hình làm việc của nhân viên bảo vệ tại các mục tiêu.\nSắp xếp và điều phối nhân sự; hỗ trợ lấp ca gấp hoặc tăng cường khi phát sinh sự cố an ninh.\nXử lý sự cố kịp thời giải quyết các vấn đề phát sinh tại mục tiêu; ghi nhận, báo cáo sự cố.\nKết nối khách hàng: Duy trì liên lạc, chăm sóc và làm cầu nối giữa khách hàng và công ty bảo vệ Đất Việt.\n\nYêu cầu\n\nHọc vấn & kinh nghiệm: Tốt nghiệp từ Trung cấp trở lên các chuyên ngành Hành chính, Luật, Quản trị kinh doanh, Quản lý lao động, Xã hội & Nhân văn, Báo chí hoặc Tin học; có tối thiểu 1 năm kinh nghiệm trong ngành dịch vụ bảo vệ/giám sát (ưu tiên bộ đội xuất ngũ hoặc từng làm chỉ huy trưởng hoặc giám sát vùng).\n\nThông tin cá nhân: Nam, độ tuổi từ 25 – 45, chiều cao từ 1m65 trở lên; lý lịch rõ ràng, không tiền án tiền sự; sức khỏe tốt và có phương tiện di chuyển cá nhân.\n\nKỹ năng: Sắp xếp công việc khoa học, linh hoạt xử lý tình huống; giao tiếp tốt, năng động, nhanh nhẹn, thân thiện; sử dụng thành thạo tin học văn phòng và soạn thảo văn bản.",
    "phone": "09 66 76 44 22",
-   "views": 7,
+   "views": 8,
    "calls": 0,
    "images": [
     "/images/jobs/216-51735752.jpg"
@@ -3657,7 +3702,7 @@
    "height": "",
    "desc": "VIỆC LÀM BẢO VỆ KHO TẠI ĐỨC HÒA - LONG AN\nTHU NHẬP THEO TỪNG VỊ TRÍ:\n- Nhân viên bảo vệ: **8,5 - 9,3 triệu/tháng.\n- Nhân viên cơ động: **10 - 12 triệu/tháng.\n- Tổ trưởng bảo vệ: **13 - 18 triệu/tháng.\nCÔNG VIỆC CHỦ YẾU:\n- Kiểm soát người và phương tiện ra vào khu vực kho.\n- Kiểm tra giấy tờ, chứng từ hàng hóa xuất nhập kho theo phân công.\n- Hướng dẫn phương tiện di chuyển, đỗ đúng khu vực quy định.\n- Thường xuyên tuần tra, giám sát, chủ động phòng ngừa mất mát và thất thoát tài sản.\n- Ghi chép sổ sách, lập báo cáo và bàn giao tình hình công việc giữa các ca trực.\n- Đối với vị trí tổ trưởng: Quản lý nhân sự, phân công nhiệm vụ và kiểm tra việc thực hiện công việc của nhân viên trong ca trực.\nCHẾ ĐỘ VÀ QUYỀN LỢI:\n- Hỗ trợ nhà đội cho nhân viên.\n- Hỗ trợ ứng tiền ăn hằng ngày.\n- 12 ngày phép năm.\n- Tham gia BHXH, hưởng chế độ sinh nhật, hiếu hỉ, ốm đau.\n- Có thưởng lễ, Tết và tháng lương 13 theo chính sách Công ty.\nĐIỀU KIỆN ỨNG TUYỂN:\n- Độ tuổi từ 18 - 55 tuổi.\n- Có CCCD gốc, có thể đăng ký nhận việc ngay.\n- Sức khỏe tốt, đáp ứng yêu cầu công việc.\n- Biết đọc, viết và sử dụng điện thoại thông minh.\n- Có tinh thần trách nhiệm, mong muốn gắn bó lâu dài.\nỨng viên vui lòng liên hệ trực tiếp để được tư vấn chi tiết về vị trí tuyển dụng và hướng dẫn thủ tục nhận việc.",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -4745,36 +4790,6 @@
    },
    "postedAt": 1796169600000,
    "expiresAt": 1798502399999,
-   "updatedAt": 1796252513014
-  },
-  {
-   "id": 159,
-   "title": "Tuyển Bảo Vệ NM VSIP 1 Lương 8.5Tr, Bao ăn-ở",
-   "company": "tm-dv-bv-ngay-dem",
-   "province": "binh-duong",
-   "district": "Thuận An",
-   "address": "Quận Tân Bình, Hồ Chí Minh, Tân Bình",
-   "target": "kcn",
-   "shift": "12h",
-   "qty": 5,
-   "salaryMin": 8.5,
-   "salaryMax": 9,
-   "housing": false,
-   "meals": true,
-   "urgent": false,
-   "tier": "normal",
-   "age": "",
-   "height": "",
-   "desc": "Công ty CP TM Dịch Vụ Bảo Vệ Ngày & Đêm tuyển dụng nhân viên bảo vệ làm việc tại Nhà máy trong KCN VSIP 1, TP. Thuận An, Bình Dương.\nMÔ TẢ CÔNG VIỆC:\nTrực đảm bảo an ninh, an toàn tài sản và trật tự tại mục tiêu nhà máy.\nTuần tra, giám sát các khu vực sản xuất, kho bãi được phân công theo ca trực.\nThực hiện đúng quy trình nghiệp vụ bảo vệ và phối hợp xử lý các tình huống phát sinh.\nKiểm soát công nhân viên, khách hàng, nhà thầu và phương tiện xuất nhập hàng hóa ra vào cổng.\nThời gian làm việc: Ca 12 tiếng/ngày (Có ca ngày hoặc ca đêm).\nYÊU CẦU ỨNG VIÊN:\nSức khỏe tốt, trung thực, nhanh nhẹn, tác phong nghiêm túc.\nKhông yêu cầu kinh nghiệm (công ty sẽ đào tạo nghiệp vụ bài bản).\nCó CCCD gốc nhận việc ngay (hồ sơ có thể bổ sung sau).\nQUYỀN LỢI ĐƯỢC HƯỞNG:\nBao cơm trong ca trực tại nhà máy.\nTham gia đầy đủ chế độ BHXH theo quy định pháp luật.\nCó nhà đội ở miễn phí 100% cho nhân viên ở xa.\nMục tiêu nhà máy ổn định lâu dài, tuyển trực tiếp không thu bất kỳ khoản phí nào.\nHỗ trợ ứng lương hằng ngày 100.000đ/ngày trong tháng thử việc đầu tiên.\nLương cố định: 8.500.000 VNĐ/tháng (30 công).\nLIÊN HỆ PHỎNG VẤN:\nĐịa điểm làm việc: KCN VSIP 1, TP. Thuận An, Bình Dương.\nLiên hệ trực tiếp hoặc nhắn Zalo: *** (Mr. Đông\n- Phòng Nghiệp Vụ).",
-   "phone": "",
-   "views": 0,
-   "calls": 0,
-   "images": [],
-   "source": {
-    "name": "123job.vn"
-   },
-   "postedAt": 1796169600000,
-   "expiresAt": 1797551999999,
    "updatedAt": 1796252513014
   },
   {
@@ -6156,35 +6171,6 @@
    "postedAt": 1795820553054,
    "expiresAt": 1798412553054,
    "updatedAt": 1795820553054
-  },
-  {
-   "id": 95,
-   "title": "Cần gấp 05 nhân viên bảo vệ nhà máy làm việc tại khu công nghệ cao Tp.HCM (Quận 9 cũ)",
-   "company": "dat-viet",
-   "province": "tp-hcm",
-   "district": "Thủ Đức",
-   "address": "Khu công nghệ cao Tp.HCM (Quận 9 cũ)",
-   "target": "kcn",
-   "shift": "12h",
-   "qty": 2,
-   "salaryMin": 7,
-   "salaryMax": 10,
-   "housing": false,
-   "meals": false,
-   "urgent": true,
-   "tier": "normal",
-   "age": "",
-   "height": "",
-   "desc": "Nhiệm vụ kiểm soát an ninh cổng chính và tuần tra xung quanh nhà máy",
-   "phone": "0908899278",
-   "views": 33,
-   "calls": 1,
-   "images": [
-    "/images/jobs/95-f93f912f.jpg"
-   ],
-   "postedAt": 1795751018431,
-   "expiresAt": 1797565418431,
-   "updatedAt": 1795751019486
   },
   {
    "id": 116,
