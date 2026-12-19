@@ -2993,6 +2993,66 @@
  ],
  "jobs": [
   {
+   "id": 231,
+   "title": "Bảo Vệ Quán Ăn Hàn Quốc 11h30-23h30 7,5Tr Bao Nhàn",
+   "company": "mr-tri-bao-ve-song-hoa-long",
+   "province": "tp-hcm",
+   "district": "Phú Nhuận",
+   "address": "Quận Phú Nhuận, TP.HCM",
+   "target": "toa-nha",
+   "shift": "",
+   "qty": 1,
+   "salaryMin": 7.5,
+   "salaryMax": 8,
+   "housing": false,
+   "meals": false,
+   "urgent": false,
+   "tier": "normal",
+   "age": "",
+   "height": "",
+   "desc": "TUYỂN DỤNG NAM BẢO VỆ - QUÁN ĂN HÀN QUỐC 🇰🇷\nCa: 11:30 - 23:30\nLương: 7.500.000đ/tháng\nChế độ: Ngày lễ lương x2, Ngày Tết lương x3 (nếu đi làm)\nCông việc chính:\n- Ghi thẻ xe cho khách\n- Sắp xếp xe gọn gàng, an toàn\n- Dắt & hỗ trợ lấy xe cho khách khi ra/vào cửa hàng\nYêu cầu:\n- Nam, sức khỏe tốt\n- Trung thực, siêng năng, có trách nhiệm\n- Giao tiếp lịch sự, thân thiện với khách hàng\nTUYỂN DỤNG TRỰC TIẾP - KHÔNG MẤT PHÍ!\nCông ty Bảo vệ Song Hỏa Long\nĐịa điểm làm việc: 27/18/7 Nguyễn Bỉnh Khiêm, P.1, Q. Gò Vấp, TP.HCM\nLiên hệ: Mr. Trí - Phòng Nhân Sự (hẹn phỏng vấn trước)\nĐăng ký hôm nay - mai đi làm! Come join our team!",
+   "phone": "",
+   "views": 0,
+   "calls": 0,
+   "images": [],
+   "source": {
+    "name": "muaban.net"
+   },
+   "postedAt": 1797721274784,
+   "expiresAt": 1800313274784,
+   "updatedAt": 1797721274784
+  },
+  {
+   "id": 230,
+   "title": "Tuyển Bảo Vệ Cho Cửa Hàng Yody 495 Nguyễn Thị Thập",
+   "company": "thoi-trang-yody",
+   "province": "tp-hcm",
+   "district": "Quận 7",
+   "address": "Quận 7, TP.HCM",
+   "target": "toa-nha",
+   "shift": "",
+   "qty": 1,
+   "salaryMin": 7,
+   "salaryMax": 8,
+   "housing": false,
+   "meals": true,
+   "urgent": false,
+   "tier": "normal",
+   "age": "",
+   "height": "",
+   "desc": "Vị trí: Nhân viên bảo vệ / giữ xe\nMô tả công việc:\n- Chủ động chào hỏi, hướng dẫn và dắt xe cho khách hàng khi đến cửa hàng.\n- Đảm bảo an ninh, bảo vệ tài sản của khách và cửa hàng; giám sát trật tự khu vực ra vào.\n- Hỗ trợ các công việc khác theo phân công của quản lý trực tiếp để hoạt động cửa hàng diễn ra suôn sẻ.\nYêu cầu:\n- Tốt nghiệp cấp THCS trở lên.\n- Sức khỏe tốt, chịu được công việc đứng, di chuyển.\n- Ngoại hình thân thiện, thái độ lịch sự, tác phong chuyên nghiệp.\nQuyền lợi và lưu ý:\n- Làm việc theo sự phân công của quản lý; môi trường thân thiện, ổn định.\n- Ứng viên quan tâm vui lòng nộp hồ sơ trực tiếp tại cửa hàng để được phỏng vấn. Mang theo giấy tờ tùy thân khi đến.\nChúng tôi chào đón những ứng viên trung thực, nhiệt tình và trách nhiệm. Hãy gia nhập đội ngũ để cùng mang đến trải nghiệm an toàn, chuyên nghiệp cho khách hàng!",
+   "phone": "",
+   "views": 0,
+   "calls": 0,
+   "images": [],
+   "source": {
+    "name": "muaban.net"
+   },
+   "postedAt": 1797721274784,
+   "expiresAt": 1800313274784,
+   "updatedAt": 1797721274784
+  },
+  {
    "id": 228,
    "title": "Bảo Vệ Văn Phòng Công Ty 7h-19h - Bao Nhàn, Mát Mẻ Cả Ngày",
    "company": "mr-tri-bao-ve-song-hoa-long",
@@ -3080,6 +3140,36 @@
    "postedAt": 1797575694439,
    "expiresAt": 1799994894439,
    "updatedAt": 1797575694439
+  },
+  {
+   "id": 229,
+   "title": "Quận 3 - Nhân Viên Bảo Vệ",
+   "company": "am-thuc-hoang-yen",
+   "province": "tp-hcm",
+   "district": "Quận 3",
+   "address": "Số 174A Nguyễn Đình Chiểu, Phường Xuân Hòa",
+   "target": "toa-nha",
+   "shift": "",
+   "qty": 2,
+   "salaryMin": 8,
+   "salaryMax": 9,
+   "housing": false,
+   "meals": false,
+   "urgent": false,
+   "tier": "normal",
+   "age": "",
+   "height": "",
+   "desc": "Mô tả công việc:\n- Giữ xe cho khách hàng.\n- Dẫn xe cho khách hàng.\n- Chào đón khách (giao tiếp lịch sự với khách hàng).\n- Giữ vệ sinh khu vực làm việc.\n- Làm theo sự hướng dẫn của cấp trên.\nYêu cầu công việc:\n- Nam.\n- Sức khỏe tốt.\n- Thời gian làm việc: Ca gãy (9h-14h, nghỉ ca, 17h-22h), 1 tuần nghỉ 1 ngày\n- Liên hệ (ĐT/ Zalo): Ms. Quỳnh - 0901346534 hoặc Ms. Huyền 0909538398\nQuyền lợi:\n- Lương 8 - 9 triệu/ tháng.\n- Trợ cấp 2 suất cơm, phụ cấp gửi xe, thưởng Tips + Service Charge (500.000 - 1.000.000 đ)\n- Lương tháng 13\n- Làm lâu dài có chế độ BHXH, 12 ngày phép/ năm, và phúc lợi (hiếu - hỉ)\n- Xem xét tăng lương hàng năm\n- Được cấp đồng phục miễn phí\n- Quà, thưởng lễ tết, du lịch công ty\n- Lương 8 - 9 triệu/ tháng.\n- Trợ cấp 2 suất cơm, phụ cấp gửi xe, thưởng Tips + Service Charge (500.000 - 1.000.000 đ)\n- Lương tháng 13\n- Làm lâu dài có chế độ BHXH, 12 ngày phép/ năm, và phúc lợi (hiếu - hỉ)\n- Xem xét tăng lương hàng năm\n- Được cấp đồng phục miễn phí\n- Quà, thưởng lễ tết, du lịch công ty",
+   "phone": "0901346534",
+   "views": 0,
+   "calls": 0,
+   "images": [],
+   "source": {
+    "name": "vieclam24h.vn"
+   },
+   "postedAt": 1797552000000,
+   "expiresAt": 1798588799999,
+   "updatedAt": 1797721274784
   },
   {
    "id": 226,
@@ -3311,7 +3401,7 @@
    "height": "1m7",
    "desc": "Mô tả công việc\n\nGiám sát & kiểm tra mục tiêu: Cơ động tuần tra, kiểm tra chất lượng trực, tuân thủ nội quy và tình hình làm việc của nhân viên bảo vệ tại các mục tiêu.\nSắp xếp và điều phối nhân sự; hỗ trợ lấp ca gấp hoặc tăng cường khi phát sinh sự cố an ninh.\nXử lý sự cố kịp thời giải quyết các vấn đề phát sinh tại mục tiêu; ghi nhận, báo cáo sự cố.\nKết nối khách hàng: Duy trì liên lạc, chăm sóc và làm cầu nối giữa khách hàng và công ty bảo vệ Đất Việt.\n\nYêu cầu\n\nHọc vấn & kinh nghiệm: Tốt nghiệp từ Trung cấp trở lên các chuyên ngành Hành chính, Luật, Quản trị kinh doanh, Quản lý lao động, Xã hội & Nhân văn, Báo chí hoặc Tin học; có tối thiểu 1 năm kinh nghiệm trong ngành dịch vụ bảo vệ/giám sát (ưu tiên bộ đội xuất ngũ hoặc từng làm chỉ huy trưởng hoặc giám sát vùng).\n\nThông tin cá nhân: Nam, độ tuổi từ 25 – 45, chiều cao từ 1m65 trở lên; lý lịch rõ ràng, không tiền án tiền sự; sức khỏe tốt và có phương tiện di chuyển cá nhân.\n\nKỹ năng: Sắp xếp công việc khoa học, linh hoạt xử lý tình huống; giao tiếp tốt, năng động, nhanh nhẹn, thân thiện; sử dụng thành thạo tin học văn phòng và soạn thảo văn bản.",
    "phone": "09 66 76 44 22",
-   "views": 10,
+   "views": 11,
    "calls": 3,
    "images": [
     "/images/jobs/216-51735752.jpg"
@@ -3462,7 +3552,7 @@
    "height": "",
    "desc": "CẦN TUYỂN BẢO VỆ ĐI LÀM NGAY:\n- 05 nhân viên bảo vệ (trong đó có 1 đội trưởng mục tiêu) làm việc tại nhà hàng đường Yersin, Thủ Dầu Một TP.HCM ca 12 tiếng 18h-6h lương 7 triệu\n- 01 nhân viên làm việc tại cửa hàng điện thoại đường Nguyễn Gia Trí Bình Thạnh ca 14 tiếng (8h-22h) lương 8,5 triệu\n- 01 nhân viên tại Bida đường Tây Thạnh ca 12 tiếng 6h-18h hoặc 18h-6h lương 7 triệu\n- 01 nhân viên trực tiệm tóc tại Gò Vấp ca 12 tiếng 8h30-20h30 lương 7 triệu\n- 01 nhân viên làm việc tại Công ty nước uống và thực phẩm nằm trong KCN Tân Đông Hiệp B, Dĩ An, Bình Dương ca 12 tiếng 6h-18h hoặc 18h-6h lương 7 triệu\n- 01 nhân viên làm việc tại Công ty SamSung ở KCN Hiệp Phước, Nhà Bè, TP HCM ca 12 tiếng lương 7 triệu\nLiên hệ sđt *** (nhân sự) hoặc *** (anh Trưng)",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -4032,7 +4122,7 @@
    "height": "",
    "desc": "Tuyển dụng: Nhân viên làm việc tại Ngân hàng & Trường học\nKhu vực: Phú Mỹ Hưng (Quận 7) và Quận 2\nMô tả:\nChúng tôi đang tìm kiếm nhân viên tận tâm, chuyên nghiệp để làm việc tại các đơn vị ngân hàng và cơ sở giáo dục trong khu vực Phú Mỹ Hưng và Quận 2. Đây là cơ hội phù hợp cho những bạn muốn làm việc ổn định trong môi trường chuyên nghiệp, góp phần phục vụ khách hàng và cộng đồng.\nChế độ và quyền lợi:\n- Lương chính thức: 8.000.000₫/tháng\n- Lương thời vụ: 300.000₫/ngày\n- Chỗ ở tập thể miễn phí\n- Hưởng đầy đủ chế độ bảo hiểm theo quy định (BHXH, BHYT, BHTN)\nCách thức ứng tuyển:\nỨng viên quan tâm vui lòng gửi hồ sơ qua LinkedIn (nhắn tin/ứng tuyển trực tiếp) hoặc inbox để nhận hướng dẫn nộp hồ sơ. Chúng tôi sẽ liên hệ để trao đổi chi tiết về vị trí và lịch làm việc.\nHãy gia nhập đội ngũ để phát triển nghề nghiệp và đóng góp giá trị thực tế cho cộng đồng!",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -4422,7 +4512,7 @@
    "height": "",
    "desc": "Địa điểm: Số 5 Công Trường Mê Linh, Quận 1, TP.HCM\nTUYỂN BẢO VỆ TÒA NHÀ VIETCOMBANK - QUẬN 1\nCA LÀM VIỆC:\nCa 12 tiếng ngày\nCa 12 tiếng đêm\nLƯƠNG: 9.500.000đ/tháng\nBảo hiểm đầy đủ\nThưởng hoàn thành công việc: tối đa 1.000.000đ/tháng. nhận theo quý 3 tháng\nYêu cầu: Nam, dưới 48 tuổi",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -5562,7 +5652,7 @@
    "height": "",
    "desc": "Mô tả công việc:\n- Kiểm soát người và phương tiện ra vào, hướng dẫn khách, tuần tra giám sát, xử lý tình huống phát sinh và ghi chép báo cáo đầy đủ.\n- Thực hiện nhiệm vụ đảm bảo an ninh trật tự tại các khu vực được phân công\n- Tuần tra, kiểm tra các khu vực trong phạm vi mục tiêu bảo vệ, phát hiện các vấn đề liên quan đến an ninh, an toàn, PCCN, tình trạng vệ sinh, mỹ quan, cơ sở vật chất hạ tầng, an toàn kỹ thuật…\nYêu cầu công việc:\n- Ngoại hình cân đối, Nam: cao ≥ 1m65, Nữ: cao ≥ 1m55. Sức khỏe tốt; không mắc bệnh truyền nhiễm hay mãn tính ảnh hưởng công việc. Tác phong nhanh nhẹn, nghiêm túc\n- Tốt nghiệp THCS (cấp 2) trở lên\n- Thu nhập thực nhận từ 14 TRIỆU trở lên\n- Ca làm 8 tiếng - Tháng 26 công - 4 ngày nghỉ\n- Đầy đủ BHXH + Bảo hiểm sức khỏe\n- Phụ cấp bữa ăn 960K/tháng\n- Thưởng Lễ/ Tết. Tháng 13, 14\n- Phụ cấp nhà ở/đi lại lên tới 2 TRIỆU\n- Ca đêm tính 130%\n- Miễn phí đồng phục\n- Hỗ trợ công trường 3 TRIỆU\n- Mỗi tháng có 1 ngày phép hưởng lương",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -5712,7 +5802,7 @@
    "height": "cao từ 1m65",
    "desc": "Mô tả công việc:\n- Đảm bảo an ninh trật tự tại các khu vực được phân công.\n- Đảm bảo hỗ trợ cho cư dân, công trường đang xây dựng\nYêu cầu công việc:\n- Không cần kinh nghiệm và lý lịch rõ ràng\n- Sức khỏe tốt, không dị tật, không cận thị, không hình xăm lộ ra ngoài.\n- Nam cao từ 1m65, Nữ cao từ 1m55\n- Thời gian làm việc 8h/ ngày, nghỉ 1 ngày/ tuần\n- Thu nhập: Trung bình từ 14.000.000đ đến 25.000.000đ (Bao gồm: Lương cứng + Phụ cấp + Hỗ trợ)\n- Môi trường làm việc chuyên nghiệp, năng động, văn minh.\n- Được đào tạo bài bản, tham gia các khóa huấn luyện chuyên nghiệp.\n- Đầy đủ chế độ BHXH, BHYT, BHTN sau khi kí Hợp đồng chính thức.\n- Ưu đãi khi sử dụng các hệ thống dịch vụ cao cấp của Tập đoàn Vingroup như: Vinmec, Vinschool, Vinfast, Vinhomes, XanhSM…\n- Phụ cấp nhà ở/ đi lại lên đến 3.000.000đ/ tháng\n- Miễn phí đồng phục, Phụ cấp bữa ăn 960.000đ/ tháng, ca đêm hỗ trợ thêm 20.000đ/ bữa. Hỗ trợ Công trường 3.000.000đ/ tháng",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -5772,7 +5862,7 @@
    "height": "",
    "desc": "Mô tả công việc:\n- Tuần tra, kiểm tra các khu vực trong phạm vi mục tiêu bảo vệ, phát hiện các vấn đề liên quan đến an ninh, an toàn, PCCN, tình trạng vệ sinh, mỹ quan, cơ sở vật chất hạ tầng, an toàn kỹ thuật…\n- Thực hiện nhiệm vụ đảm bảo an ninh trật tự tại các khu vực được phân công\n- Kiểm soát người và phương tiện ra vào, hướng dẫn khách, tuần tra giám sát, xử lý tình huống phát sinh và ghi chép báo cáo đầy đủ.\nYêu cầu công việc:\n- Ngoại hình cân đối, Nam: cao ≥ 1m65, Nữ: cao ≥ 1m55. Sức khỏe tốt; không mắc bệnh truyền nhiễm hay mãn tính ảnh hưởng công việc. Tác phong nhanh nhẹn, nghiêm túc\n- Tốt nghiệp THCS (cấp 2) trở lên\n- Mỗi tháng có 1 ngày phép hưởng lương\n- Đầy đủ BHXH + Bảo hiểm sức khỏe\n- Thu nhập thực nhận từ 14 TRIỆU trở lên\n- Ca làm 8 tiếng - Tháng 26 công - 4 ngày nghỉ\n- Phụ cấp bữa ăn 960K/tháng\n- Thưởng Lễ/ Tết. Tháng 13, 14\n- Ca đêm tính 130%\n- Hỗ trợ công trường 3 TRIỆU\n- Miễn phí đồng phục\n- Phụ cấp nhà ở/đi lại lên tới 2 TRIỆU",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -5982,7 +6072,7 @@
    "height": "",
    "desc": "Tuyển dụng: Nhân viên bảo vệ (08 vị trí)\nĐịa điểm: Tòa nhà chung cư - Thành Phố Mới, BD\nMức lương: 8.250.000đ/ca 12h/tháng\nSố lượng: 08 nhân viên\nMô tả công việc:\n- Trực sảnh, cổng; tiếp nhận và đăng ký nhà thầu; tuần tra an ninh khu vực tòa nhà.\n- Thực hiện các nhiệm vụ bảo vệ khác theo phân công.\nQuyền lợi:\n- Có bố trí nhà đội (chỗ ở tập thể).\n- Đóng BHXH sau 01 tháng làm việc chính thức.\n- Tạm ứng ngày: 100.000đ khi cần.\nYêu cầu hồ sơ & điều kiện:\n- Có CCCD gốc và VNeID mức 2.\n- Hồ sơ bổ sung theo yêu cầu tuyển dụng (chi tiết trao đổi khi phỏng vấn).\nƯu tiên ứng viên có kinh nghiệm bảo vệ chung cư, tác phong chuyên nghiệp, trung thực, sức khỏe tốt.\nCách thức ứng tuyển:\nỨng viên quan tâm vui lòng nộp hồ sơ và ghi rõ vị trí ứng tuyển. Sẵn sàng phỏng vấn và bắt đầu công việc trong thời gian ngắn.",
    "phone": "",
-   "views": 2,
+   "views": 3,
    "calls": 0,
    "images": [],
    "source": {
@@ -6261,36 +6351,6 @@
    "postedAt": 1795820553054,
    "expiresAt": 1798412553054,
    "updatedAt": 1795820553054
-  },
-  {
-   "id": 116,
-   "title": "Tuyển 1 Bảo Vệ Ca Đêm Kho Kcn Hải Sơn-long An",
-   "company": "hoang-long-2",
-   "province": "tp-hcm",
-   "district": "Đức Hoà",
-   "address": "Huyện Đức Hòa, Long An, Đức Hòa",
-   "target": "kcn",
-   "shift": "dem",
-   "qty": 1,
-   "salaryMin": 7.5,
-   "salaryMax": 7.5,
-   "housing": false,
-   "meals": false,
-   "urgent": false,
-   "tier": "normal",
-   "age": "",
-   "height": "",
-   "desc": "Công ty Bảo vệ Hoàng LongĐịa chỉ: 1152 Nguyễn Văn Quá, Phường Tân Thới Hiệp, TP. HCMNHẬN VIỆC NGAY NẾU PHÚ HỢP01. Tuyển: 01 Nam Ca đêm Bảo vệ nhà máy KCN Hải Sơn\n- Long An\n- Công việc: Trực cổng phòng Bảo vệ Kho Nhà máy với Bảo vệ Nội bộ (thay nhau nghĩ ngơi được)\n- Kho Nhà máy đêm không làm việc\n- Chỉ chụp báo cáo 2h/1 lần2. Yêu cầu: Tuổi 58 trở lại (Có trách nhiệm, nghiệm túc trong công việc.)\n- Làm việc: Đi chết ca đêm\n- Ca: 17h00- 05h003. Chế độ + lương:\n- Thu nhập từ: 7,300,000₫/1 tháng trở lên\n- Sau 2 tháng Công ty mua Bảo hiểm\n- Lễ: x 2, Tết x 3Công ty có hợp đồng rõ ràngHoàng Long tuyển trực tiếp trả lương đúng ngày.4. Ứng lương\n- Nhận lương:- 25 tây/ nhận lương 10 tây (luôn đúng ngày)\n- NV mới ứng 100.000₫- 150.000đ/1 ngày nếu khó khănLIỆN HỆ: CÔNG TY TUYỂN TRỰC TIẾP HOẶC GỌI A HÙNG PHỎNG VẤN VIỆC",
-   "phone": "",
-   "views": 0,
-   "calls": 0,
-   "images": [],
-   "source": {
-    "name": "123job.vn"
-   },
-   "postedAt": 1795737600000,
-   "expiresAt": 1797638399999,
-   "updatedAt": 1795906949229
   },
   {
    "id": 115,
@@ -6642,7 +6702,7 @@
    "height": "",
    "desc": "Mô tả công việc:\n1. Trực bục bảo vệ, tiếp nhận và trông giữ nhằm đảm bảo an toàn cho các phương tiện di chuyển của CBNV và khách hàng khi đến Siêu thị làm việc/mua sắm.2. Chào khách ngay khi nhìn thấy khách đến Siêu thị và khi khách ra về.3. Phát vé xe cho khách, dắt xe của khách để vào vị trí trong bãi xe, quay đầu xe hướng vào Siêu thị, đặt tấm che lên yên xe của khách khi trời nắng; chủ động dắt xe của khách ra khỏi vị trí để xe trong bãi xe, quay đầu xe theo hướng khách muốn di chuyển.4. Quét dọn, vệ sinh khu vực làm việc (phía trước cửa Siêu thị).5. Hỗ trợ mang loa, standy, thiết bị... phục vụ hoạt động kinh doanh ra bên ngoài Siêu thị đặt tại nơi quy định.6. Thu vé, không thu tiền gửi xe hoặc phạt tiền do chủ xe mất vé.7. Ghi chép đầy đủ các sự kiện, tình huống phát sinh vào sổ trực để bàn giao ca Yêu cầu công việc:\n1. Giới tính: Nam giới, cao từ 1,60m trở lên; Nặng trên 55kg; Tuổi từ 20 đến 45.2. Có lý lịch rõ ràng, không có tiền án, tiền sự;3. Có đủ sức khỏe để làm việc (giấy khám sức khỏe của trung tâm y tế, bệnh viện từ cấp huyện trở lên xác nhận);4 Không bị khuyết tật, dị hình.5. Có bằng tốt nghiệp PTTH trở lên.6. Có thái độ làm việc thân thiện, nhanh nhẹn, thực hiện nhiệm vụ đúng quy định.*. Ưu tiên: Nhân sự đã được huấn luyện nghiệp vụ chuyên môn cơ bản như:Kỹ năng giám sát; Ứng phó trong tình huống khẩn cấp; Sử dụng công cụ hỗ trợ; Nghiệp vụ cấp cứu; Phòng cháy, chữa cháy (có chứng chỉ nghiệp vụ bảo vệ an ninh và chứng chỉ nghiệp vụ phòng cháy chữa cháy).\n- Lương: 8-10 triệu; thu nhập 13-15 triệu/tháng được tham gia đóng BHXH, BHSK đầy đủ\n- Thưởng tất cả các ngày lễ, Tết, thưởng năm, nghỉ mát, quà tết cho người thân\n- Thời gian: Làm ca 8h-10h linh hoạt vào các thời điểm đông khách của Siêu thị\n- Thời gian nghỉ ngơi: Nghỉ 1 ngày/tuần",
    "phone": "",
-   "views": 1,
+   "views": 2,
    "calls": 0,
    "images": [],
    "source": {
@@ -6882,7 +6942,7 @@
    "height": "",
    "desc": "CƠ HỘI LÀM VIỆC TẠI AEON CANARY - NHẬN VIỆC NGAY! TUYỂN NAM BẢO VỆ (06 người) Địa điểm: 1 Đại Lộ Bình Dương, P. Thuận Giao, TP. Thuận An Thu nhập: 7.500.000 - 12.000.000đ/tháng Thời gian: 12 tiếng/ca - chọn ca ngày hoặc đêm Các vị trí đang trống - ưu tiên ứng viên đến sớm: Nhân viên bảo vệ trực sảnhĐón tiếp, hướng dẫn kháchHỗ trợ an ninh khu vực sảnh Nhân viên bảo vệ tuần traTuần tra các tầng, kiểm tra an ninhXử lý tình huống phát sinh Nhân viên trực camera (CCTV)Theo dõi hệ thống camera giám sátPhát hiện và báo cáo sự cố Nhân viên bảo vệ bãi xeĐiều phối xe ra vàoHướng dẫn khách gửi xe Nhân viên bảo vệ cổng kiểm soátKiểm soát người, hàng hóa ra vàoĐảm bảo an ninh cổng chính Yêu cầu: Nam 18-50 tuổi, sức khỏe tốt Nghiêm túc, nhanh nhẹn Không cần kinh nghiệm - đào tạo ngay khi nhận việc Quyền lợi: Có chỗ ở miễn phí Ứng tiền ăn Được chọn ca phù hợp Nhận việc trực tiếp tại AEON - KHÔNG THU PHÍ Gọi ngay: *** (Công Ty CP DV Bảo Vệ Nam Kỳ) Số lượng có hạn - hết vị trí sẽ dừng nhận!",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
