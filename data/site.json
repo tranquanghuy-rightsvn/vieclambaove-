@@ -2336,6 +2336,23 @@
    "aggregated": true
   },
   {
+   "id": "hao-thanh-hotel",
+   "name": "Hao Thanh Hotel",
+   "short": "Hao Thanh Hotel",
+   "initials": "H",
+   "color": "#7a5a12",
+   "phone": "",
+   "about": "Thông tin công ty được tổng hợp từ tin tuyển dụng công khai.",
+   "size": "",
+   "founded": "",
+   "rating": null,
+   "reviews": 0,
+   "mst": "",
+   "license": "",
+   "verified": false,
+   "aggregated": true
+  },
+  {
    "id": "hoang-phuc",
    "name": "Hoàng Phúc",
    "short": "Hoàng Phúc",
@@ -2992,6 +3009,36 @@
   }
  ],
  "jobs": [
+  {
+   "id": 232,
+   "title": "Tuyển Bảo Vệ biết tiếng hoa khách sạn quận 11",
+   "company": "hao-thanh-hotel",
+   "province": "tp-hcm",
+   "district": "Quận 11",
+   "address": "Quận 11, TP.HCM",
+   "target": "toa-nha",
+   "shift": "",
+   "qty": 1,
+   "salaryMin": 10,
+   "salaryMax": 12,
+   "housing": false,
+   "meals": false,
+   "urgent": false,
+   "tier": "normal",
+   "age": "",
+   "height": "",
+   "desc": "## TUYỂN NHÂN VIÊN HỖ TRỢ KHÁCH\n### Mô tả công việc\n- Giữ xe cho khách.\n- Hỗ trợ khách mang, đẩy hành lý.\n- Hỗ trợ các công việc tại quầy tiếp tân khi cần.\n- Thời gian làm việc: 10 tiếng/ngày.\n### Thu nhập và quyền lợi\n- Lương từ **10-12 triệu đồng/tháng**, tùy năng lực.\n- Được nhận trực tiếp tiền tips từ khách; có thưởng.\n- Thưởng tháng 13 và thưởng thêm nếu làm việc tốt.\n### Yêu cầu\n- Nam, từ 30-55 tuổi.\n- Giao tiếp tốt bằng tiếng Hoa (Quảng Đông hoặc Phổ thông).\n- Sức khỏe tốt, có trách nhiệm và thái độ làm việc nghiêm túc.\n- Lý lịch rõ ràng; có giấy xác nhận lý lịch tư pháp hoặc sơ yếu lý lịch công chứng.\n- Ưu tiên ứng viên có kinh nghiệm bảo vệ khách sạn hoặc làm dịch vụ.\nỨng viên vui lòng liên hệ trước để hẹn lịch phỏng vấn trực tiếp và trao đổi chi tiết về công việc.",
+   "phone": "",
+   "views": 0,
+   "calls": 0,
+   "images": [],
+   "source": {
+    "name": "muaban.net"
+   },
+   "postedAt": 1797807646073,
+   "expiresAt": 1800399646073,
+   "updatedAt": 1797807646073
+  },
   {
    "id": 231,
    "title": "Bảo Vệ Quán Ăn Hàn Quốc 11h30-23h30 7,5Tr Bao Nhàn",
@@ -6492,7 +6539,7 @@
    "height": "",
    "desc": "Tuyển gấp: NHÂN VIÊN BẢO VỆ - TP.HCM & BÌNH DƯƠNG\nChúng tôi đang tìm cộng sự nhiệt huyết, kỷ luật, trách nhiệm cho các vị trí sau:\n- Tòa nhà, Quận 10 (TP.HCM) - Lương: 9.000.000 VNĐ/tháng\n- Tòa nhà Hoàng Hoa Thám, Tân Bình - Lương: 9.000.000 VNĐ/tháng\n- Nhà máy, Quốc Lộ 13, Bình Dương - Lương: 7.000.000-8.000.000 VNĐ/tháng\n- Trường Đại học, Quận 2 - Lương: 7.300.000 VNĐ/tháng\n- Vị trí thời vụ - Lương: 300.000 VNĐ/ngày\nQuyền lợi:\n- Có nhà đội gần nơi làm việc (hỗ trợ chỗ ở tập thể).\n- Các chế độ bảo hiểm đầy đủ theo quy định pháp luật.\nBạn sẽ là một phần của đội ngũ chuyên nghiệp, được giao nhiệm vụ đảm bảo an ninh, trật tự và an toàn cho khách hàng, tòa nhà và cơ sở sản xuất/giáo dục. Chi tiết công việc, ca làm việc và quy trình tuyển dụng sẽ trao đổi khi phỏng vấn.\nNếu bạn nghiêm túc và mong muốn công việc ổn định, hãy ứng tuyển trực tiếp trên LinkedIn. Chúng tôi chào đón những ứng viên tận tâm, trung thực và có tinh thần trách nhiệm cao.",
    "phone": "",
-   "views": 1,
+   "views": 2,
    "calls": 0,
    "images": [],
    "source": {
