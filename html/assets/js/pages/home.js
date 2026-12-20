@@ -1,6 +1,6 @@
 import { V, $, $$, esc, icon, url, mono, jobRow, activeJobs, inTarget, pagerHtml, company, province, SITE, user } from '../core.js';
 import { companyList, topCompanies, coBox } from './companies.js';
-import { sponHtml } from '../partners.js';
+import { sponHtml, boxHtml } from '../partners.js';
 import { PLACES } from '../ads-data.js';
 import { card as videoCard } from './video.js';
 import { TOPICS } from '../topics.js';
@@ -107,16 +107,7 @@ export default function () {
           <ul>${p.districts.slice(0, 4).map((d) => `<li><a href="${url.area(p.slug, d)}">${esc(d)}</a></li>`).join('')}</ul>
         </div>`).join('')}</div>
       </section>
-      <section class="empband">
-        <img class="eb-img" src="/assets/img/photos/doi-bao-ve-toa-nha.webp" alt="Đội bảo vệ mặc đồng phục chào trước sảnh tòa nhà" loading="lazy" width="1100" height="825">
-        <span class="kicker">Dành cho công ty dịch vụ bảo vệ</span>
-        <h2>Tuyển đủ quân số trong 24 giờ</h2>
-        <p>Đăng tin miễn phí 1 - 4 tuần, nhận cuộc gọi từ ứng viên đã xuất ngũ, có chứng chỉ nghiệp vụ.</p>
-        <div class="eb-act">
-          <a class="btn btn-gold" href="/trang-quan-ly-tuyen-dung/dang-tin">Đăng tin miễn phí</a>
-          <a class="btn btn-ghost" href="/trang-quan-ly-tuyen-dung/tim-ung-vien">Tìm ứng viên</a>
-        </div>
-      </section>
+      ${boxHtml()}
     </div>
 
     <section class="panel-box" aria-labelledby="blogH">
