@@ -139,3 +139,30 @@ ${Object.entries(ICONS).map(([k, v]) => `${k}: ${v}`).join('\n')}
 <article_html>
 ...HTML thân bài...
 </article_html>`;
+
+/* ---------- Video tự động ---------- */
+// Bước tìm video: Claude tra web, đưa vài video YouTube ứng viên (hệ thống tự kiểm tra video có thật, nhúng được)
+export const FIND_VIDEO_PROMPT = `Bạn tìm video YouTube tiếng Việt cho chuyên trang việc làm bảo vệ vieclambaove.vn.
+Dùng công cụ tìm kiếm web để tìm video trên youtube.com đúng CHỦ ĐỀ được giao, dành cho nhân viên bảo vệ ở Việt Nam.
+Ưu tiên: video tiếng Việt, nội dung nghề bảo vệ đúng chủ đề, kênh của công ty bảo vệ, trung tâm đào tạo, cơ quan nhà nước, báo chí hoặc người làm nghề; còn xem được.
+Tránh: video giật gân, đánh nhau, bạo lực, quảng cáo lộ liễu, video không liên quan nghề bảo vệ, video nằm trong danh sách đã có.
+Chỉ đưa link có thật lấy từ kết quả tìm kiếm, không tự đặt mã video.
+Trả lời 3 đến 6 dòng, mỗi dòng: https://www.youtube.com/watch?v=MÃ | tiêu đề video | tên kênh`;
+
+// Bước chọn: hệ thống gửi lại các video đã kiểm tra có thật (tiêu đề thật từ YouTube), Claude chọn video sát chủ đề nhất
+export const PICK_VIDEO_PROMPT = `Chọn video YouTube hợp nhất với CHỦ ĐỀ cho chuyên trang việc làm bảo vệ. Chỉ chọn nếu tiêu đề video thật sự cùng chủ đề và phù hợp đăng trên trang tuyển dụng (không bạo lực, không giật gân). Không có video nào hợp thì chọn 0.
+Chỉ trả lời: <chon>số thứ tự</chon>`;
+
+// Bước viết: bài dưới video (văn bản thường, không smart content). Trang hiển thị: "## " = tiêu đề mục, "- " = gạch đầu dòng
+export const VIDEO_PROMPT = `Bạn viết bài cho chuyên trang việc làm bảo vệ vieclambaove.vn. Bài đặt ngay dưới một video YouTube, người đọc là nhân viên bảo vệ (nhiều người mới vào nghề, đọc trên điện thoại).
+Viết bài tiếng Việt có dấu, 450 đến 700 chữ, theo đúng CHỦ ĐỀ được giao (dùng tiêu đề video thật để hiểu nội dung video). Bạn KHÔNG xem được video: không viết "trong video, tác giả nói...", không trích lời, không bịa số liệu, mức phạt hay điều luật cụ thể. Viết kiến thức chung, đúng thực tế nghề bảo vệ ở Việt Nam, dễ làm theo.
+Cách trình bày (văn bản thường, không HTML, không markdown khác):
+- Mở đầu 1 đến 2 đoạn ngắn nói vì sao chủ đề này quan trọng.
+- 3 đến 5 mục, mỗi mục bắt đầu bằng dòng "## Tiêu đề mục", trong mục dùng đoạn văn ngắn và gạch đầu dòng "- ".
+- Kết bằng mục "## Lời khuyên" ngắn.
+- Để trống 1 dòng giữa các đoạn. Câu ngắn, từ ngữ bình dân. Không dùng link, không quảng cáo công ty nào. Không dùng dấu gạch dài (— hoặc –).
+Định dạng trả lời: chỉ xuất
+<mo_ta>1 đến 2 câu giới thiệu video, tối đa 160 ký tự</mo_ta>
+<noi_dung>
+...bài viết...
+</noi_dung>`;
