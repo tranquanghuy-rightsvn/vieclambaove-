@@ -5,6 +5,8 @@ import { publish, serveLive, LIVE_SQL, categories, getKv } from './publish.js';
 import { slugify } from './lib.js';
 import { now } from './lib.js';
 import { crawlDaily } from './admin.js';
+// Bài viết tự động chạy nền (Cloudflare Workflows, khai báo ở wrangler.jsonc)
+export { AutoPostFlow } from './auto-post.js';
 import { SITE_LOCKED } from '../assets/js/site-config.js';
 
 // URL bài viết của site cũ còn Google index (2026-12-16)

@@ -17,6 +17,10 @@
   ],
   // AI dựng trang công ty (worker/ai.js)
   "ai": { "binding": "AI" },
+  // Bài viết tự động: AI viết + đăng 1 bài, chạy nền nhiều phút (worker/auto-post.js). GAS gọi lúc 2h sáng.
+  "workflows": [
+    { "name": "vieclambaove-auto-post", "binding": "AUTO_POST", "class_name": "AutoPostFlow" }
+  ],
   "r2_buckets": [
     // Giấy tờ xác thực công ty (không công khai)
     { "binding": "FILES", "bucket_name": "vieclambaove-files" }

@@ -81,6 +81,45 @@ export async function askJson(env, system, user) {
   return key ? askClaude(key, system, user) : askOld(env, system, user);
 }
 
+/* ---------- Bài viết tự động (worker/auto-post.js) ---------- */
+// Trả về chữ (không ép JSON: bài dài, nhiều HTML). Bắt buộc có khoá Claude, không dùng AI cũ để tránh đăng bài kém.
+// web = true: cho Claude tra cứu web để kiểm chứng số liệu, luật, mức lương (tốn thêm phí tìm kiếm).
+const WEB_SEARCH = { type: 'web_search_20260318', name: 'web_search', max_uses: 6, user_location: { type: 'approximate', country: 'VN', timezone: 'Asia/Ho_Chi_Minh' } };
+export async function askClaudeText(env, system, user, { web = false } = {}) {
+  const key = await apiKey(env);
+  if (!key) fail(503, 'Chưa nhập khoá Claude ở Danh mục & cấu hình → AI.');
+  const messages = [{ role: 'user', content: String(user) }];
+  let msg;
+  // Tra cứu web có thể dừng giữa chừng (pause_turn): gửi tiếp để Claude viết nốt
+  for (let turn = 0; turn < 4; turn++) {
+    try {
+      msg = await client(key).beta.messages.stream({
+        model: CLAUDE_MODEL,
+        max_tokens: 64000,
+        system,
+        messages,
+        output_config: { effort: 'high' },
+        ...(web ? { tools: [WEB_SEARCH] } : {}),
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default'
+      }).finalMessage();
+    } catch (e) {
+      console.error('Claude (bài viết)', e?.status, e?.message);
+      // Tổ chức chưa bật tìm kiếm web: viết tiếp không tra cứu
+      if (web && e instanceof Anthropic.BadRequestError && /web.?search/i.test(e.message)) return askClaudeText(env, system, user, { web: false });
+      if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) fail(503, 'Khoá Claude không hợp lệ hoặc đã hết hạn.');
+      if (e instanceof Anthropic.RateLimitError) fail(503, 'Claude đang quá tải.');
+      if (e instanceof Anthropic.BadRequestError && /credit|balance|billing/i.test(e.message)) fail(503, 'Tài khoản Claude đã hết tiền.');
+      fail(503, 'Claude đang bận: ' + String(e?.message || '').slice(0, 160));
+    }
+    if (msg.stop_reason !== 'pause_turn') break;
+    messages.push({ role: 'assistant', content: msg.content });
+  }
+  if (msg.stop_reason === 'refusal') fail(502, 'Claude từ chối viết chủ đề này.');
+  if (msg.stop_reason === 'max_tokens') fail(502, 'Bài quá dài, Claude chưa viết xong.');
+  return msg.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+}
+
 /* ---------- Quản trị: xem / lưu / xoá khoá AI ---------- */
 const mask = (k) => (k ? k.slice(0, 10) + '…' + k.slice(-4) : '');
 export async function aiKeyStatus(env) {

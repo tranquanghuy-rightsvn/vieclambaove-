@@ -3,6 +3,7 @@
 import { fail, json, now, DAY, MAX_LIFE, body, str, sha256, slugify, hasLink, normPhone } from './lib.js';
 import { createCompany, putImage, IMG_TYPES } from './api.js';
 import { adminAds } from './ads.js';
+import { autoPostAdmin } from './auto-post.js';
 import { aiKeyStatus, saveAiKey, askJson } from './ai.js';
 import { VIDEO_CATS, RESERVED_POST_SLUGS, RESERVED_VIDEO_SLUGS } from '../assets/js/structure.js';
 import { markDirty, getKv, setKv, categories, publish, publishStatus, buildData, SLOTS, SOCIALS } from './publish.js';
@@ -318,6 +319,7 @@ async function adminRoute(req, env, url, p) {
 
   /* ---------- Nạp tiền + vị trí công ty tiêu biểu ---------- */
   if (p === '/ads' || p.startsWith('/ads/')) return adminAds(req, env, p, m);
+  if (p === '/auto-posts' || p.startsWith('/auto-posts/')) return autoPostAdmin(req, env, p, m);
 
   /* ---------- Quảng cáo công ty bảo vệ ---------- */
   if (p === '/partners' && m === 'GET') {
