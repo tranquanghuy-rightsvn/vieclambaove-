@@ -1,6 +1,11 @@
 // Tài khoản nhà tuyển dụng: viết tự do + tối đa 5 ảnh + logo + màu chủ đạo/màu phụ → AI dựng trang → xem trước → nhờ sửa → đăng
 import { $, $$, esc, icon, api, busy, toast, mono, uploadImage, hasLink } from './core.js';
-import { TEXT_MAX, TEXT_MIN, IMG_MAX } from './company-page-data.js';
+import { TEXT_MAX, TEXT_MIN, IMG_MAX, EDIT_FREE } from './company-page-data.js';
+
+export const EDIT_PAGE = '/trang-quan-ly-tuyen-dung/trang-cong-ty/sua';
+const vnd = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+// Lượt sửa: còn miễn phí hay mỗi lần trừ tiền
+export const editCost = (pg) => (pg.freeLeft > 0 ? `Còn ${pg.freeLeft}/${pg.editsMax || EDIT_FREE} lượt sửa miễn phí` : `Hết lượt miễn phí: mỗi lần sửa ${vnd(pg.price)} (số dư ${vnd(pg.balance)})`);
 import { pageHtml, pageMount } from './company-page.js';
 
 const imgs = (list) => list.map((u) => `<figure><img src="${esc(u)}" alt=""><button type="button" data-del="${esc(u)}" aria-label="Xoá ảnh">×</button></figure>`).join('')
@@ -52,18 +57,17 @@ export function aiPageView(c, pg) {
     ${colors(pg)}
     <div class="form-foot"><button class="btn btn-primary btn-l" type="submit">${icon('bolt')}Tạo trang bằng AI</button></div>
   </form>`;
-  const left = pg.unlimited ? Infinity : Math.max(0, pg.editsMax - pg.editsUsed);
   return `<div class="desk-title"><div><h1>Trang công ty bằng AI</h1><p>${pg.live ? `Đang hiển thị tại <a href="${link}">${link}</a>.${pg.changed ? ' Bản bên dưới chưa được đăng.' : ''}` : 'Xem bản bên dưới, vừa ý thì bấm Đăng trang.'}</p></div>
     <div class="ap-acts">${pg.live ? '<button class="btn btn-quiet" id="apOff">Gỡ trang</button>' : ''}${pg.changed ? `<button class="btn btn-primary" id="apPub">${icon('check')}${pg.live ? 'Đăng bản mới' : 'Đăng trang'}</button>` : ''}</div></div>
-  <form class="formcard ap-edit" id="apColors">${colors(pg)}
-    <div class="form-foot"><button class="btn btn-quiet" type="submit">${icon('check')}Áp dụng màu</button><span class="mute">Đổi màu ngay, không cần AI${pg.unlimited ? '' : ', không tính lượt'}.</span></div></form>
-  <section class="formcard ap-edit">
-    <div class="panel-h"><h3>Sửa trang bằng AI</h3><b class="${left ? 'ap-left' : 'ap-left ap-none'}">${pg.unlimited ? 'Không giới hạn lượt sửa' : `Còn ${left}/${pg.editsMax} lượt sửa`}</b></div>
-    ${left ? `<form id="apEdit"><label class="field"><span>Bổ sung thông tin hoặc ghi điều muốn sửa</span><textarea class="textarea" name="note" rows="4" maxlength="2000" placeholder="Ví dụ: đưa phần chế độ lên trên, thêm chi nhánh Đồng Nai, dùng ảnh đội cơ động làm ảnh bìa, đổi kiểu chữ trang trọng hơn"></textarea></label>
-      ${media(c)}<div class="form-foot"><button class="btn btn-primary" type="submit">${icon('bolt')}${pg.unlimited ? 'Sửa bằng AI' : 'Sửa bằng AI (tính 1 lượt)'}</button></div></form>`
-    : `<div class="notice notice-warn">${icon('alert')}<p>Công ty đã dùng hết lượt sửa miễn phí. Tính năng nạp thẻ để sửa thêm sẽ có sau. Bạn vẫn đăng hoặc gỡ trang bình thường.</p></div>`}
-    ${pg.notes.length ? `<details class="ap-notes"><summary>Các lần đã sửa</summary><ol>${pg.notes.map((n) => `<li>${esc(n.text)}</li>`).join('')}</ol></details>` : ''}
+  <section class="formcard ap-edit ap-go">
+    <div><h3>Sửa trang bằng AI</h3><p class="mute">Mở trang sửa: bôi đen đoạn chữ hoặc chọn cả khối để ghi góp ý, ghi bao nhiêu góp ý cũng được, rồi gửi 1 lần để AI sửa.</p>
+      <p class="${pg.freeLeft > 0 ? 'ap-left' : 'ap-left ap-none'}">${editCost(pg)}${pg.freeLeft > 0 ? '' : ` · <a href="/trang-quan-ly-tuyen-dung/thanh-toan">Nạp tiền</a>`}</p></div>
+    <a class="btn btn-primary btn-l" href="${EDIT_PAGE}">${icon('bolt')}Sửa bằng AI</a>
+    ${pg.notes.length ? `<details class="ap-notes"><summary>Các lần đã sửa (${pg.notes.length})</summary><ol>${pg.notes.map((n) => `<li>${esc(n.text)}</li>`).join('')}</ol></details>` : ''}
   </section>
+  <form class="formcard ap-edit" id="apColors">${colors(pg)}
+    <div class="form-foot"><button class="btn btn-quiet" type="submit">${icon('check')}Áp dụng màu</button><span class="mute">Đổi màu ngay, không cần AI, không tính lượt.</span></div></form>
+  <section class="formcard ap-edit"><div class="panel-h"><h3>Ảnh và logo</h3></div><p class="mute">Thêm ảnh trước, rồi vào trang sửa ghi góp ý để AI đưa ảnh vào chỗ bạn muốn.</p>${media(c)}</section>
   <div class="ap-prev">${pageHtml(c, pg.draft)}</div>`;
 }
 
@@ -155,14 +159,6 @@ export function aiPageMount(root, c, pg, reload) {
     if (hasLink(text)) { toast('Nội dung không được chứa đường link.', 'alert'); return; }
     const stop = waiting(e.submitter);
     try { await api('/employer/page/generate', { method: 'POST', body: { text, ...colorVals(e.target) } }); stop(); toast('Trang đã xong. Xem lại rồi bấm Đăng trang.'); reload(); } catch (err) { stop(); toast(err.message, 'alert'); }
-  });
-  $('#apEdit', root)?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const note = e.target.elements.note.value.trim();
-    if (!note) { toast('Hãy ghi điều muốn sửa hoặc thông tin muốn bổ sung.', 'alert'); return; }
-    if (hasLink(note)) { toast('Nội dung không được chứa đường link.', 'alert'); return; }
-    const stop = waiting(e.submitter);
-    try { await api('/employer/page/edit', { method: 'POST', body: { note } }); stop(); toast('AI đã sửa xong. Xem lại rồi bấm Đăng bản mới.'); reload(); } catch (err) { stop(); toast(err.message, 'alert'); }
   });
   const act = (id, path, msg) => $(id, root)?.addEventListener('click', async (e) => {
     const stop = busy(e.currentTarget, 'Đang lưu…');

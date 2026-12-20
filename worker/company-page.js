@@ -4,12 +4,14 @@
 import { fail, json, now, DAY, body, str, hasLink, noLinks, normEmail, rateLimit } from './lib.js';
 import { markDirty, getKv, setKv } from './publish.js';
 import { askJson } from './ai.js';
-import { TEXT_MAX, TEXT_MIN, IMG_MAX, HEROES, FONTS, CORNERS, SECTIONS, ICONS } from '../assets/js/company-page-data.js';
+import { TEXT_MAX, TEXT_MIN, IMG_MAX, HEROES, FONTS, CORNERS, SECTIONS, ICONS, EDIT_FREE, EDIT_PRICE } from '../assets/js/company-page-data.js';
+import { balanceOf, BALANCE_SQL } from './ads.js';
 
-const UNLIMITED = true;     // tạm thời không giới hạn lượt sửa (vẫn đếm edits_used); đặt false để quay lại giới hạn edits_max
+// Mỗi công ty EDIT_FREE lượt sửa miễn phí (edits_max), sau đó mỗi lần sửa trừ EDIT_PRICE vào số dư (page_edit_charges).
+// Tạo trang lần đầu và đổi màu không tính lượt.
 const DAILY_MAX = 80;       // tổng số lần gọi AI / ngày cho cả website
 const BUSY_MS = 150000;
-const ASIDE = 'Bạn không bị trừ lượt sửa.';
+const ASIDE = 'Bạn không bị trừ lượt sửa hay tiền.';
 
 const parse = (s) => { const o = s ? JSON.parse(s) : null; return o?.v === 2 ? o : null; }; // bản cũ (khuôn 1) coi như chưa có
 function infoOf(r) {
@@ -19,8 +21,9 @@ function infoOf(r) {
 }
 const view = (r) => {
   const draft = parse(r?.draft), info = infoOf(r);
-  return { text: info.text, images: info.images, color: info.color, accent: info.accent, unlimited: UNLIMITED, draft, live: !!parse(r?.live), changed: !!draft && r.draft !== r.live,
-    editsUsed: r?.edits_used || 0, editsMax: r?.edits_max ?? 3, notes: JSON.parse(r?.notes || '[]') };
+  const used = r?.edits_used || 0, max = r?.edits_max ?? EDIT_FREE;
+  return { text: info.text, images: info.images, color: info.color, accent: info.accent, draft, live: !!parse(r?.live), changed: !!draft && r.draft !== r.live,
+    editsUsed: used, editsMax: max, freeLeft: Math.max(0, max - used), price: EDIT_PRICE, notes: JSON.parse(r?.notes || '[]') };
 };
 const row = (env, id) => env.DB.prepare('SELECT * FROM company_pages WHERE company_id = ?').bind(id).first();
 const saveInfo = (env, id, info) => env.DB.prepare(`INSERT INTO company_pages (company_id, info, updated_at) VALUES (?1, ?2, ?3)
@@ -182,14 +185,17 @@ const loadImg = async (env, u) => {
 async function run(env, co, { first, note }) {
   const r = await row(env, co.id);
   const info = infoOf(r);
+  // Hết lượt miễn phí: cần đủ số dư (chỉ trừ tiền khi AI sửa xong)
+  const paid = !first && (r?.edits_used || 0) >= (r?.edits_max ?? EDIT_FREE);
+  if (paid && (await balanceOf(env, co.id)) < EDIT_PRICE) fail(402, `Đã hết ${EDIT_FREE} lượt sửa miễn phí. Mỗi lần sửa tiếp theo ${EDIT_PRICE.toLocaleString('vi-VN')}đ, số dư không đủ. Vui lòng nạp tiền ở mục Thanh toán.`);
   const lock = now() + BUSY_MS;
   // Giữ chỗ: chặn bấm 2 lần cùng lúc và chặn khi hết lượt
   const got = await env.DB.prepare(`UPDATE company_pages SET busy_until = ?1 WHERE company_id = ?2 AND busy_until < ?3
-    AND ${first ? "(draft IS NULL OR json_extract(draft, '$.v') IS NOT 2)" : `json_extract(draft, '$.v') = 2${UNLIMITED ? '' : ' AND edits_used < edits_max'}`} RETURNING draft, notes`).bind(lock, co.id, now()).first();
+    AND ${first ? "(draft IS NULL OR json_extract(draft, '$.v') IS NOT 2)" : "json_extract(draft, '$.v') = 2"} RETURNING draft, notes`).bind(lock, co.id, now()).first();
   if (!got) {
     if (r.busy_until > now()) fail(409, 'AI đang dựng trang, vui lòng chờ xong rồi thử lại.');
     if (first) fail(409, 'Trang đã được tạo. Hãy dùng phần sửa trang.');
-    fail(403, 'Công ty đã dùng hết lượt sửa miễn phí. Tính năng nạp thẻ để sửa thêm sẽ có sau.');
+    fail(409, 'Chưa có trang để sửa.');
   }
   try {
     await countToday(env);
@@ -224,10 +230,20 @@ async function run(env, co, { first, note }) {
     const page = pickColors(cleanPage(out, source, info.images, seen), info);
     if (banned(JSON.stringify(page))) fail(400, 'Nội dung có dấu hiệu thu tiền hoặc giữ giấy tờ người xin việc, không được phép. Hãy sửa lại thông tin.');
     if (!first) notes.push({ text: note, at: now() });
+    // Lần sửa có trả tiền: trừ tiền trước khi lưu (chỉ khi số dư còn đủ), lưu không được thì hoàn lại
+    let charge = null;
+    if (paid) {
+      charge = await env.DB.prepare(`INSERT INTO page_edit_charges (company_id, amount, note, created_at) SELECT ?1, ?2, ?3, ?4 WHERE ${BALANCE_SQL} >= ?2 RETURNING id`)
+        .bind(co.id, EDIT_PRICE, str(note.replace(/\s+/g, ' '), 140), now()).first();
+      if (!charge) fail(402, `Số dư không đủ ${EDIT_PRICE.toLocaleString('vi-VN')}đ để sửa trang. Vui lòng nạp tiền ở mục Thanh toán. ${ASIDE}`);
+    }
     const done = await env.DB.prepare(`UPDATE company_pages SET draft = ?, notes = ?, info = json_set(info, '$.seen', json(?)), edits_used = edits_used + ?, busy_until = 0, updated_at = ? WHERE company_id = ? AND busy_until = ? RETURNING *`)
       .bind(JSON.stringify(page), JSON.stringify(notes.slice(-20)), JSON.stringify(seen), first ? 0 : 1, now(), co.id, lock).first();
-    if (!done) fail(409, `AI dựng quá lâu, vui lòng thử lại. ${ASIDE}`);
-    return json({ ok: true, ...view(done) });
+    if (!done) {
+      if (charge) await env.DB.prepare('DELETE FROM page_edit_charges WHERE id = ?').bind(charge.id).run();
+      fail(409, `AI dựng quá lâu, vui lòng thử lại. ${ASIDE}`);
+    }
+    return json({ ok: true, ...view(done), balance: await balanceOf(env, co.id), charged: charge ? EDIT_PRICE : 0 });
   } catch (e) {
     await env.DB.prepare('UPDATE company_pages SET busy_until = 0 WHERE company_id = ? AND busy_until = ?').bind(co.id, lock).run();
     throw e;
@@ -240,7 +256,7 @@ const colorsOf = (b) => {
 };
 
 export async function companyPage(req, env, co, p, m, putImage) {
-  if (p === '/page' && m === 'GET') return json(view(await row(env, co.id)));
+  if (p === '/page' && m === 'GET') return json({ ...view(await row(env, co.id)), balance: await balanceOf(env, co.id) });
   if (m !== 'POST') fail(404, 'Không tìm thấy.');
 
   if (p === '/page/image') {
@@ -283,7 +299,7 @@ export async function companyPage(req, env, co, p, m, putImage) {
   }
   if (p === '/page/edit') {
     await rateLimit(req, 'ai-page', 20, 3600);
-    const note = str(b.note, 2000);
+    const note = str(b.note, 8000); // nhiều góp ý gửi 1 lần
     if (!note) fail(400, 'Hãy ghi điều muốn sửa hoặc thông tin muốn bổ sung.');
     noLinks({ 'Yêu cầu sửa': note });
     if (!parse((await row(env, co.id))?.draft)) fail(409, 'Chưa có trang để sửa. Hãy tạo trang trước.');

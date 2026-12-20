@@ -30,6 +30,7 @@ export const ROUTES = [
   [/^\/quang-cao-cong-ty-bao-ve$/, () => import('./pages/partners.js')],
   [/^\/dang-nhap$/, () => import('./pages/auth.js')],
   [/^\/ung-vien(?:\/([a-z-]+))?$/, () => import('./pages/candidate.js')],
+  [/^\/trang-quan-ly-tuyen-dung\/trang-cong-ty\/sua$/, () => import('./pages/ai-edit.js')],
   [/^\/trang-quan-ly-tuyen-dung(?:\/([a-z-]+))?$/, () => import('./pages/employer.js')],
   [/^\/chinh-sach(?:\/([a-z-]+))?$/, () => import('./pages/policy.js')],
 

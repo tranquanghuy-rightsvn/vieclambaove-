@@ -6,9 +6,12 @@ import { putImage } from './api.js';
 import { PLACES, adPrice, posName, AD_DAYS_MAX, DEP_MIN, DEP_MAX, BANKS, stripSize, ytId, ytThumb } from '../assets/js/ads-data.js';
 
 // Số dư = tiền đã xác nhận - tiền mua quảng cáo (trừ lượt bị từ chối / đã huỷ) - quảng cáo mua theo cách cũ (page_ad_orders)
+//        - phí sửa trang công ty bằng AI sau khi hết lượt miễn phí (page_edit_charges)
 const BALANCE = `(COALESCE((SELECT SUM(received) FROM deposits WHERE company_id = ?1 AND status = 'done'), 0)
   - COALESCE((SELECT SUM(amount) FROM ad_bookings WHERE company_id = ?1 AND status NOT IN ('rejected', 'cancelled')), 0)
-  - COALESCE((SELECT SUM(amount) FROM page_ad_orders WHERE company_id = ?1), 0))`;
+  - COALESCE((SELECT SUM(amount) FROM page_ad_orders WHERE company_id = ?1), 0)
+  - COALESCE((SELECT SUM(amount) FROM page_edit_charges WHERE company_id = ?1), 0))`;
+export const BALANCE_SQL = BALANCE;
 export const balanceOf = (env, id) => env.DB.prepare(`SELECT ${BALANCE} AS n`).bind(id).first('n');
 // Ô đang bị giữ: đang chạy hoặc đang chờ duyệt (t = tham số lúc này)
 const HOLD = (t) => `(status = 'pending' OR (status = 'live' AND ends_at > ${t}))`;
@@ -25,15 +28,16 @@ const activeSpots = async (env) => (await env.DB.prepare(`SELECT b.place, b.pos,
 const ownImage = (co, url) => url.startsWith(`/images/partners/${co.id}-`) && /^\/images\/partners\/[a-z0-9-]+\.(jpg|png|webp)$/.test(url);
 
 async function state(env, co) {
-  const [balance, spots, deps, books, orders, bank] = await Promise.all([
+  const [balance, spots, deps, books, orders, bank, edits] = await Promise.all([
     balanceOf(env, co.id), activeSpots(env),
     env.DB.prepare('SELECT id, code, amount, received, status, note, created_at, done_at, paid_at, payer FROM deposits WHERE company_id = ? ORDER BY id DESC LIMIT 100').bind(co.id).all(),
     env.DB.prepare('SELECT id, place, pos, days, price, amount, starts_at, ends_at, created_at, status, image, image_md, image_sm, title, link, note, reviewed_at FROM ad_bookings WHERE company_id = ? ORDER BY id DESC LIMIT 100').bind(co.id).all(),
     env.DB.prepare('SELECT slot, days, price, amount, created_at FROM page_ad_orders WHERE company_id = ? ORDER BY id DESC LIMIT 50').bind(co.id).all(),
-    getKv(env, 'bank', null)
+    getKv(env, 'bank', null),
+    env.DB.prepare('SELECT amount, note, created_at FROM page_edit_charges WHERE company_id = ? ORDER BY id DESC LIMIT 100').bind(co.id).all()
   ]);
   return json({
-    balance, bank, deposits: deps.results, bookings: books.results, orders: orders.results,
+    balance, bank, deposits: deps.results, bookings: books.results, orders: orders.results, pageEdits: edits.results,
     // Ô công ty khác đang chờ duyệt: chỉ biết là đã có người đặt
     spots: spots.filter((s) => !s.locked).map((s) => {
       const mine = s.company_id === co.id, show = mine || !s.pending;

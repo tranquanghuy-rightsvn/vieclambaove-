@@ -39,7 +39,8 @@ export function pageHtml(c, p, badge = '') {
   const ct = p.contact;
   const kind = !h.img && ['full', 'split', 'card'].includes(h.style) ? 'center' : h.style;
   const bg = h.img && kind !== 'split';
-  const hero = `<section class="lp-hero lp-h-${kind}${bg ? ' lp-has' : ''}">
+  // data-sec: mã khối để góp ý khi sửa trang bằng AI (hero, 1..n theo thứ tự sections, contact)
+  const hero = `<section class="lp-hero lp-h-${kind}${bg ? ' lp-has' : ''}" data-sec="hero">
     ${bg ? `<div class="lp-bg"><img src="${esc(h.img)}" alt=""></div>` : ''}
     <div class="lp-in"><div class="lp-htext">${logo(c)}${h.kicker ? `<p class="lp-kick">${esc(h.kicker)}</p>` : ''}
       <h1>${esc(c.name)}</h1>${h.headline ? `<p class="lp-sub">${esc(h.headline)}</p>` : ''}${h.sub ? `<p class="lp-sub2">${esc(h.sub)}</p>` : ''}${badge}
@@ -48,10 +49,10 @@ export function pageHtml(c, p, badge = '') {
   const body = p.sections.map((s, i) => {
     const dark = (s.type === 'stats' && s.style === 'band') || (s.type === 'cards' && s.style === 'dark') || s.type === 'quote';
     const img = s.type === 'quote' && s.style === 'photo' && s.img ? `<div class="lp-bg"><img src="${esc(s.img)}" alt="" loading="lazy"></div>` : '';
-    return `<section class="lp-sec lp-t-${s.type}${dark ? ' lp-dark' : i % 2 ? ' lp-tint' : ''}">${img}<div class="lp-in">${DRAW[s.type](s, c, p)}</div></section>`;
+    return `<section class="lp-sec lp-t-${s.type}${dark ? ' lp-dark' : i % 2 ? ' lp-tint' : ''}" data-sec="${i + 1}">${img}<div class="lp-in">${DRAW[s.type](s, c, p)}</div></section>`;
   }).join('');
   const li = [['phone', 'Điện thoại', ct.phone, ct.phone && telHref(ct.phone)], ['mail', 'Email', ct.email, ct.email && 'mailto:' + ct.email], ['map', 'Địa chỉ', ct.address]].filter((x) => x[2]);
-  const contact = li.length ? `<section class="lp-sec lp-contact"><div class="lp-in"><ul>${li.map(([i, k, v, href]) => `<li class="lp-rv"><span class="lp-icb">${ic(i)}</span><div><span>${k}</span>${href ? `<a href="${esc(href)}">${esc(v)}</a>` : `<b>${esc(v)}</b>`}</div></li>`).join('')}</ul></div></section>` : '';
+  const contact = li.length ? `<section class="lp-sec lp-contact" data-sec="contact"><div class="lp-in"><ul>${li.map(([i, k, v, href]) => `<li class="lp-rv"><span class="lp-icb">${ic(i)}</span><div><span>${k}</span>${href ? `<a href="${esc(href)}">${esc(v)}</a>` : `<b>${esc(v)}</b>`}</div></li>`).join('')}</ul></div></section>` : '';
   return `<div class="lp lp-f-${p.design.font} lp-r-${p.design.corner}" style="--c:${esc(p.design.color)};--a:${esc(p.design.accent)}">${hero}${body}${contact}</div>`;
 }
 

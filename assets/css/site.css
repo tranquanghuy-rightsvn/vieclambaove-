@@ -2373,3 +2373,36 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .sv-cap b { color: var(--ink); }
 .sv-pick em { display: block; font-style: normal; color: var(--bad, #b42318); font-size: 12px; margin-bottom: 4px; }
 .sv-pick .buy-noimg { color: var(--gold-ink); font-weight: 600; }
+
+/* Trang công ty bằng AI: khối dẫn sang trang sửa */
+.ap-go { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; }
+.ap-go h3 { margin: 0 0 4px; }
+.ap-go p { margin: 0 0 4px; }
+.ap-go .ap-notes { grid-column: 1 / -1; }
+@media (max-width: 640px) { .ap-go { grid-template-columns: 1fr; } }
+
+/* Trang sửa trang công ty bằng AI: bôi đen / chọn khối để góp ý, gửi 1 lần */
+.ae { padding-bottom: 90px; }
+.ae-top { display: flex; gap: 16px; align-items: flex-start; padding-top: 18px; padding-bottom: 14px; }
+.ae-top h1 { font-size: 22px; margin: 0 0 4px; }
+.ae-top p { margin: 0 0 4px; max-width: 900px; }
+.ae-back { transform: rotate(180deg); }
+.ae-page { border-top: 1px solid #e3e8ef; border-bottom: 1px solid #e3e8ef; }
+.ae-page [data-sec] { position: relative; }
+.ae-page ::selection { background: #fde68a; color: #111; }
+.ae-secbtn { position: absolute; top: 10px; right: 10px; z-index: 5; display: none; align-items: center; gap: 5px; padding: 6px 12px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; background: #111827; color: #fff; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.ae-page [data-sec]:hover > .ae-secbtn, .ae-secbtn:focus { display: inline-flex; }
+@media (hover: none) { .ae-secbtn { display: inline-flex; opacity: .85; } }
+.ae-page [data-sec]:hover { outline: 2px dashed rgba(224, 165, 38, .8); outline-offset: -2px; }
+.ae-page [data-sec].ae-has { outline: 3px solid #e0a526; outline-offset: -3px; }
+.ae-page [data-sec].ae-has::before { content: 'Góp ý ' attr(data-ae-n); position: absolute; top: 10px; left: 10px; z-index: 5; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e0a526; color: #111; }
+mark.ae-hl { background: #fde68a; color: #111; border-radius: 3px; padding: 0 1px; cursor: pointer; box-shadow: 0 0 0 2px #fde68a; }
+mark.ae-hl::after { content: attr(data-n); display: inline-block; margin-left: 3px; min-width: 16px; padding: 0 4px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; vertical-align: super; background: #b45309; color: #fff; }
+.ae-pin { position: absolute; z-index: 60; display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; background: #e0a526; color: #111; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.ae-quote { margin: 6px 0 10px; padding: 8px 12px; border-left: 3px solid #e0a526; background: #fffbeb; font-size: 14px; color: #374151; white-space: pre-wrap; }
+.ae-list { margin: 0 0 12px; padding-left: 22px; max-height: 50vh; overflow: auto; }
+.ae-list li { margin-bottom: 10px; }
+.ae-list li > div { display: inline; }
+.ae-list p { margin: 2px 0 0; }
+.ae-li-acts { display: flex; gap: 12px; margin-top: 2px; }
+.ae-pin[hidden] { display: none; }

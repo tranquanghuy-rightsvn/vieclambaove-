@@ -1,6 +1,9 @@
 // Khuôn trang công ty do AI dựng (dùng chung trình duyệt + máy chủ, không đụng window/document)
 export const TEXT_MAX = 8000;
 export const TEXT_MIN = 80;
+// Trang công ty bằng AI: số lượt sửa miễn phí, sau đó mỗi lần sửa trừ tiền vào số dư (đồng)
+export const EDIT_FREE = 3;
+export const EDIT_PRICE = 10000;
 export const IMG_MAX = 5;
 export const HEROES = ['full', 'split', 'center', 'card'];
 export const FONTS = ['sans', 'serif', 'bold'];
