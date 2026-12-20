@@ -84,8 +84,16 @@ export async function askJson(env, system, user) {
 /* ---------- Bài viết tự động (worker/auto-post.js) ---------- */
 // Trả về chữ (không ép JSON: bài dài, nhiều HTML). Bắt buộc có khoá Claude, không dùng AI cũ để tránh đăng bài kém.
 // web = true: cho Claude tra cứu web để kiểm chứng số liệu, luật, mức lương (tốn thêm phí tìm kiếm).
+// onUsage(chi phí): gọi sau mỗi lượt Claude trả lời (kể cả lượt bị từ chối / quá dài) để ghi số tiền đã tiêu.
+// Giá Claude Sonnet 5.5 (USD / 1 triệu token) và tra cứu web (USD / lần) - platform.claude.com/docs/en/about-claude/pricing
+const PRICE = { in: 2, out: 10, cacheWrite: 2.5, cacheRead: 0.1, search: 0.01 };
+export function usageCost(u = {}) {
+  const searches = u.server_tool_use?.web_search_requests || 0;
+  const cost = ((u.input_tokens || 0) * PRICE.in + (u.output_tokens || 0) * PRICE.out + (u.cache_creation_input_tokens || 0) * PRICE.cacheWrite + (u.cache_read_input_tokens || 0) * PRICE.cacheRead) / 1e6 + searches * PRICE.search;
+  return { cost, tokensIn: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), tokensOut: u.output_tokens || 0, searches };
+}
 const WEB_SEARCH = { type: 'web_search_20260318', name: 'web_search', max_uses: 6, user_location: { type: 'approximate', country: 'VN', timezone: 'Asia/Ho_Chi_Minh' } };
-export async function askClaudeText(env, system, user, { web = false } = {}) {
+export async function askClaudeText(env, system, user, { web = false, onUsage } = {}) {
   const key = await apiKey(env);
   if (!key) fail(503, 'Chưa nhập khoá Claude ở Danh mục & cấu hình → AI.');
   const messages = [{ role: 'user', content: String(user) }];
@@ -106,12 +114,13 @@ export async function askClaudeText(env, system, user, { web = false } = {}) {
     } catch (e) {
       console.error('Claude (bài viết)', e?.status, e?.message);
       // Tổ chức chưa bật tìm kiếm web: viết tiếp không tra cứu
-      if (web && e instanceof Anthropic.BadRequestError && /web.?search/i.test(e.message)) return askClaudeText(env, system, user, { web: false });
+      if (web && e instanceof Anthropic.BadRequestError && /web.?search/i.test(e.message)) return askClaudeText(env, system, user, { web: false, onUsage });
       if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) fail(503, 'Khoá Claude không hợp lệ hoặc đã hết hạn.');
       if (e instanceof Anthropic.RateLimitError) fail(503, 'Claude đang quá tải.');
       if (e instanceof Anthropic.BadRequestError && /credit|balance|billing/i.test(e.message)) fail(503, 'Tài khoản Claude đã hết tiền.');
       fail(503, 'Claude đang bận: ' + String(e?.message || '').slice(0, 160));
     }
+    if (onUsage) await onUsage(usageCost(msg.usage));
     if (msg.stop_reason !== 'pause_turn') break;
     messages.push({ role: 'assistant', content: msg.content });
   }
