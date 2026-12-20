@@ -1,6 +1,6 @@
 // Tài khoản công ty xem trang: các khối "Quảng cáo" hiện đủ ô, ô trống bấm để mua ngay tại chỗ.
 // Trang chủ, tin tức, video: 1 dải tuyển dụng ngang; trang con: các ô ở cột bên.
-// Trang chủ còn khung hình dọc bên "Việc làm theo khu vực"; trang Video có 6 ô video (link YouTube).
+// Trang chủ còn khung hình dọc bên "Việc làm theo khu vực"; trang Video có 3 ô video (link YouTube).
 // Bấm ô → chọn số ngày, tải hình, ướm thử ngay trên trang → thanh toán bằng số dư và gửi duyệt.
 // Quản trị duyệt thì quảng cáo chạy (tính ngày từ lúc duyệt); không duyệt thì hoàn tiền và công ty thấy lý do.
 // Người xem khác không tải file này. Top công ty mua ở trang quản lý tuyển dụng, không ở đây.
@@ -63,7 +63,7 @@ function boxDraw(a, el, place) {
   el.classList.add('ebox-buy');
   el.innerHTML = `${inner}<div class="ebox-st">${st}</div>`;
 }
-// Trang Video: 6 ô đầu danh sách, video thường xếp sau
+// Trang Video: 3 ô đầu danh sách, video thường xếp sau
 function videoDraw(a, el, place) {
   if (!el._org) el._org = $$('.vcard:not(.vcard-ad)', el).map((x) => x.outerHTML);
   el.innerHTML = Array.from({ length: PLACES[place].n }, (_, i) => cell(a, place, i + 1)).join('') + el._org.join('');
@@ -122,18 +122,19 @@ function buyBox(a, place, pos) {
   const imgHint = P.strip ? `Hình dải ngang ${STRIP.w}×${STRIP.h} (tỉ lệ 5:1), tối đa 2MB. Nên ghi rõ vị trí tuyển, lương, số điện thoại`
     : P.box ? `Hình dọc, đề xuất ${BOX.w}×${BOX.h} px, tối đa 2MB. Nên ghi rõ vị trí tuyển, lương, số điện thoại` : 'Hình quảng cáo (ảnh ngang, nên tỉ lệ 16:10, tối đa 2MB)';
   const noImg = (t) => `<p class="mute buy-noimg">${icon('file')}${t}</p>`;
-  // Dải tuyển dụng: xem trước đủ 3 cỡ màn hình
-  const preview = () => (P.strip
-    ? `<div class="sv-list">${STRIP_SIZES.map((z) => `<figure class="sv sv-${z.key}"><figcaption>${z.name}</figcaption>${f[z.key] ? `<img src="${esc(f[z.key])}" alt="">` : noImg('Chưa có hình')}</figure>`).join('')}</div>`
-    : P.video ? (ytId(f.link) ? vcard({ ...f, img: f.image }) : noImg('Dán link YouTube để xem trước'))
-    : !f.image ? noImg('Chọn hình để xem trước') : P.box ? boxShow({ ...f, img: f.image }) : sponCard2({ ...f, img: f.image, name: me().name }));
-  const upRow = (key, label) => `<label class="btn btn-quiet btn-s upload" style="position:relative;align-self:flex-start">${icon('file')}<span data-imgl="${key}">${f[key] ? 'Đổi hình' : 'Chọn hình'}</span><input type="file" data-img="${key}" accept="image/jpeg,image/png,image/webp" aria-label="${esc(label)}"></label>`;
+  // Quảng cáo hình: khung xem trước cũng là nút chọn hình (bấm vào khung để chọn / đổi hình)
+  const pickTip = (has) => `<span class="pick-tip"${has ? '' : ' hidden'}>${icon('file', 'ico-s')}Bấm để đổi hình</span>`;
+  const shown = (key) => (P.strip ? (f[key] ? `<img src="${esc(f[key])}" alt="">` : noImg('Bấm để chọn hình'))
+    : !f.image ? noImg('Bấm để chọn hình') : P.box ? boxShow({ ...f, img: f.image }) : sponCard2({ ...f, img: f.image, name: me().name }));
+  const fileIn = (key, label) => `<input class="pick-in" type="file" data-img="${key}" accept="image/jpeg,image/png,image/webp" aria-label="${esc(label)}">`;
+  const pickHtml = P.strip
+    ? `<div class="field"><span>Hình dải tuyển dụng: cần đủ 3 phiên bản, trang tự hiện hình hợp với màn hình người xem. Bấm vào từng khung để chọn hình. Nên lưu dạng <b>.webp</b> cho nhẹ, ghi rõ vị trí tuyển, lương, số điện thoại.</span>
+        <div class="sv-list">${STRIP_SIZES.map((z) => `<label class="sv sv-${z.key} sv-pick"><span class="sv-cap"><b>${z.name}</b> ${z.w}×${z.h} px (tỉ lệ ${z.ratio}), tối đa ${z.kb}KB</span><em data-imgw="${z.key}" hidden></em>
+          <span class="pick-frame" data-prev="${z.key}">${shown(z.key)}</span>${pickTip(!!f[z.key])}${fileIn(z.key, 'Hình ' + z.name)}</label>`).join('')}</div></div>`
+    : `<div class="field"><span>${imgHint}</span><label class="buy-pick ${P.box ? 'buy-prev-box' : 'spon buy-prev'}"><span class="pick-frame" data-prev="image">${shown('image')}</span>${pickTip(!!f.image)}${fileIn('image', 'Hình quảng cáo')}</label></div>`;
   const upHtml = P.video
     ? `<label class="field"><span>Link video YouTube</span><input class="input" id="buyYt" type="url" maxlength="300" value="${esc(f.link)}" placeholder="https://www.youtube.com/watch?v=..."></label>`
-    : P.strip
-    ? `<div class="field"><span>Hình dải tuyển dụng: cần đủ 3 phiên bản, trang tự hiện hình hợp với màn hình người xem. Nên lưu dạng <b>.webp</b> cho nhẹ. Nên ghi rõ vị trí tuyển, lương, số điện thoại.</span>
-        <ul class="sv-up">${STRIP_SIZES.map((z) => `<li><span><b>${z.name}</b><small>Đề xuất ${z.w}×${z.h} px (tỉ lệ ${z.ratio}), tối đa ${z.kb}KB</small><em data-imgw="${z.key}" hidden></em></span>${f[z.key] ? `<i class="sv-ok">${icon('check', 'ico-s')}</i>` : ''}${upRow(z.key, 'Hình ' + z.name)}</li>`).join('')}</ul></div>`
-    : `<div class="field"><span>${imgHint}</span>${upRow('image', 'Hình quảng cáo')}</div>`;
+    : pickHtml;
   const box = modal(`<h2>${renew ? 'Gia hạn' : 'Mua'} ${esc(posName(place, pos))}</h2>
     <p class="mute">${esc(P.where)}. Giá <b>${vnd(price)}</b> một ngày. ${renew ? `Cộng thêm ngày vào hạn hiện tại (${day(own.endsAt)}), giữ nguyên hình.` : 'Trả bằng số dư. Quảng cáo chạy sau khi quản trị duyệt, số ngày tính từ lúc duyệt. Không duyệt sẽ hoàn tiền và báo lý do.'}</p>
     ${renew ? '' : `<div class="buy-form">
@@ -143,7 +144,7 @@ function buyBox(a, place, pos) {
         ${P.video ? '' : `<label class="field"><span>Bấm vào mở</span><select class="input" id="buySel">${opts.map(([v, t]) => `<option value="${esc(v)}"${v === (f.link || home) ? ' selected' : ''}>${esc(t)}</option>`).join('')}<option value="khac"${other ? ' selected' : ''}>Website khác</option></select></label>
         <label class="field" id="buyLinkF"${other ? '' : ' style="display:none"'}><span>Link website</span><input class="input" id="buyLink" type="url" maxlength="300" value="${other ? esc(f.link) : ''}" placeholder="https://"></label>`}
       </div>
-      <div><p class="buy-prev-h">Xem trước</p><div class="${P.strip ? 'buy-prev-strip' : P.video ? 'buy-prev-v' : P.box ? 'buy-prev-box' : 'spon buy-prev'}" id="buyPrev"></div></div>
+      ${P.video ? '<div><p class="buy-prev-h">Xem trước</p><div class="buy-prev-v" id="buyPrev"></div></div>' : ''}
     </div>`}
     <label class="field"><span>Số ngày (1 đến ${AD_DAYS_MAX})</span><input class="input" id="buyDays" type="number" min="1" max="${AD_DAYS_MAX}" value="${f.days}"></label>
     <div class="ad-dayq">${[1, 7, 15, 30].map((n) => `<button type="button" class="btn btn-quiet btn-s" data-days="${n}">${n} ngày</button>`).join('')}</div>
@@ -172,7 +173,9 @@ function buyBox(a, place, pos) {
     $('#buyOk', box).disabled = !ok || sum > a.balance || (!renew && !imgs);
     if (!renew) {
       $('#buyTry', box).disabled = !ok || !imgs;
-      $('#buyPrev', box).innerHTML = preview();
+      if (P.video) $('#buyPrev', box).innerHTML = ytId(f.link) ? vcard({ ...f, img: f.image }) : noImg('Dán link YouTube để xem trước');
+      // Thẻ quảng cáo có dòng tiêu đề: vẽ lại khi gõ tiêu đề / đổi link
+      else if (!P.strip) $('[data-prev="image"]', box).innerHTML = shown('image');
     }
   };
   $$('input, select', box).forEach((i) => i.type !== 'file' && i.addEventListener('input', draw2));
@@ -181,7 +184,7 @@ function buyBox(a, place, pos) {
   // Tải hình; dải tuyển dụng báo nếu tỉ lệ hình lệch nhiều so với cỡ yêu cầu (vẫn cho dùng)
   const ratioOf = (file) => new Promise((ok) => { const i = new Image(); i.onload = () => { ok(i.naturalWidth / i.naturalHeight); URL.revokeObjectURL(i.src); }; i.onerror = () => ok(0); i.src = URL.createObjectURL(file); });
   $$('[data-img]', box).forEach((inp) => inp.addEventListener('change', async (e) => {
-    const file = e.target.files[0], key = inp.dataset.img, lab = $(`[data-imgl="${key}"]`, box);
+    const file = e.target.files[0], key = inp.dataset.img, frame = $(`[data-prev="${key}"]`, box), tip = inp.closest('label').querySelector('.pick-tip');
     if (!file) return;
     const z = stripSize(key), warn = P.strip && $(`[data-imgw="${key}"]`, box);
     if (warn) { const r = await ratioOf(file), want = z.w / z.h; warn.hidden = !r || Math.abs(r - want) / want < 0.12; warn.textContent = `Hình đang tỉ lệ ${r.toFixed(1)}:1, nên dùng ${z.ratio} kẻo bị cắt mất chữ`; }
@@ -190,13 +193,13 @@ function buyBox(a, place, pos) {
       if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { toast('Chỉ nhận ảnh WEBP, JPG hoặc PNG.', 'alert'); e.target.value = ''; return; }
       if (file.size > z.kb * 1024) { toast(`Hình ${z.name} quá lớn (${Math.ceil(file.size / 1024)}KB), tối đa ${z.kb}KB. Hãy lưu lại dạng .webp hoặc giảm chất lượng.`, 'alert'); e.target.value = ''; return; }
     }
-    lab.textContent = 'Đang tải…';
+    frame.innerHTML = noImg('Đang tải hình…');
     try {
       const up = () => { const fd = new FormData(); fd.append('file', file, file.name); return api('/employer/ads/image?v=' + key, { method: 'POST', body: fd }); };
-      f[key] = (await (P.strip ? up() : uploadImage('/employer/ads/image', file))).url; lab.textContent = 'Đổi hình';
-      if (P.strip && !inp.closest('li').querySelector('.sv-ok')) inp.closest('label').insertAdjacentHTML('beforebegin', `<i class="sv-ok">${icon('check', 'ico-s')}</i>`);
+      f[key] = (await (P.strip ? up() : uploadImage('/employer/ads/image', file))).url;
+      frame.innerHTML = shown(key); tip.hidden = false;
       draw2();
-    } catch (err) { lab.textContent = f[key] ? 'Đổi hình' : 'Chọn hình'; toast(err.message, 'alert'); }
+    } catch (err) { frame.innerHTML = shown(key); toast(err.message, 'alert'); }
     e.target.value = '';
   }));
   draw2();

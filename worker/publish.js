@@ -56,7 +56,7 @@ const vnDate = (ms) => new Date(ms + 7 * 3600e3).toISOString().slice(0, 10).spli
 export const readMinutes = (html) => Math.max(1, Math.round(String(html || '').replace(/<(svg|style|script)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 200));
 export const publicPost = (p) => ({
   id: p.slug, img: p.cover || '/assets/img/photos/doi-bao-ve.jpg', cat: p.cat, title: p.title, excerpt: p.excerpt,
-  read: readMinutes(p.content), views: p.views || 0, date: vnDate(p.published_at), updatedAt: p.updated_at
+  read: readMinutes(p.content), date: vnDate(p.published_at), updatedAt: p.updated_at
 });
 export const POSTS_SQL = 'SELECT * FROM posts WHERE published = 1 ORDER BY published_at DESC, id DESC';
 
@@ -98,7 +98,7 @@ export async function markDirty(env) {
 /* ---------- /data/site.js trực tiếp từ D1 ---------- */
 // Tăng số này mỗi khi đổi khuôn dữ liệu công khai (thêm/bớt trường, thêm mục như posts):
 // bản đã lưu từ code cũ sẽ tự dựng lại ngay lần đọc đầu tiên sau khi deploy.
-const LIVE_VERSION = 9;
+const LIVE_VERSION = 10;
 export async function buildLive(env) {
   const data = await buildData(env);
   const body = `/* Dữ liệu trực tiếp lúc ${new Date().toISOString()} - không sửa tay */

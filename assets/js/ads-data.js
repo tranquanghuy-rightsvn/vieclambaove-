@@ -19,7 +19,7 @@ export const PLACES = {
   'tin-tuc': { name: 'Dải tuyển dụng trang Tin tức', short: 'Tin tức', n: 1, strip: true, page: '/tin-tuc', price: 50000, where: 'Dải ngang trên đầu danh sách bài viết' },
   video: { name: 'Dải tuyển dụng trang Video', short: 'Video', n: 1, strip: true, page: '/video', price: 50000, where: 'Dải ngang trên đầu danh sách video' },
   // Ô video: công ty gửi link YouTube, video đứng ở ô đã mua trong danh sách trang Video
-  'video-o': { name: 'Ô video trang Video', short: 'Ô video', n: 6, video: true, page: '/video', price: 20000, where: '6 ô video đầu danh sách trang Video' },
+  'video-o': { name: 'Ô video trang Video', short: 'Ô video', n: 3, video: true, page: '/video', price: 20000, where: '3 ô video đầu danh sách trang Video' },
   'trang-con': { name: 'Quảng cáo trang con', short: 'Trang con', n: 6, page: '/viec-lam-bao-ve', price: 20000, where: 'Cột bên trang danh sách việc làm, chi tiết tin, trang chủ đề' }
 };
 // Mã video YouTube từ link (youtube.com/watch?v=, youtu.be/, /shorts/, /embed/)

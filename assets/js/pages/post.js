@@ -1,6 +1,6 @@
 import { sponHtml } from '../partners.js';
 import { postCat } from '../structure.js';
-import { V, esc, icon, url, pay, num, crumbs, activeJobs, province, company, jobThumb, ago, SITE } from '../core.js';
+import { V, esc, icon, url, pay, crumbs, activeJobs, province, company, jobThumb, ago, SITE } from '../core.js';
 
 // Nội dung bài: file HTML riêng assets/content/tin-tuc/<slug>.html (khi dựng trang tĩnh thì đọc file, khi chuyển trang thì tải về)
 const cache = {};
@@ -25,7 +25,7 @@ export default async function ({ params: [id] }) {
       ${crumbs([['Trang chủ', '/'], ['Tin tức', '/tin-tuc'], [postCat(p.cat)?.name || p.cat, postCat(p.cat) ? '/tin-tuc/' + postCat(p.cat).slug : null]])}
       <span class="cat">${esc(p.cat)}</span>
       <h1 class="d-title post-title">${esc(p.title)}</h1>
-      <div class="byline"><span>Ban biên tập Việc Làm Bảo Vệ</span><span>${p.date}</span><span>${p.read} phút đọc</span>${p.views ? `<span>${num(p.views)} lượt đọc</span>` : ''}</div>
+      <div class="byline"><span>Ban biên tập Việc Làm Bảo Vệ</span><span>${p.date}</span><span>${p.read} phút đọc</span></div>
       <figure class="post-hero"><img src="${p.img}" alt="${esc(p.title)}" width="800" height="500"></figure>
       <link rel="stylesheet" href="/assets/css/article.css">
       <div class="prose post-detail-body">${(await loadBody(p.id)) || generic(p)}</div>
