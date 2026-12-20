@@ -25,7 +25,8 @@ function history(a) {
   const rows = [
     ...a.deposits.map((d) => ({ t: d.created_at, what: `Nạp tiền, mã ${esc(d.code)}`, amt: d.status === 'done' ? d.received : d.amount, plus: true, st: d.status === 'pending' && !d.paid_at ? 'unpaid' : d.status, note: d.note })),
     ...a.bookings.map((b) => ({ t: b.created_at || b.starts_at, what: `${PLACES[b.place]?.name || 'Quảng cáo'}: ${posName(b.place, b.pos)}, ${b.days} ngày${b.amount ? '' : ' (chuyển từ quảng cáo cũ)'}`, amt: b.amount, ad: b })),
-    ...(a.orders || []).map((o) => ({ t: o.created_at, what: `${PLACES[o.slot]?.name || 'Quảng cáo trên trang'}, ${o.days} ngày`, amt: o.amount }))
+    ...(a.orders || []).map((o) => ({ t: o.created_at, what: `${PLACES[o.slot]?.name || 'Quảng cáo trên trang'}, ${o.days} ngày`, amt: o.amount })),
+    ...(a.pageEdits || []).map((e) => ({ t: e.created_at, what: `Sửa trang công ty bằng AI${e.note ? `: <small class="mute">${esc(e.note)}</small>` : ''}`, amt: e.amount }))
   ].sort((x, y) => y.t - x.t);
   if (!rows.length) return '';
   return `<section class="panel"><div class="panel-h"><h2>Lịch sử giao dịch</h2></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ngày</th><th>Nội dung</th><th class="num">Số tiền</th><th>Trạng thái</th></tr></thead><tbody>${rows.map((r) => `<tr>
