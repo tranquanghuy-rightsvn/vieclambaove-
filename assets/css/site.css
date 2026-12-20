@@ -2332,3 +2332,29 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 /* Bài viết dưới video */
 .vtext { margin-top: 22px; padding-top: 18px; box-shadow: 0 -1px 0 #e3e8ef; }
 .vtext-k { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--gold-ink); text-transform: uppercase; letter-spacing: .04em; }
+
+/* Khung quảng cáo trang chủ (bên phải "Việc làm theo khu vực"): 1 hình dọc */
+.empband.eb-ad { display: flex; flex-direction: column; align-items: stretch; padding: 0; background: var(--paper-2, #eef1f6); }
+.empband.eb-ad::after { display: none; }
+.empband.eb-ad > * { margin-inline: 0; }
+.ebox-a { position: relative; display: block; flex: 1; min-height: 360px; }
+.ebox-a img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.eb-k { position: absolute; top: 8px; right: 8px; font-style: normal; font-size: 11px; color: #fff; background: rgba(15, 23, 42, .55); padding: 2px 8px; border-radius: 999px; }
+@media (max-width: 960px) { .ebox-a { min-height: 0; } .ebox-a img { position: static; height: auto; aspect-ratio: 760 / 900; max-height: 560px; } }
+.ebox-st { margin: 0 !important; padding: 10px 14px; font-size: 13px; background: rgba(255, 255, 255, .96); color: var(--ink); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.empband:not(.eb-ad) .ebox-st { margin: 0 20px 20px !important; border-radius: 8px; }
+.ebox-st .linkbtn { font-size: 13px; }
+.ebox-free { display: inline-flex; align-items: center; gap: 6px; width: 100%; justify-content: center; padding: 8px 10px; border-radius: 8px; outline: 2px dashed var(--gold); outline-offset: -2px; background: var(--gold-wash); font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; }
+.ebox-free:hover { background: #f6e6bd; outline-style: solid; }
+.buy-prev-box .ebox-a { min-height: 0; max-width: 300px; }
+.buy-prev-box .ebox-a img { position: static; height: auto; aspect-ratio: 760 / 900; }
+
+/* Ô video công ty mua (trang Video) */
+.vad-k { position: absolute; top: 8px; right: 8px; font-style: normal; font-size: 11px; color: #fff; background: rgba(15, 23, 42, .6); padding: 2px 8px; border-radius: 999px; }
+.vgrid .pick-cell.vbuy-free { min-height: 220px; border-radius: var(--r-card, 12px); }
+.buy-cell .vcard { flex: 1; }
+.buy-other .vcard { opacity: .75; }
+.buy-mine .vcard { outline: 2px solid var(--ok); outline-offset: -2px; }
+.buy-wait .vcard { outline: 2px dashed var(--navy-2); outline-offset: -2px; }
+.buy-try .vcard { outline: 3px solid var(--gold); outline-offset: -3px; }
+.buy-prev-v { max-width: 320px; }

@@ -1,4 +1,4 @@
-import { sponHtml } from '../partners.js';
+import { sponHtml, withVideoAds } from '../partners.js';
 import { VIDEO_CATS, videoCatBySlug } from '../structure.js';
 import { V, esc, icon, crumbs, url, pay, activeJobs, company, province, jobThumb, SITE } from '../core.js';
 
@@ -40,7 +40,7 @@ export default function ({ params: [slug] }) {
         <h1 class="page-h">${cat ? esc(cat.name) : 'Video nghề bảo vệ'}</h1>
         <nav class="ttabs" aria-label="Chuyên mục video"><a href="/video" class="${!cat ? 'on' : ''}">Tất cả</a>${VIDEO_CATS.map((c) => `<a href="/video/${c.slug}" class="${c === cat ? 'on' : ''}">${esc(c.name)}</a>`).join('')}</nav>
         ${sponHtml('video')}
-        ${list.length ? `<div class="vgrid">${list.map(card).join('')}</div>` : `<div class="empty"><h3>${cat ? 'Chuyên mục đang cập nhật' : 'Chưa có video'}</h3><p>Video mới sẽ được cập nhật sớm.${cat ? ' Xem <a href="/video">tất cả video</a>.' : ''}</p></div>`}
+        ${cat ? (list.length ? `<div class="vgrid">${list.map(card).join('')}</div>` : '') : `<div class="vgrid" data-ad-place="video-o">${withVideoAds(list.map(card)).join('')}</div>`}${list.length ? '' : `<div class="empty"><h3>${cat ? 'Chuyên mục đang cập nhật' : 'Chưa có video'}</h3><p>Video mới sẽ được cập nhật sớm.${cat ? ' Xem <a href="/video">tất cả video</a>.' : ''}</p></div>`}
       </div>`
     };
   }

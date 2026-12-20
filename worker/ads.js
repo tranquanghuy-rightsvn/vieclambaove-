@@ -3,7 +3,7 @@
 import { fail, json, now, DAY, body, str, rateLimit } from './lib.js';
 import { markDirty, getKv, setKv } from './publish.js';
 import { putImage } from './api.js';
-import { PLACES, adPrice, posName, AD_DAYS_MAX, DEP_MIN, DEP_MAX, BANKS, stripSize } from '../assets/js/ads-data.js';
+import { PLACES, adPrice, posName, AD_DAYS_MAX, DEP_MIN, DEP_MAX, BANKS, stripSize, ytId, ytThumb } from '../assets/js/ads-data.js';
 
 // Số dư = tiền đã xác nhận - tiền mua quảng cáo (trừ lượt bị từ chối / đã huỷ) - quảng cáo mua theo cách cũ (page_ad_orders)
 const BALANCE = `(COALESCE((SELECT SUM(received) FROM deposits WHERE company_id = ?1 AND status = 'done'), 0)
@@ -101,15 +101,22 @@ export async function employerAds(req, env, co, p, m) {
       else {
         const link = str(b.link, 300);
         c = { image: str(b.image, 200), image_md: '', image_sm: '', title: str(b.title, 120), link };
-        if (!ownImage(co, c.image)) fail(400, 'Tải hình quảng cáo trước khi mua.');
+        // Ô video: link YouTube + tiêu đề, hình lấy từ YouTube
+        if (PLACES[place].video) {
+          const id = ytId(link);
+          if (!id) fail(400, 'Nhập link video YouTube (youtube.com/watch?v=... hoặc youtu.be/...).');
+          if (!c.title) fail(400, 'Nhập tiêu đề video.');
+          c.link = 'https://www.youtube.com/watch?v=' + id; c.image = ytThumb(id);
+        } else if (!ownImage(co, c.image)) fail(400, 'Tải hình quảng cáo trước khi mua.');
         // Dải tuyển dụng: đủ 3 phiên bản hình (máy tính, máy tính bảng, điện thoại)
         if (PLACES[place].strip) {
           c.image_md = str(b.image_md, 200); c.image_sm = str(b.image_sm, 200);
           if (!ownImage(co, c.image_md) || !ownImage(co, c.image_sm)) fail(400, 'Tải đủ 3 hình: máy tính, máy tính bảng và điện thoại.');
         }
-        // Link: tin tuyển dụng của chính công ty, trang công ty, hoặc website (https://)
-        const jm = link.match(/^\/tin\/[a-z0-9-]+-(\d+)$/);
-        if (jm) { if (!(await env.DB.prepare('SELECT 1 AS x FROM jobs WHERE id = ? AND company_id = ?').bind(Number(jm[1]), co.id).first('x'))) fail(400, 'Tin tuyển dụng không thuộc công ty của bạn.'); }
+        // Link (trừ ô video): tin tuyển dụng của chính công ty, trang công ty, hoặc website (https://)
+        const jm = !PLACES[place].video && link.match(/^\/tin\/[a-z0-9-]+-(\d+)$/);
+        if (PLACES[place].video) { /* đã kiểm tra link YouTube ở trên */ }
+        else if (jm) { if (!(await env.DB.prepare('SELECT 1 AS x FROM jobs WHERE id = ? AND company_id = ?').bind(Number(jm[1]), co.id).first('x'))) fail(400, 'Tin tuyển dụng không thuộc công ty của bạn.'); }
         else if (link && link !== '/cong-ty/' + co.id && !/^https?:\/\/[^\s<>"]+\.[^\s<>"]+$/i.test(link)) fail(400, 'Link website không hợp lệ (bắt đầu bằng https://).');
         status = 'pending';
       }

@@ -79,7 +79,7 @@ export function payMount(root, a, reload) {
   $$('[data-cancel]', root).forEach((b) => b.addEventListener('click', () => post(b, `/employer/ads/deposit/${b.dataset.cancel}/cancel`, {}, 'Đã huỷ lệnh nạp.', reload)));
 }
 
-/* ================= Top công ty tiêu biểu (24 vị trí ở trang chủ) ================= */
+/* ================= Top công ty tiêu biểu (36 vị trí ở trang chủ) ================= */
 // Quảng cáo trên các trang khác mua ngay trên trang khi đăng nhập tài khoản công ty (assets/js/ad-buy.js)
 const TOP = PLACES.top;
 const short = (ms) => new Date(ms).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });

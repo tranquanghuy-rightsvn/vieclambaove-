@@ -63,7 +63,9 @@ export default function ({ params: [ps, ds], query }) {
   // Tiêu đề SEO theo bộ lọc
   const place = d ? `${d}, ${p.name}` : p ? p.name : 'toàn quốc';
   const what = (s.mt.length === 1 ? ' ' + (target(s.mt[0])?.name || '').toLowerCase() : '') + (s.ca.length === 1 ? ', ' + shift(s.ca[0]).name.toLowerCase() : '');
-  const h1 = s.gap ? `Việc bảo vệ tuyển gấp${what} tại ${place}` : `Việc làm bảo vệ${what} tại ${place}`;
+  // "trên toàn quốc", "tại Hà Nội"
+  const at = (p ? 'tại ' : 'trên ') + place;
+  const h1 = s.gap ? `Việc bảo vệ tuyển gấp${what} ${at}` : `Việc làm bảo vệ${what} ${at}`;
   const base = d ? res : filterJobs(all, { ...s, quan: '' });
 
 
@@ -182,7 +184,7 @@ export default function ({ params: [ps, ds], query }) {
   return {
     nav: s.gap ? 'urgent' : 'jobs',
     title: h1 + (page > 1 ? ` - Trang ${page}` : ''),
-    desc: `${res.length} tin tuyển bảo vệ tại ${place}. Lương, ca làm, chỗ ở ghi rõ; công ty đã xác thực giấy phép. Ứng tuyển miễn phí.`,
+    desc: `${res.length} tin tuyển bảo vệ ${at}. Lương, ca làm, chỗ ở ghi rõ; công ty đã xác thực giấy phép. Ứng tuyển miễn phí.`,
     canonical: filtered ? url.area(s.tinh, s.quan) : undefined,
     noindex: !!s.q,
     html, mount,
