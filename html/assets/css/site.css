@@ -2358,3 +2358,18 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .buy-wait .vcard { outline: 2px dashed var(--navy-2); outline-offset: -2px; }
 .buy-try .vcard { outline: 3px solid var(--gold); outline-offset: -3px; }
 .buy-prev-v { max-width: 320px; }
+
+/* Mua quảng cáo hình: khung xem trước cũng là nút chọn hình */
+.buy-pick, .sv-pick { position: relative; display: block; cursor: pointer; border-radius: 10px; outline: 2px dashed var(--gold); outline-offset: 2px; transition: outline-color .15s, background .15s; }
+.buy-pick:hover, .sv-pick:hover, .buy-pick:focus-within, .sv-pick:focus-within { outline-style: solid; background: var(--gold-wash); }
+.pick-frame { display: block; pointer-events: none; }
+.pick-frame a { pointer-events: none; }
+.pick-in { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.pick-tip { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(15, 23, 42, .7); pointer-events: none; }
+.buy-pick .buy-noimg { min-height: 140px; border-radius: 10px; background: var(--paper); color: var(--gold-ink); font-weight: 600; }
+.buy-pick.buy-prev-box { max-width: 300px; }
+.sv-pick { padding: 6px; }
+.sv-cap { display: block; font-size: 12px; color: var(--mute); margin-bottom: 4px; }
+.sv-cap b { color: var(--ink); }
+.sv-pick em { display: block; font-style: normal; color: var(--bad, #b42318); font-size: 12px; margin-bottom: 4px; }
+.sv-pick .buy-noimg { color: var(--gold-ink); font-weight: 600; }

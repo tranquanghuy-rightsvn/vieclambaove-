@@ -1,5 +1,5 @@
 import { sponHtml } from '../partners.js';
-import { V, $, $$, esc, icon, url, num, crumbs } from '../core.js';
+import { V, $, $$, esc, icon, url, crumbs } from '../core.js';
 import { POST_CATS, postCat } from '../structure.js';
 
 // /tin-tuc: tất cả bài; /tin-tuc/<chuyên mục>: bài trong chuyên mục (sơ đồ website mục 3)
@@ -27,7 +27,7 @@ export default function ({ params: [catSlug], query }) {
         <span class="cat">${esc(postCat(lead.cat)?.name || lead.cat)}</span>
         <h2><a href="${url.post(lead)}">${esc(lead.title)}</a></h2>
         <p>${esc(lead.excerpt)}</p>
-        <span class="meta">${lead.date} · ${lead.read} phút đọc${lead.views ? ` · ${num(lead.views)} lượt đọc` : ''}</span>
+        <span class="meta">${lead.date} · ${lead.read} phút đọc</span>
       </div>
     </article>` : ''}
     ${rest.length ? `<div class="bgrid">${rest.map((p) => `<article class="bcard">
