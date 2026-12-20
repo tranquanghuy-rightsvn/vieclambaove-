@@ -5,7 +5,7 @@
 // Chạy nền bằng Cloudflare Workflows: mỗi bước tự thử lại khi lỗi, không bị giới hạn thời gian như 1 lượt gọi API
 // (GAS chỉ chờ được khoảng 1 phút, còn AI viết 1 bài mất vài phút).
 // Chủ đề đã viết (hoặc trùng tiêu đề bài đã có) thì không viết lại.
-// Video (kind = 'video', chạy riêng 1 video/ngày): Claude tra YouTube → hệ thống kiểm tra video có thật, nhúng được →
+// Video (kind = 'video', lịch riêng 3h sáng, mặc định 3 ngày 1 video): Claude tra YouTube → hệ thống kiểm tra video có thật, nhúng được →
 // Claude chọn video sát chủ đề → viết mô tả + nội dung dưới video (văn bản thường, không smart content) → đăng vào bảng videos.
 import { WorkflowEntrypoint } from 'cloudflare:workers';
 import { NonRetryableError } from 'cloudflare:workflows';
@@ -22,7 +22,10 @@ const STUCK = 45 * 60 * 1000; // chủ đề "đang viết" quá 45 phút coi nh
 const norm = (t) => slugify(t);
 const vnDay = (t = now()) => new Date(t + 7 * 3600e3).toISOString().slice(0, 10);
 
-export const autoCfg = async (env) => ({ write: '', smart: '', video: '', web: true, enabled: true, videoEnabled: true, ...(await getKv(env, CFG_KEY, {})) });
+export const autoCfg = async (env) => ({ write: '', smart: '', video: '', web: true, enabled: true, videoEnabled: true, videoEvery: 3, ...(await getKv(env, CFG_KEY, {})) });
+// Số ngày giữa 2 lần làm video theo lịch (1 đến 30)
+const every = (n) => Math.min(30, Math.max(1, Math.round(Number(n) || 3)));
+const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const on = (cfg, kind) => (kind === 'video' ? cfg.videoEnabled : cfg.enabled);
 
 // Ảnh đại diện theo chuyên mục (ảnh có sẵn của website; quản trị đổi được trong mục Tin tức)
@@ -242,7 +245,8 @@ async function startOne(env, kind, id, t) {
   }
 }
 
-// Theo lịch (GAS 2h sáng): mỗi ngày 1 bài viết + 1 video, mỗi loại 1 lượt/ngày.
+// Theo lịch: GAS 2h sáng gọi kind = 'post' (mỗi ngày 1 bài), 3h sáng gọi kind = 'video' (cách videoEvery ngày 1 video).
+// Không ghi kind: chạy cả 2 loại.
 // Bấm "Viết ngay" trong trang quản trị (manual): 1 chủ đề (theo id hoặc cũ nhất của loại đó), không tính lượt ngày.
 async function start(env, b) {
   const cfg = await autoCfg(env), t = now();
@@ -253,9 +257,11 @@ async function start(env, b) {
     return json({ ok: true, ...r });
   }
   const res = {};
-  for (const kind of KINDS) {
+  for (const kind of KINDS.includes(b.kind) ? [b.kind] : KINDS) {
     if (!on(cfg, kind)) { res[kind] = { skipped: 'Đang tắt.' }; continue; }
-    if ((await getKv(env, DAY_KEY[kind], '')) === vnDay(t)) { res[kind] = { skipped: 'Hôm nay đã chạy.' }; continue; }
+    const last = await getKv(env, DAY_KEY[kind], '');
+    if (last === vnDay(t)) { res[kind] = { skipped: 'Hôm nay đã chạy.' }; continue; }
+    if (kind === 'video' && last && daysBetween(last, vnDay(t)) < every(cfg.videoEvery)) { res[kind] = { skipped: `Chưa đủ ${every(cfg.videoEvery)} ngày từ lần làm video trước (${last}).` }; continue; }
     await setKv(env, DAY_KEY[kind], vnDay(t));
     res[kind] = await startOne(env, kind, 0, t);
   }
@@ -310,7 +316,7 @@ export async function autoPostAdmin(req, env, p, m) {
     const cfg = await autoCfg(env);
     const txt = (k, max) => (b[k] != null ? String(b[k]).slice(0, max).trim() : cfg[k]);
     const flag = (k) => (b[k] != null ? !!b[k] : cfg[k]);
-    const next = { write: txt('write', 30000), smart: txt('smart', 60000), video: txt('video', 20000), web: flag('web'), enabled: flag('enabled'), videoEnabled: flag('videoEnabled') };
+    const next = { write: txt('write', 30000), smart: txt('smart', 60000), video: txt('video', 20000), web: flag('web'), enabled: flag('enabled'), videoEnabled: flag('videoEnabled'), videoEvery: every(b.videoEvery ?? cfg.videoEvery) };
     // Hướng dẫn giống hệt bản mặc định thì lưu trống (sau này bản mặc định được cập nhật vẫn theo)
     if (next.write === WRITE_PROMPT.trim()) next.write = '';
     if (next.smart === SMART_PROMPT.trim()) next.smart = '';
