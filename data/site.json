@@ -6280,6 +6280,35 @@
    "updatedAt": 1795820553054
   },
   {
+   "id": 95,
+   "title": "Cần gấp 05 nhân viên bảo vệ nhà máy làm việc tại khu công nghệ cao Tp.HCM (Quận 9 cũ)",
+   "company": "dat-viet",
+   "province": "tp-hcm",
+   "district": "Thủ Đức",
+   "address": "Khu công nghệ cao Tp.HCM (Quận 9 cũ)",
+   "target": "kcn",
+   "shift": "12h",
+   "qty": 2,
+   "salaryMin": 7,
+   "salaryMax": 10,
+   "housing": false,
+   "meals": false,
+   "urgent": true,
+   "tier": "normal",
+   "age": "",
+   "height": "",
+   "desc": "Nhiệm vụ kiểm soát an ninh cổng chính và tuần tra xung quanh nhà máy",
+   "phone": "0908899278",
+   "views": 33,
+   "calls": 1,
+   "images": [
+    "/images/jobs/95-f93f912f.jpg"
+   ],
+   "postedAt": 1795751018431,
+   "expiresAt": 1798446192925,
+   "updatedAt": 1797841392925
+  },
+  {
    "id": 115,
    "title": "Nhân viên bảo vệ",
    "company": "que-huong-liberty",
