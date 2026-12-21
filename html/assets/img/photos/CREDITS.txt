@@ -15,3 +15,5 @@ an-phat.png    anquocsecurity.com
 phuong-nam.png baovephuongnam.com
 thang-long.webp baovethanglong.vn
 hai-au.png     soscorp.vn
+
+Ảnh đại diện bài viết html/images/posts/*-pxMÃ.jpg: Pexels (Pexels License), trang ảnh https://www.pexels.com/photo/MÃ/
