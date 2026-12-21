@@ -88,6 +88,26 @@ AdSense, danh sách đen, email báo việc mới.
 - Worker lọc nội dung khi lưu: bỏ script/iframe/form, thuộc tính on..., link javascript:.
 - Link trong bài nên trỏ tới trang việc làm (khu vực, "Tìm kiếm nhiều"), không trỏ sang bài tin tức khác.
 
+## IV-e. Chấm điểm SEO kiểu Rank Math cho Tin tức và Video - thêm 21/12/2026
+
+Dùng lại bộ chấm điểm của adzo.vn (`adzo/gas/rank-math-seo-js.html`), file `gas/rank-math-seo-js.html`
+(nạp SAU `js.html` trong `index.html`, có trong mã băm `clientBuild_()`). Chỉ HTML/CSS/JS chạy trên
+trình duyệt: không gọi server, không đổi D1/Worker, KHÔNG chặn việc Lưu.
+
+- Form bài viết và form video mỗi form có ô "Từ khoá chính", bộ đếm dưới Tiêu đề / Mô tả / Nội dung,
+  nút nổi "Điểm SEO" góc phải → panel: vòng điểm 0-100, 4 ô thống kê, tiêu chí chia 4 nhóm (✓ đạt /
+  ! một phần / ✕ chưa đạt / – không áp dụng, kèm số liệu và gợi ý). Phần hiển thị tìm theo
+  `[data-seo]` TRONG `#post-form` / `#video-form`.
+- Ô từ khoá: cụm đầu là từ khoá chính, các cụm sau dấu phẩy là từ khoá phụ. KHÔNG lưu lên website:
+  giữ ở localStorage `vlbv-seo-kw` của máy đang dùng, khoá `post:<đường dẫn>` / `video:<mã YouTube>`.
+- Điểm có trọng số (nhóm Bắt buộc 4-10, nhóm khác 2-6), chia tổng trọng số tiêu chí áp dụng được;
+  ≥ 80 Tốt · 50-79 Khá · < 50 Cần cải thiện. Tiêu đề trang tính cả " | Việc Làm Bảo Vệ"
+  (`layout.docTitle`) 40-65 ký tự, mô tả 120-160, mật độ từ khoá 0,5-2,5%, ≥ 2 tiêu đề mục.
+  Bài viết: 800-2.000 từ, ~1 ảnh/400 từ, ≥ 2 liên kết nội bộ, có nguồn ngoài. Video: 300-1.500 từ
+  nội dung dưới video (đổi "## "/"- " sang HTML giống `prose()` ở `pages/video.js`), mô tả trống thì
+  chấm theo 160 ký tự đầu nội dung như website; không có tiêu chí ảnh/liên kết (nội dung video không
+  nhận HTML).
+
 ## IV-c. Quảng cáo công ty bảo vệ, link kết nối - thêm 03/12/2026 (khách yêu cầu, sửa lần 3)
 
 - Quảng cáo: bảng `partners`, quyền admin. `slots` = JSON {vị trí: thứ tự}; xếp bằng ↑ ↓ theo từng vị trí. Danh sách vị trí
