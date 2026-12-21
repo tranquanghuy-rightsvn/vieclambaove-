@@ -455,6 +455,13 @@ Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
     if (content.replace(/<[^>]+>/g, '').trim().length < 50) fail(400, 'Nội dung bài quá ngắn.');
     const cover = str(b.cover, 300);
     if (cover && !/^\/(images\/posts|assets\/img)\/[\w./-]+\.(jpe?g|png|webp)$/i.test(cover)) fail(400, 'Ảnh đại diện không hợp lệ.');
+    // Ảnh đã làm ảnh đại diện của bài khác thì không dùng lại (chỉ kiểm khi đổi ảnh: bài cũ lỡ trùng vẫn sửa được nội dung)
+    const id0 = Number(pm[1]) || 0;
+    const oldCover = id0 ? await env.DB.prepare('SELECT cover FROM posts WHERE id = ?').bind(id0).first('cover') : '';
+    if (cover && cover !== oldCover) {
+      const dup = await env.DB.prepare('SELECT title FROM posts WHERE cover = ? AND id != ?').bind(cover, id0).first('title');
+      if (dup) fail(400, `Ảnh đại diện này đã dùng cho bài "${dup}". Vui lòng chọn ảnh khác.`);
+    }
     const pubAt = Number(b.publishedAt) || t;
     const published = b.published === false ? 0 : 1;
     if (m === 'POST' && !pm[1]) {

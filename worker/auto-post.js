@@ -9,11 +9,11 @@
 // Claude chọn video sát chủ đề → viết mô tả + nội dung dưới video (văn bản thường, không smart content) → đăng vào bảng videos.
 import { WorkflowEntrypoint } from 'cloudflare:workers';
 import { NonRetryableError } from 'cloudflare:workflows';
-import { fail, json, now, body, str, slugify } from './lib.js';
+import { fail, json, now, body, str, slugify, sha256 } from './lib.js';
 import { getKv, setKv, markDirty, publish } from './publish.js';
 import { askClaudeText as askRaw } from './ai.js';
 import { POST_CATS, RESERVED_POST_SLUGS, VIDEO_CATS, RESERVED_VIDEO_SLUGS } from '../assets/js/structure.js';
-import { WRITE_PROMPT, SMART_PROMPT, FIND_VIDEO_PROMPT, PICK_VIDEO_PROMPT, VIDEO_PROMPT } from './auto-post-prompts.js';
+import { WRITE_PROMPT, SMART_PROMPT, FIND_VIDEO_PROMPT, PICK_VIDEO_PROMPT, VIDEO_PROMPT, COVER_PROMPT } from './auto-post-prompts.js';
 
 const CFG_KEY = 'auto_post';
 const DAY_KEY = { post: 'auto_post_day', video: 'auto_video_day' };
@@ -34,16 +34,71 @@ const every = (n) => Math.min(30, Math.max(1, Math.round(Number(n) || 3)));
 const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const on = (cfg, kind) => (kind === 'video' ? cfg.videoEnabled : cfg.enabled);
 
-// Ảnh đại diện theo chuyên mục (ảnh có sẵn của website; quản trị đổi được trong mục Tin tức)
-const COVERS = {
-  'Bảng lương': '/assets/img/photos/blog-luong.jpg',
-  'Cảnh báo lừa đảo': '/assets/img/photos/blog-lua-dao.jpg',
-  'Nghiệp vụ': '/assets/img/photos/blog-tuan-tra.jpg',
-  'Phỏng vấn': '/assets/img/photos/blog-phong-van.jpg',
-  'Pháp lý': '/assets/img/photos/blog-ca-12.jpg',
-  'Tin tức doanh nghiệp': '/assets/img/photos/doi-bao-ve.jpg',
-  'Diễn đàn nghề nghiệp': '/assets/img/photos/blog-chung-chi.jpg'
-};
+/* ---------- Ảnh đại diện: mỗi bài 1 ảnh riêng, ảnh đã làm ảnh đại diện của bài khác thì không dùng lại ---------- */
+// Trước 21/12/2026 bài tự động lấy ảnh cố định theo chuyên mục (bài cùng chuyên mục trùng ảnh): bài AI còn dùng các ảnh này
+// được fixCovers() đổi sang ảnh riêng.
+const OLD_COVERS = ['/assets/img/photos/blog-luong.jpg', '/assets/img/photos/blog-lua-dao.jpg', '/assets/img/photos/blog-tuan-tra.jpg',
+  '/assets/img/photos/blog-phong-van.jpg', '/assets/img/photos/blog-ca-12.jpg', '/assets/img/photos/doi-bao-ve.jpg',
+  '/assets/img/photos/blog-chung-chi.jpg', '/assets/img/photos/hero-bao-ve.jpg'];
+// Ảnh Pexels đã có sẵn trong assets/img/photos (CREDITS.txt): không tải lại làm ảnh đại diện
+const STOCK_PEXELS = ['38475625', '39270895', '18348226', '13051291', '29997903', '29799289', '35562107'];
+const pexelsId = (u) => (String(u).match(/-px(\d+)\.jpg$/) || [])[1];
+const pexelsImg = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200&h=750&fit=crop`;
+
+async function download(url) {
+  try {
+    const r = await fetch(url, { headers: { accept: 'image/jpeg,image/*' } });
+    if (!r.ok || !/^image\/jpe?g/.test(r.headers.get('content-type') || '')) return null;
+    const buf = await r.arrayBuffer();
+    return buf.byteLength > 15000 && buf.byteLength < 3 * 1024 * 1024 ? buf : null;
+  } catch { return null; }
+}
+
+/** Tìm ảnh Pexels thật hợp bài (Claude tra web), không có thì Workers AI vẽ ảnh mới. Lưu R2 img/posts/, trả đường dẫn /images/posts/... */
+async function pickCover(env, post, topicId) {
+  const used = (await env.DB.prepare("SELECT cover FROM posts WHERE cover != ''").all()).results.map((r) => r.cover);
+  const usedPx = new Set([...STOCK_PEXELS, ...used.map(pexelsId).filter(Boolean)]);
+  const base = (slugify(post.slug || post.title).slice(0, 60).replace(/-+$/, '') || 'bai-viet');
+  let buf = null, name = '', prompt = '';
+  try {
+    const out = await askClaudeText(env, COVER_PROMPT, `TIÊU ĐỀ BÀI: ${post.title}\nCHUYÊN MỤC: ${post.cat || ''}\nẢNH PEXELS ĐÃ DÙNG (mã số, không chọn lại): ${[...usedPx].join(', ')}`, { web: true }, topicId);
+    prompt = tag(out, 'image_prompt');
+    const ids = [...new Set([...tag(out, 'photos').matchAll(/pexels\.com\/(?:[a-z-]{2,5}\/)?photo\/(?:[\w%-]*-)?(\d{5,})\/?/gi)].map((m) => m[1]))].filter((id) => !usedPx.has(id));
+    for (const id of ids.slice(0, 6)) {
+      buf = await download(pexelsImg(id));
+      if (buf) { name = `px${id}`; break; }
+    }
+  } catch (e) {
+    if (/khoá|hết tiền/i.test(e?.message || '')) throw e;
+    console.error('tìm ảnh Pexels', e?.message);
+  }
+  if (!buf && env.AI) {
+    try {
+      const r = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', {
+        prompt: prompt || `Documentary photo, realistic: a Vietnamese security guard in uniform on duty at a building in Vietnam, related to: ${post.title}. No text in the image.`,
+        steps: 8
+      });
+      if (r?.image) { buf = Uint8Array.from(atob(r.image), (c) => c.charCodeAt(0)).buffer; name = 'ai' + (await sha256(r.image.slice(0, 4096) + now())).slice(0, 8); }
+    } catch (e) { console.error('vẽ ảnh đại diện', e?.message); }
+  }
+  if (!buf) throw new Error('Chưa tìm hay tạo được ảnh đại diện riêng cho bài.');
+  const key = `posts/${base}-${name}.jpg`;
+  await env.FILES.put('img/' + key, buf, { httpMetadata: { contentType: 'image/jpeg', cacheControl: 'public, max-age=31536000, immutable' } });
+  return '/images/' + key;
+}
+
+/** Bài tự động đang không có ảnh riêng: trống, còn ảnh theo chuyên mục kiểu cũ, hoặc trùng ảnh đại diện bài khác. */
+async function badCoverPosts(env) {
+  const all = (await env.DB.prepare('SELECT id, cover FROM posts').all()).results;
+  const rows = (await env.DB.prepare('SELECT p.id, p.slug, p.title, p.cat, p.cover, t.id AS topic_id FROM posts p JOIN auto_topics t ON t.post_id = p.id ORDER BY p.id').all()).results;
+  return rows.filter((r) => !r.cover || OLD_COVERS.includes(r.cover) || all.some((x) => x.id !== r.id && x.cover === r.cover));
+}
+async function fixCover(env, post) {
+  const cover = await pickCover(env, post, post.topic_id);
+  await env.DB.prepare('UPDATE posts SET cover = ?, updated_at = ? WHERE id = ?').bind(cover, now(), post.id).run();
+  await markDirty(env);
+  return cover;
+}
 
 /* ---------- Trang có thật để AI chèn link nội bộ (đọc sitemap.xml của bản dựng hiện tại) ---------- */
 async function sitePaths(env) {
@@ -106,7 +161,7 @@ async function toSmart(env, a, cfg, topicId) {
   return { html };
 }
 
-async function savePost(env, topic, a, html) {
+async function savePost(env, topic, a, html, cover) {
   const done = await env.DB.prepare('SELECT post_id FROM auto_topics WHERE id = ? AND post_id IS NOT NULL').bind(topic.id).first('post_id');
   if (done) return (await env.DB.prepare('SELECT id, slug FROM posts WHERE id = ?').bind(done).first()) || { id: done, slug: '' };
   const cat = POST_CATS.find((c) => c.name === (topic.cat || a.cat))?.name || topic.cat || 'Nghiệp vụ';
@@ -115,7 +170,7 @@ async function savePost(env, topic, a, html) {
   let slug = base;
   for (let i = 2; RESERVED_POST_SLUGS.includes(slug) || (await env.DB.prepare('SELECT 1 FROM posts WHERE slug = ?').bind(slug).first()); i++) slug = `${base}-${i}`;
   const p = await env.DB.prepare('INSERT INTO posts (slug, cat, title, excerpt, cover, content, published, views, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 1, 0, ?, ?, ?) RETURNING id, slug')
-    .bind(slug, cat, title, str(a.meta, 400), COVERS[cat] || '/assets/img/photos/hero-bao-ve.jpg', html, t, t, t).first();
+    .bind(slug, cat, title, str(a.meta, 400), cover || '', html, t, t, t).first();
   await env.DB.prepare("UPDATE auto_topics SET status = 'done', post_id = ?, error = '', done_at = ? WHERE id = ?").bind(p.id, t, topic.id).run();
   await markDirty(env);
   return p;
@@ -178,6 +233,12 @@ const RETRY = { retries: { limit: 2, delay: '2 minutes', backoff: 'constant' }, 
 export class AutoPostFlow extends WorkflowEntrypoint {
   async run(event, step) {
     const env = this.env, id = Number(event.payload.topicId);
+    // Nút "Đổi ảnh đại diện trùng" (quản trị): chỉ đổi ảnh cho bài tự động chưa có ảnh riêng rồi xuất bản
+    if (event.payload.fixCovers) {
+      const n = await this.fixCovers(step);
+      if (n) await step.do('xuất bản lên website', { retries: { limit: 3, delay: '1 minute' } }, async () => { await publish(env); return {}; });
+      return { fixed: n };
+    }
     try {
       const topic = await step.do('đọc chủ đề', async () => {
         const t = await env.DB.prepare('SELECT * FROM auto_topics WHERE id = ?').bind(id).first();
@@ -193,9 +254,12 @@ export class AutoPostFlow extends WorkflowEntrypoint {
       } else {
         const a = await step.do('1. viết bài chuẩn SEO', RETRY, ai(() => writeSeo(env, topic, cfg)));
         const { html } = await step.do('2. chuyển smart content', RETRY, ai(() => toSmart(env, a, cfg, topic.id)));
-        p = await step.do('3. đăng bài', () => savePost(env, topic, a, html));
+        // Không chọn được ảnh thì vẫn đăng bài (ảnh trống), lần chạy sau fixCovers() bổ sung
+        const cover = await step.do('3. chọn ảnh đại diện riêng', RETRY, ai(() => pickCover(env, { slug: a.slug, title: a.seoTitle, cat: topic.cat || a.cat }, topic.id))).catch((e) => { console.error('ảnh đại diện', e?.message); return ''; });
+        p = await step.do('4. đăng bài', () => savePost(env, topic, a, html, cover));
+        await this.fixCovers(step);
       }
-      await step.do('4. xuất bản lên website', { retries: { limit: 3, delay: '1 minute' } }, async () => {
+      await step.do('5. xuất bản lên website', { retries: { limit: 3, delay: '1 minute' } }, async () => {
         const r = await publish(env);
         if (r.ok === false && !r.skipped) throw new Error(r.error || 'Xuất bản chưa được.');
         return { commit: r.commit || '' };
@@ -207,6 +271,20 @@ export class AutoPostFlow extends WorkflowEntrypoint {
       });
       throw e;
     }
+  }
+
+  /** Đổi ảnh cho các bài tự động chưa có ảnh riêng (mỗi bài 1 bước, lỗi bài nào bỏ qua bài đó). Trả số bài đã đổi. */
+  async fixCovers(step) {
+    const env = this.env;
+    const list = await step.do('tìm bài trùng ảnh đại diện', async () => (await badCoverPosts(env)).map(({ id, slug, title, cat, cover, topic_id }) => ({ id, slug, title, cat, cover, topic_id })));
+    let n = 0;
+    for (const post of list) {
+      try {
+        await step.do('đổi ảnh đại diện: ' + post.slug, RETRY, ai(() => fixCover(env, post)));
+        n++;
+      } catch (e) { console.error('đổi ảnh đại diện', post.slug, e?.message); }
+    }
+    return n;
   }
 }
 
@@ -288,6 +366,13 @@ export async function autoPostAdmin(req, env, p, m) {
   if (p === '/auto-posts' && m === 'GET') return list(env);
   const b = m === 'GET' || m === 'DELETE' ? {} : await body(req);
   if (p === '/auto-posts/run' && m === 'POST') return start(env, b);
+  // Đổi ảnh đại diện cho bài tự động đang trùng ảnh / dùng ảnh chung (chạy nền, vài phút)
+  if (p === '/auto-posts/fix-covers' && m === 'POST') {
+    const bad = await badCoverPosts(env);
+    if (!bad.length) return json({ ok: true, count: 0 });
+    await env.AUTO_POST.create({ id: 'covers-' + now(), params: { fixCovers: true } });
+    return json({ ok: true, count: bad.length });
+  }
   // Thêm nhiều chủ đề: mỗi dòng 1 chủ đề. kind = 'video' thì cat là mã chuyên mục video
   if (p === '/auto-posts/topics' && m === 'POST') {
     const kind = b.kind === 'video' ? 'video' : 'post';

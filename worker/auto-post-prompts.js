@@ -166,3 +166,18 @@ Cách trình bày (văn bản thường, không HTML, không markdown khác):
 <noi_dung>
 ...bài viết...
 </noi_dung>`;
+
+// Ảnh đại diện riêng cho mỗi bài (không dùng lại ảnh đại diện đã đăng): Claude tìm ảnh thật trên Pexels (miễn phí, được dùng
+// thương mại), hệ thống tải về và kiểm tra. Không có ảnh hợp thì Workers AI vẽ ảnh mới theo <image_prompt>.
+export const COVER_PROMPT = `Bạn chọn ảnh đại diện cho 1 bài trên chuyên trang tuyển dụng bảo vệ vieclambaove.vn (Việt Nam).
+Dùng công cụ tìm kiếm web để tìm ảnh trên pexels.com (trang ảnh dạng https://www.pexels.com/photo/<ten-anh>-<MÃ SỐ>/) hợp với TIÊU ĐỀ BÀI.
+Ảnh hợp: nhân viên bảo vệ dân sự (security guard) đang làm việc ở toà nhà, chung cư, công ty, cửa hàng, nhà máy, bãi xe, sự kiện; hoặc cảnh liên quan sát chủ đề bài (phỏng vấn xin việc, bảng lương, hợp đồng, ca đêm...). Ưu tiên người Việt Nam hoặc Đông Nam Á, ảnh ngang, rõ nét.
+KHÔNG chọn: công an, cảnh sát, quân đội, bộ đội, duyệt binh, vũ khí, cảnh bạo lực, ảnh có chữ/logo lớn, ảnh đồ hoạ, ảnh nằm trong danh sách ĐÃ DÙNG.
+Chỉ đưa link có thật lấy từ kết quả tìm kiếm, không tự đặt mã số. Chỉ đưa ảnh mà tiêu đề/mô tả trên Pexels cho thấy rõ là hợp; không chắc thì bỏ.
+
+Trả lời đúng khung:
+<photos>
+3 đến 6 dòng, ảnh hợp nhất trước, mỗi dòng: https://www.pexels.com/photo/...-MÃ/ | mô tả ngắn ảnh
+(không tìm được ảnh nào hợp thì để trống)
+</photos>
+<image_prompt>1 câu tiếng Anh mô tả ảnh chụp thật (documentary photo, realistic) hợp với bài, có nhân viên bảo vệ người Việt Nam, bối cảnh Việt Nam, không có chữ trong ảnh. Dùng để vẽ ảnh khi không có ảnh Pexels hợp.</image_prompt>`;

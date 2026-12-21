@@ -88,6 +88,17 @@ AdSense, danh sách đen, email báo việc mới.
 - Worker lọc nội dung khi lưu: bỏ script/iframe/form, thuộc tính on..., link javascript:.
 - Link trong bài nên trỏ tới trang việc làm (khu vực, "Tìm kiếm nhiều"), không trỏ sang bài tin tức khác.
 
+## IV-d2. Ảnh đại diện bài viết: mỗi bài 1 ảnh riêng - thêm 21/12/2026
+
+- Ảnh đã làm ảnh đại diện của 1 bài thì không dùng làm ảnh đại diện bài khác. Lưu bài trong quản trị mà đổi sang ảnh
+  đang là ảnh đại diện bài khác: Worker báo lỗi (bài cũ lỡ trùng vẫn sửa nội dung được, chỉ chặn khi đổi ảnh).
+- Bài tự động (worker/auto-post.js, bước "3. chọn ảnh đại diện riêng"): Claude tra web tìm ảnh thật trên Pexels hợp
+  bài (COVER_PROMPT), hệ thống tải bản 1200x750, bỏ mã ảnh đã dùng → R2 `img/posts/<slug>-px<mã>.jpg`. Không có ảnh
+  hợp thì Workers AI (flux-1-schnell) vẽ ảnh mới `<slug>-ai<băm>.jpg`. Không được cả 2 thì vẫn đăng bài, ảnh trống.
+  Trước đây lấy ảnh cố định theo chuyên mục nên bài cùng chuyên mục trùng ảnh.
+- Nút "Đổi ảnh đại diện trùng" (tab Bài viết tự động) và mỗi lần chạy bài tự động: bài tự động có ảnh trống, ảnh
+  chuyên mục kiểu cũ hoặc trùng bài khác được tìm ảnh mới (chạy nền, xuất bản luôn).
+
 ## IV-e. Chấm điểm SEO kiểu Rank Math cho Tin tức và Video - thêm 21/12/2026
 
 Dùng lại bộ chấm điểm của adzo.vn (`adzo/gas/rank-math-seo-js.html`), file `gas/rank-math-seo-js.html`
