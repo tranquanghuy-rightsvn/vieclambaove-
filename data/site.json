@@ -3029,7 +3029,7 @@
    "height": "",
    "desc": "**TUYỂN NAM NHÂN VIÊN BẢO VỆ - NHẬN VIỆC NGAY**\nBạn đang tìm kiếm công việc ổn định với chế độ ăn ở thuận tiện? Hãy gia nhập đội ngũ bảo vệ tại **KCN VSIP 1, Thuận An**.\n- **Thu nhập:** 9.800.000 đồng/tháng\n- **Chế độ:** Bao ăn, ở\n- **Ca làm việc:** 06:00-18:00 hoặc 18:00-06:00\n- **Thời gian nhận việc:** Đi làm ngay\nNếu bạn quan tâm và phù hợp với công việc, hãy chủ động liên hệ trực tiếp để tìm hiểu thêm.",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -3538,7 +3538,7 @@
    "height": "1m7",
    "desc": "Mô tả công việc\n\nGiám sát & kiểm tra mục tiêu: Cơ động tuần tra, kiểm tra chất lượng trực, tuân thủ nội quy và tình hình làm việc của nhân viên bảo vệ tại các mục tiêu.\nSắp xếp và điều phối nhân sự; hỗ trợ lấp ca gấp hoặc tăng cường khi phát sinh sự cố an ninh.\nXử lý sự cố kịp thời giải quyết các vấn đề phát sinh tại mục tiêu; ghi nhận, báo cáo sự cố.\nKết nối khách hàng: Duy trì liên lạc, chăm sóc và làm cầu nối giữa khách hàng và công ty bảo vệ Đất Việt.\n\nYêu cầu\n\nHọc vấn & kinh nghiệm: Tốt nghiệp từ Trung cấp trở lên các chuyên ngành Hành chính, Luật, Quản trị kinh doanh, Quản lý lao động, Xã hội & Nhân văn, Báo chí hoặc Tin học; có tối thiểu 1 năm kinh nghiệm trong ngành dịch vụ bảo vệ/giám sát (ưu tiên bộ đội xuất ngũ hoặc từng làm chỉ huy trưởng hoặc giám sát vùng).\n\nThông tin cá nhân: Nam, độ tuổi từ 25 – 45, chiều cao từ 1m65 trở lên; lý lịch rõ ràng, không tiền án tiền sự; sức khỏe tốt và có phương tiện di chuyển cá nhân.\n\nKỹ năng: Sắp xếp công việc khoa học, linh hoạt xử lý tình huống; giao tiếp tốt, năng động, nhanh nhẹn, thân thiện; sử dụng thành thạo tin học văn phòng và soạn thảo văn bản.",
    "phone": "09 66 76 44 22",
-   "views": 13,
+   "views": 14,
    "calls": 3,
    "images": [
     "/images/jobs/216-51735752.jpg"
@@ -4930,36 +4930,6 @@
    "updatedAt": 1796338916821
   },
   {
-   "id": 165,
-   "title": "Nhân Viên Bảo Vệ - Quận 3",
-   "company": "chuyen-nghiep-tap-doan-quang-minh-2",
-   "province": "tp-hcm",
-   "district": "Quận 3",
-   "address": "Hồ Chí Minh, Hồ Chí Minh",
-   "target": "toa-nha",
-   "shift": "",
-   "qty": 2,
-   "salaryMin": 6.5,
-   "salaryMax": 7.5,
-   "housing": false,
-   "meals": false,
-   "urgent": false,
-   "tier": "normal",
-   "age": "",
-   "height": "",
-   "desc": "Mô tả công việc:\nGiữ xe cho khách hàng.\nChào đón khách (giao tiếp lịch sự với khách hàng).\nLàm theo sự hướng dẫn của cấp trên.\nDẫn xe cho khách hàng.\nGiữ vệ sinh khu vực làm việc.\nYêu cầu công việc:\nSức khỏe tốt.\nCa làm việc 9h00- 22h00\nHỗ trợ 2 suất cơm.\nXem xét tăng lương năm.\nLương 6,5- 7,7 triệu/tháng.\nLàm lâu dài có chế độ Bảo hiểm xã hội và phúc lợi (hiếu- hỉ).\nLương tháng 13.\nTham gia đầy đủ Bảo hiểm xã hội, Bảo hiểm y tế, Bảo hiểm thất nghiệp theo quy định Nhà nước (12 ngày phép/năm).\nThưởng 500- 700k/tháng.\nĐược cấp đồng phục miễn phí.",
-   "phone": "",
-   "views": 1,
-   "calls": 0,
-   "images": [],
-   "source": {
-    "name": "123job.vn"
-   },
-   "postedAt": 1796256000000,
-   "expiresAt": 1797897599999,
-   "updatedAt": 1796338916821
-  },
-  {
    "id": 164,
    "title": "(Quận 3) Nam - Nhân Viên Bảo Vệ - Trên 40 Tuổi",
    "company": "am-thuc-hoang-yen-2",
@@ -5110,36 +5080,6 @@
    "updatedAt": 1796252513014
   },
   {
-   "id": 158,
-   "title": "[Hà Nội] Bảo Vệ Fulltime Trung Tâm Tiếng Anh",
-   "company": "giao-duc-va-dao-tao-imap-viet-nam",
-   "province": "ha-noi",
-   "district": "Cầu Giấy",
-   "address": "Quận Cầu Giấy, Hà Nội, Cầu Giấy",
-   "target": "su-kien",
-   "shift": "12h",
-   "qty": 3,
-   "salaryMin": 7,
-   "salaryMax": 7,
-   "housing": false,
-   "meals": true,
-   "urgent": false,
-   "tier": "normal",
-   "age": "",
-   "height": "",
-   "desc": "Địa điểm làm việc:\n+ 44 Trần Quốc Hoàn, Cầu Giấy, Hà Nội\n+ 188 Nguyễn Lương Bằng, Hà Nội\n+ 68 Nguyễn Phong Sắc, Cầu Giấy, Hà Nội\nPhúc lợi, lương thưởng:\n+ 7.000.000- 8.000.000/tháng và 500k phụ cấp;\n+ Đồng phục công ty cấp;\n+ Hưởng đầy đủ quyền lợi theo luật Lao Động hiện hành: BHXH, BHYT, BHTN;\nMô tả công việc bảo vệ:\n*Quản lý và trông giữ xe:\n- Kiểm tra và giám sát xe cộ để ngăn chặn các hành vi trộm cắp hoặc phá hoại tài sản.\n- Sắp xếp bãi xe ngăn nắp, đảm bảo trật tự khu vực.\n- Hướng dẫn, hỗ trợ khách hàng, học viên và nhân viên đỗ xe đúng vị trí quy định.\n*Kiểm soát ra vào trung tâm:\n- Giao tiếp niềm nở, mở cửa ra vào, hướng dẫn học viên, phụ huynh và khách hàng khi đến đăng kí học/đăng kí thi thử,tham gia các sự kiện/hoạt động tại trung tâm\n- Theo dõi và kiểm tra người ra vào trung tâm để đảm bảo an ninh.\n*Đảm bảo an ninh cơ sở hạ tầng:\n- Thường xuyên kiểm tra hệ thống cơ sở hạ tầng của trung tâm như cửa ra vào, cửa sổ, hệ thống điện và camera an ninh.\n- Báo cáo ngay lập tức các vấn đề bất thường hoặc sự cố phát sinh cho quản lý.\n*Tinh thần chủ động, vui vẻ trong công việc\n*Các công việc hỗ trợ cơ sở theo hướng dẫn từ Quản lý cơ sở.\nThời gian làm việc:\nThứ 2\n- Thứ 7: 08h00- 22h30 (nghỉ trưa từ 12h- 13h30)\nCác ngày chủ nhật: 8h- 17h (nghỉ trưa 12h- 13h30)\nYêu cầu công việc\nSức khỏe tốt, nhanh nhẹn và có trách nhiệm cao trong công việc.\nƯu tiên ứng viên có kinh nghiệm làm bảo vệ hoặc quản lý bãi xe.\nThái độ lịch sự, nhiệt tình hỗ trợ khách hàng.",
-   "phone": "",
-   "views": 0,
-   "calls": 0,
-   "images": [],
-   "source": {
-    "name": "123job.vn"
-   },
-   "postedAt": 1796169600000,
-   "expiresAt": 1797897599999,
-   "updatedAt": 1796252513014
-  },
-  {
    "id": 156,
    "title": "[Tuyển gấp] Nhân Viên Bảo Vệ Nội Bộ ( Làm Việc Tại KCN Vĩnh Lộc)",
    "company": "cong-nghiep-bao-bi-visingpack",
@@ -5197,36 +5137,6 @@
    },
    "postedAt": 1796169600000,
    "expiresAt": 1797983999999,
-   "updatedAt": 1796252513014
-  },
-  {
-   "id": 154,
-   "title": "Tuyển Bảo Vệ Tòa Nhà Cộng Hòa 8Tr, Ứng Lương Ngày",
-   "company": "thuong-mai-dich-vu-bao-ve-ngay-dem",
-   "province": "tp-hcm",
-   "district": "Tân Bình",
-   "address": "Quận Tân Bình, Hồ Chí Minh, Tân Bình",
-   "target": "toa-nha",
-   "shift": "12h",
-   "qty": 50,
-   "salaryMin": 8,
-   "salaryMax": 8.5,
-   "housing": false,
-   "meals": true,
-   "urgent": false,
-   "tier": "normal",
-   "age": "",
-   "height": "",
-   "desc": "Công ty CP TM Dịch Vụ Bảo Vệ Ngày & Đêm tuyển dụng nhân viên bảo vệ làm việc tại Tòa nhà văn phòng đường Cộng Hòa, Quận Tân Bình, TP.HCM (Triển khai chính thức: 01/01/2027).\nMÔ TẢ CÔNG VIỆC:\nKiểm soát người, khách hàng và phương tiện ra vào tòa nhà.\nThực hiện đúng quy trình nghiệp vụ bảo vệ và xử lý tình huống phát sinh.\nTuần tra, giám sát các khu vực được phân công theo ca trực.\nTrực đảm bảo an ninh, an toàn và trật tự tại tòa nhà văn phòng.\nThời gian làm việc: Ca 12 tiếng/ngày (Có ca ngày hoặc ca đêm).\nYÊU CẦU ỨNG VIÊN:\nCó CCCD gốc nhận việc ngay (hồ sơ có thể bổ sung sau).\nSức khỏe tốt, trung thực, nhanh nhẹn, tác phong lịch sự.\nKhông yêu cầu kinh nghiệm (sẽ được đào tạo bài bản).\nQUYỀN LỢI ĐƯỢC HƯỞNG:\nLương cố định: 8.000.000 VNĐ/tháng (30 công).\nCó nhà đội ở miễn phí 100% cho nhân viên ở xa.\nMôi trường tòa nhà văn phòng sạch sẽ, ổn định lâu dài.\nTuyển trực tiếp, không thu bất kỳ khoản phí nào.\nTham gia đầy đủ chế độ BHXH theo quy định pháp luật.\nĐược ứng lương hằng ngày trong tháng thử việc đầu tiên.\nLIÊN HỆ PHỎNG VẤN:\nĐịa điểm làm việc: Đường Cộng Hòa, Phường 13, Quận Tân Bình, TP.HCM.\nLiên hệ trực tiếp hoặc nhắn Zalo: *** (Mr. Đông\n- Phòng Nghiệp Vụ).",
-   "phone": "",
-   "views": 0,
-   "calls": 0,
-   "images": [],
-   "source": {
-    "name": "123job.vn"
-   },
-   "postedAt": 1796169600000,
-   "expiresAt": 1797897599999,
    "updatedAt": 1796252513014
   },
   {
@@ -7148,36 +7058,6 @@
    "postedAt": 1795517862676,
    "expiresAt": 1800003128798,
    "updatedAt": 1797476398925
-  },
-  {
-   "id": 73,
-   "title": "Bảo Vệ Trường Mn Sakura Kids",
-   "company": "truong-mn-sakura-kids",
-   "province": "da-nang",
-   "district": "Hải Châu",
-   "address": "Quận Hải Châu, Đà Nẵng, Hải Châu",
-   "target": "truong-hoc",
-   "shift": "",
-   "qty": 1,
-   "salaryMin": 6,
-   "salaryMax": 7,
-   "housing": false,
-   "meals": false,
-   "urgent": false,
-   "tier": "normal",
-   "age": "",
-   "height": "",
-   "desc": "+ Yêu cầu:Nam:Có trách nhiệm với công việc.Tác phong nhanh nhẹn, linh hoạt trong công việc.Có sức khỏe tốt.+ Mô tả:\n- Kiểm tra, giám sát hoạt động ra, vào trường học.\n- Duy trì vệ sinh, an ninh thực hiện tốt các nội quy của Nhà trường.\n- Thực hiện các công việc khác do lãnh đạo phân công.\n- Thành thạo công việc sửa chữa điện nước nhà Trường (khi cần)",
-   "phone": "",
-   "views": 2,
-   "calls": 0,
-   "images": [],
-   "source": {
-    "name": "123job.vn"
-   },
-   "postedAt": 1795478400000,
-   "expiresAt": 1797897599999,
-   "updatedAt": 1795561564168
   }
  ],
  "videos": [
@@ -7434,26 +7314,6 @@
    "pos": 7,
    "company": "dat-viet",
    "endsAt": 1799223606366
-  },
-  {
-   "place": "trang-chu",
-   "pos": 1,
-   "company": "dat-viet",
-   "endsAt": 1797930967742,
-   "img": "/images/partners/dat-viet-7d3fbf22.jpg",
-   "title": "",
-   "link": "",
-   "imgMd": "/images/partners/dat-viet-12cb8872.jpg",
-   "imgSm": "/images/partners/dat-viet-e46c1c97.jpg"
-  },
-  {
-   "place": "trang-chu-khung",
-   "pos": 1,
-   "company": "dat-viet",
-   "endsAt": 1797930969777,
-   "img": "/images/partners/dat-viet-85aafa11.jpg",
-   "title": "",
-   "link": ""
   }
  ]
 }
