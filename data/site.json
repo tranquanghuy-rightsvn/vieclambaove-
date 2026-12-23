@@ -3015,6 +3015,36 @@
  ],
  "jobs": [
   {
+   "id": 239,
+   "title": "Cần gấp nhân viên bảo vệ dịch vụ làm việc tại chuỗi cà phê lớn tại Tp.HCM",
+   "company": "dat-viet",
+   "province": "tp-hcm",
+   "district": "Gò Vấp",
+   "address": "",
+   "target": "cua-hang",
+   "shift": "gay",
+   "qty": 5,
+   "salaryMin": 8,
+   "salaryMax": 10,
+   "housing": false,
+   "meals": false,
+   "urgent": false,
+   "tier": "normal",
+   "age": "18-55",
+   "height": "",
+   "desc": "Dẫn xe và sắp xếp xe gọn gàng tại bãi xe trước quán. Vui vẻ lịch sự với khách hàng...",
+   "phone": "09 66 76 44 22",
+   "views": 0,
+   "calls": 0,
+   "images": [
+    "/images/jobs/239-6ed2c464.jpg"
+   ],
+   "role": "co-dinh",
+   "postedAt": 1797991407460,
+   "expiresAt": 1799201007460,
+   "updatedAt": 1797991407460
+  },
+  {
    "id": 238,
    "title": "Tuyển Bảo Vệ Toà Nhà Khu Vực Quận 7 Hcm",
    "company": "dvbv-an-ninh-canh-ve",
