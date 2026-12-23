@@ -3020,7 +3020,7 @@
    "company": "dat-viet",
    "province": "tp-hcm",
    "district": "Gò Vấp",
-   "address": "",
+   "address": "Lê Văn Thọ",
    "target": "cua-hang",
    "shift": "gay",
    "qty": 5,
@@ -3042,7 +3042,7 @@
    "role": "co-dinh",
    "postedAt": 1797991407460,
    "expiresAt": 1799201007460,
-   "updatedAt": 1797991407460
+   "updatedAt": 1797991441732
   },
   {
    "id": 238,
