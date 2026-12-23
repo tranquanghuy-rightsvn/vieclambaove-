@@ -140,6 +140,11 @@
    "id": "quan-ly-nhan-su",
    "name": "Quản lý nhân sự",
    "icon": "users"
+  },
+  {
+   "id": "cua-hang",
+   "name": "Cửa hàng",
+   "icon": "users"
   }
  ],
  "shifts": [
