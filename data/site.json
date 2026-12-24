@@ -3050,6 +3050,36 @@
  ],
  "jobs": [
   {
+   "id": 243,
+   "title": "Công Ty Bảo Vệ Becatech Miền Đông Tuyển Nvbv",
+   "company": "tuyen-dung-bao-ve-becatech",
+   "province": "binh-duong",
+   "district": "Thuận An",
+   "address": "Thành phố Thuận An, Bình Dương",
+   "target": "toa-nha",
+   "shift": "",
+   "qty": 1,
+   "salaryMin": 15,
+   "salaryMax": 20,
+   "housing": false,
+   "meals": false,
+   "urgent": false,
+   "tier": "normal",
+   "age": "",
+   "height": "",
+   "desc": "## TUYỂN CHỈ HUY & NHÂN VIÊN CƠ ĐỘNG\n**Dự án mới - Quản lý tòa nhà chung cư cao tầng**\n- **Mức lương:** 15.000.000 đồng/tháng\n- **Quy mô đội ngũ:** Quản lý 20 nhân viên bảo vệ\n### Quyền lợi\n- Tham gia BHXH sau 01 tháng làm việc\n- Hỗ trợ ứng lương 100.000 đồng/ngày trong tháng đầu\n- Có nhà đội\n- Hỗ trợ laptop phục vụ công việc nếu chưa có\nỨng tuyển ngay để tham gia dự án mới!",
+   "phone": "",
+   "views": 0,
+   "calls": 0,
+   "images": [],
+   "source": {
+    "name": "muaban.net"
+   },
+   "postedAt": 1798153264837,
+   "expiresAt": 1800745264837,
+   "updatedAt": 1798153264837
+  },
+  {
    "id": 242,
    "title": "CTY BẢO VỆ BECATECH MIỀN ĐÔNG TUYỂN DỤNG CA/08 giờ/ 26 công/ tháng",
    "company": "tuyen-dung-bao-ve-becatech",
