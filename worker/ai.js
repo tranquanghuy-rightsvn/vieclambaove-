@@ -93,7 +93,7 @@ export function usageCost(u = {}) {
   return { cost, tokensIn: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), tokensOut: u.output_tokens || 0, searches };
 }
 const WEB_SEARCH = { type: 'web_search_20260318', name: 'web_search', max_uses: 6, user_location: { type: 'approximate', country: 'VN', timezone: 'Asia/Ho_Chi_Minh' } };
-export async function askClaudeText(env, system, user, { web = false, onUsage } = {}) {
+export async function askClaudeText(env, system, user, { web = false, effort = 'high', onUsage } = {}) {
   const key = await apiKey(env);
   if (!key) fail(503, 'Chưa nhập khoá Claude ở Danh mục & cấu hình → AI.');
   const messages = [{ role: 'user', content: String(user) }];
@@ -106,7 +106,7 @@ export async function askClaudeText(env, system, user, { web = false, onUsage } 
         max_tokens: 64000,
         system,
         messages,
-        output_config: { effort: 'high' },
+        output_config: { effort },
         ...(web ? { tools: [WEB_SEARCH] } : {}),
         betas: ['server-side-fallback-2026-07-01'],
         fallbacks: 'default'
@@ -114,7 +114,7 @@ export async function askClaudeText(env, system, user, { web = false, onUsage } 
     } catch (e) {
       console.error('Claude (bài viết)', e?.status, e?.message);
       // Tổ chức chưa bật tìm kiếm web: viết tiếp không tra cứu
-      if (web && e instanceof Anthropic.BadRequestError && /web.?search/i.test(e.message)) return askClaudeText(env, system, user, { web: false, onUsage });
+      if (web && e instanceof Anthropic.BadRequestError && /web.?search/i.test(e.message)) return askClaudeText(env, system, user, { web: false, effort, onUsage });
       if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) fail(503, 'Khoá Claude không hợp lệ hoặc đã hết hạn.');
       if (e instanceof Anthropic.RateLimitError) fail(503, 'Claude đang quá tải.');
       if (e instanceof Anthropic.BadRequestError && /credit|balance|billing/i.test(e.message)) fail(503, 'Tài khoản Claude đã hết tiền.');

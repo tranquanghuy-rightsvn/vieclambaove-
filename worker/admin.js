@@ -4,6 +4,7 @@ import { fail, json, now, DAY, MAX_LIFE, body, str, sha256, slugify, hasLink, no
 import { createCompany, putImage, IMG_TYPES } from './api.js';
 import { adminAds } from './ads.js';
 import { autoPostAdmin } from './auto-post.js';
+import { smartAdmin, smartRuns } from './smart.js';
 import { aiKeyStatus, saveAiKey, askJson } from './ai.js';
 import { VIDEO_CATS, RESERVED_POST_SLUGS, RESERVED_VIDEO_SLUGS } from '../assets/js/structure.js';
 import { markDirty, getKv, setKv, categories, publish, publishStatus, buildData, SLOTS, SOCIALS } from './publish.js';
@@ -430,18 +431,24 @@ Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
 
   /* ---------- Tin tức (bài viết) ---------- */
   if (p === '/posts' && m === 'GET') {
-    const r = await env.DB.prepare('SELECT id, slug, cat, title, excerpt, cover, published, views, published_at, created_at, updated_at, LENGTH(content) AS size FROM posts ORDER BY published_at DESC, id DESC').all();
-    return json({ items: r.results });
+    const r = await env.DB.prepare(`SELECT id, slug, cat, title, excerpt, cover, published, views, published_at, created_at, updated_at, LENGTH(content) AS size,
+      origin != '' OR content LIKE '%class="tv-%' AS smart,
+      (SELECT COALESCE(SUM(cost), 0) FROM auto_topics WHERE post_id = posts.id) AS cost_write,
+      (SELECT COALESCE(SUM(cost), 0) FROM smart_runs WHERE post_id = posts.id) AS cost_smart FROM posts ORDER BY published_at DESC, id DESC`).all();
+    // Lượt AI của bài chưa lưu hoặc đã xoá: không thuộc bài nào trong danh sách nhưng vẫn là tiền đã tiêu
+    const other = await env.DB.prepare('SELECT COALESCE(SUM(cost), 0) AS c FROM smart_runs WHERE post_id IS NULL OR post_id NOT IN (SELECT id FROM posts)').first('c');
+    return json({ items: r.results, otherCost: other || 0 });
   }
   // Tải ảnh cho bài (ảnh đại diện / ảnh trong nội dung): JSON { data: "data:image/jpeg;base64,...", name: "<slug gợi ý>" }
   if (p === '/posts/image' && m === 'POST') {
     return json({ ok: true, url: await saveAdminImage(env, await body(req), 'posts') });
   }
+  if (p === '/posts/smart' || p.startsWith('/posts/smart/')) return smartAdmin(req, env, p, m);
   const pm = p.match(/^\/posts(?:\/(\d+))?$/);
   if (pm && pm[1] && m === 'GET') {
     const r = await env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(Number(pm[1])).first();
     if (!r) fail(404, 'Không tìm thấy bài viết.');
-    return json({ item: r });
+    return json({ item: r, runs: await smartRuns(env, r.id) });
   }
   if (pm && (m === 'POST' || m === 'PUT')) {
     const b = await body(req);
@@ -453,6 +460,10 @@ Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
     if (!excerpt) fail(400, 'Vui lòng nhập mô tả ngắn.');
     const content = cleanHtml(b.content);
     if (content.replace(/<[^>]+>/g, '').trim().length < 50) fail(400, 'Nội dung bài quá ngắn.');
+    // Bản gốc khi bài đang dùng Smart content ('' = không dùng). Không gửi lên thì giữ nguyên.
+    const origin = b.origin === undefined ? null : cleanHtml(b.origin);
+    // Lượt AI làm lúc bài chưa lưu: nối vào bài để tính đúng chi phí của bài
+    const linkRuns = (id) => /^[a-z0-9]{8,40}$/.test(b.draftKey || '') ? env.DB.prepare('UPDATE smart_runs SET post_id = ? WHERE draft_key = ? AND post_id IS NULL').bind(id, b.draftKey).run() : null;
     const cover = str(b.cover, 300);
     if (cover && !/^\/(images\/posts|assets\/img)\/[\w./-]+\.(jpe?g|png|webp)$/i.test(cover)) fail(400, 'Ảnh đại diện không hợp lệ.');
     // Ảnh đã làm ảnh đại diện của bài khác thì không dùng lại (chỉ kiểm khi đổi ảnh: bài cũ lỡ trùng vẫn sửa được nội dung)
@@ -468,16 +479,18 @@ Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
       const base = slugify(b.slug || title).slice(0, 90).replace(/-+$/, '') || 'bai-viet';
       let slug = base;
       for (let i = 2; RESERVED_POST_SLUGS.includes(slug) || await env.DB.prepare('SELECT 1 FROM posts WHERE slug = ?').bind(slug).first(); i++) slug = `${base}-${i}`;
-      const r = await env.DB.prepare('INSERT INTO posts (slug, cat, title, excerpt, cover, content, published, views, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?) RETURNING id, slug')
-        .bind(slug, cat, title, excerpt, cover, content, published, pubAt, t, t).first();
+      const r = await env.DB.prepare('INSERT INTO posts (slug, cat, title, excerpt, cover, content, origin, published, views, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?) RETURNING id, slug')
+        .bind(slug, cat, title, excerpt, cover, content, origin || '', published, pubAt, t, t).first();
+      await linkRuns(r.id);
       await markDirty(env);
       return json({ ok: true, id: r.id, slug: r.slug });
     }
     if (m === 'PUT' && pm[1]) {
       // Đường dẫn (slug) không đổi sau khi tạo: Google và các trang khác đã trỏ tới
-      const r = await env.DB.prepare('UPDATE posts SET cat = ?, title = ?, excerpt = ?, cover = ?, content = ?, published = ?, published_at = ?, updated_at = ? WHERE id = ? RETURNING slug')
-        .bind(cat, title, excerpt, cover, content, published, pubAt, t, Number(pm[1])).first();
+      const r = await env.DB.prepare('UPDATE posts SET cat = ?, title = ?, excerpt = ?, cover = ?, content = ?, origin = COALESCE(?, origin), published = ?, published_at = ?, updated_at = ? WHERE id = ? RETURNING slug')
+        .bind(cat, title, excerpt, cover, content, origin, published, pubAt, t, Number(pm[1])).first();
       if (!r) fail(404, 'Không tìm thấy bài viết.');
+      await linkRuns(Number(pm[1]));
       await markDirty(env);
       return json({ ok: true, id: Number(pm[1]), slug: r.slug });
     }

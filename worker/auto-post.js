@@ -13,6 +13,7 @@ import { fail, json, now, body, str, slugify, sha256 } from './lib.js';
 import { getKv, setKv, markDirty, publish } from './publish.js';
 import { askClaudeText as askRaw } from './ai.js';
 import { POST_CATS, RESERVED_POST_SLUGS, VIDEO_CATS, RESERVED_VIDEO_SLUGS } from '../assets/js/structure.js';
+import { runSmart, failSmart } from './smart.js';
 import { WRITE_PROMPT, SMART_PROMPT, FIND_VIDEO_PROMPT, PICK_VIDEO_PROMPT, VIDEO_PROMPT, COVER_PROMPT } from './auto-post-prompts.js';
 
 const CFG_KEY = 'auto_post';
@@ -101,7 +102,7 @@ async function fixCover(env, post) {
 }
 
 /* ---------- Trang có thật để AI chèn link nội bộ (đọc sitemap.xml của bản dựng hiện tại) ---------- */
-async function sitePaths(env) {
+export async function sitePaths(env) {
   const set = new Set(['/', '/viec-lam-bao-ve', '/cong-ty-tuyen-dung', '/tin-tuc', '/video', ...POST_CATS.map((c) => '/tin-tuc/' + c.slug)]);
   try {
     const r = await env.ASSETS.fetch(new Request('https://vieclambaove.vn/sitemap.xml'));
@@ -115,21 +116,28 @@ async function sitePaths(env) {
 }
 
 // Lọc HTML do AI trả về: bỏ thẻ nguy hiểm/ngoài mẫu, bỏ style, link không có thật thì giữ chữ bỏ link, bỏ dấu gạch dài
-function tidy(html, paths) {
+// keep (Smart content cho bài người viết): giữ ảnh có trong bài gốc (keep.imgs) và link có trong bài gốc (keep.hrefs)
+export function tidy(html, paths, keep = {}) {
+  const val = (attrs, name) => ((attrs.match(new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i')) || []).slice(1).find((x) => x != null) || '');
   return String(html || '')
     .replace(/<(script|style|iframe|object|embed|form|noscript|template)\b[\s\S]*?<\/\1\s*>/gi, '')
-    .replace(/<\/?(script|style|iframe|object|embed|form|meta|link|base|img|h1|html|body|head)\b[^>]*>/gi, '')
+    .replace(/<\/?(script|style|iframe|object|embed|form|meta|link|base|h1|html|body|head)\b[^>]*>/gi, '')
+    .replace(/<img\b([^>]*)>/gi, (_, attrs) => {
+      const src = val(attrs, 'src').replace(/&amp;/g, '&');
+      return keep.imgs?.has(src) ? `<img src="${src.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" alt="${val(attrs, 'alt').replace(/"/g, '&quot;')}" loading="lazy" decoding="async">` : '';
+    })
     .replace(/\s(on[a-z]+|style)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
     .replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (_, attrs, text) => {
       const href = (attrs.match(/href\s*=\s*["']([^"']*)["']/i) || [])[1] || '';
+      if (href && keep.hrefs?.has(href.replace(/&amp;/g, '&')) && !/^\s*(javascript|data):/i.test(href)) return `<a${attrs}>${text}</a>`;
       const p = href.replace(/^https?:\/\/(www\.)?vieclambaove\.vn/i, '').split(/[?#]/)[0].replace(/\/+$/, '') || '/';
       return href.startsWith('/') || /vieclambaove\.vn/i.test(href) ? (paths.has(p) ? `<a href="${p}">${text}</a>` : text) : text;
     })
     .replace(/\s*[—–]\s*/g, ' - ')
     .trim();
 }
-const tag = (s, name) => ((String(s).match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`, 'i')) || [])[1] || '').trim();
-const textLen = (html) => html.replace(/<(svg)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;
+export const tag = (s, name) => ((String(s).match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`, 'i')) || [])[1] || '').trim();
+export const textLen = (html) => html.replace(/<(svg)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&#?\w+;/g, 'x').replace(/\s+/g, ' ').trim().length;
 
 /* ---------- Các bước ---------- */
 async function writeSeo(env, topic, cfg) {
@@ -233,6 +241,17 @@ const RETRY = { retries: { limit: 2, delay: '2 minutes', backoff: 'constant' }, 
 export class AutoPostFlow extends WorkflowEntrypoint {
   async run(event, step) {
     const env = this.env, id = Number(event.payload.topicId);
+    // Nút "Chuyển sang Smart content" / "Nhờ AI sửa" ở Tin tức (worker/smart.js): không tự đăng, người viết xem rồi bấm Lưu
+    if (event.payload.smartId) {
+      const sid = Number(event.payload.smartId);
+      try {
+        await step.do('smart content', { retries: { limit: 1, delay: '5 seconds' }, timeout: '20 minutes' }, ai(async () => { await runSmart(env, sid); return {}; }));
+      } catch (e) {
+        await step.do('ghi lỗi', async () => { await failSmart(env, sid, String(e?.message || e).replace(/^(\w*Error:\s*)+/, '').slice(0, 300)); return {}; });
+        throw e;
+      }
+      return { smart: sid };
+    }
     // Nút "Đổi ảnh đại diện trùng" (quản trị): chỉ đổi ảnh cho bài tự động chưa có ảnh riêng rồi xuất bản
     if (event.payload.fixCovers) {
       const n = await this.fixCovers(step);

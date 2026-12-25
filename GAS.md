@@ -119,6 +119,21 @@ trình duyệt: không gọi server, không đổi D1/Worker, KHÔNG chặn vi�
   chấm theo 160 ký tự đầu nội dung như website; không có tiêu chí ảnh/liên kết (nội dung video không
   nhận HTML).
 
+## IV-f. Nhập Word + Smart content ở Tin tức - thêm 25/12/2026
+
+- Nhập Word (`gas/word-paste-js.html`): nút "Nhập file Word (.docx)", kéo thả file, hoặc dán thẳng từ Word / Google Docs. Bỏ
+  font, màu của Word; giữ tiêu đề (kể cả đoạn in đậm cỡ lớn không dùng kiểu Heading), danh sách, bảng, đậm, nghiêng, link, ảnh
+  kèm chú thích. Khối Meta Title / Meta Description / Từ khoá đầu file điền vào ô còn trống, không để trong bài.
+  Ảnh khi dán lấy từ RTF của clipboard; thiếu ảnh thì báo và nhắc dùng nút nhập file (luôn đủ ảnh, trừ hình vẽ EMF/WMF).
+- Smart content (`gas/smart-content-js.html`, `worker/smart.js`, theo cách làm của adzo): AI dàn bài bằng các khối tv- có sẵn,
+  giữ chữ, ảnh, link; thiếu ảnh hoặc hụt quá 20% chữ thì coi là lỗi. Chạy nền (workflow AutoPostFlow), CHỈ lên website khi bấm Lưu.
+  `posts.content` = bản hiện trên website, `posts.origin` = bản gốc; "Bỏ Smart content" + Lưu là quay về bản gốc.
+  Sửa bằng góp ý (bôi đen đoạn cần sửa) hoặc sửa mã HTML; các bản AI đã làm lưu ở `smart_runs`, dùng lại được.
+  Bài AI viết tự động / bài cũ có khối tv- không có bản gốc: chỉ sửa bằng góp ý hoặc mã HTML.
+  Dùng chung khoá Claude và hướng dẫn smart content ở tab Bài viết tự động.
+- Chi phí AI tính THEO TỪNG BÀI (khách chốt, không theo tháng): cột "Chi phí AI" ở danh sách = tiền AI viết bài (auto_topics) +
+  tiền Smart content (smart_runs, gồm cả lần lỗi). Lượt của bài chưa lưu / đã xoá ghi riêng ở dòng tổng.
+
 ## IV-c. Quảng cáo công ty bảo vệ, link kết nối - thêm 03/12/2026 (khách yêu cầu, sửa lần 3)
 
 - Quảng cáo: bảng `partners`, quyền admin. `slots` = JSON {vị trí: thứ tự}; xếp bằng ↑ ↓ theo từng vị trí. Danh sách vị trí
