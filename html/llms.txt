@@ -6,7 +6,7 @@ Việc Làm Bảo Vệ là nền tảng đăng tin tuyển dụng độc lập, 
 
 ## Trang chính
 - [Trang chủ](https://vieclambaove.vn/): tin bảo vệ mới nhất và tuyển gấp
-- [Việc làm bảo vệ](https://vieclambaove.vn/viec-lam-bao-ve): toàn bộ 137 tin đang tuyển, lọc theo tỉnh, ca làm, mức lương
+- [Việc làm bảo vệ](https://vieclambaove.vn/viec-lam-bao-ve): toàn bộ 129 tin đang tuyển, lọc theo tỉnh, ca làm, mức lương
 - [Nhà tuyển dụng](https://vieclambaove.vn/cong-ty-tuyen-dung): danh sách công ty đang tuyển
 - [Tin tức nghề bảo vệ](https://vieclambaove.vn/tin-tuc)
 - [Cảnh báo lừa đảo](https://vieclambaove.vn/tin-tuc/dau-hieu-cong-ty-bao-ve-lua-dao): dấu hiệu công ty bảo vệ lừa đảo người tìm việc
@@ -48,6 +48,7 @@ Việc Làm Bảo Vệ là nền tảng đăng tin tuyển dụng độc lập, 
 - [Thủ kho](https://vieclambaove.vn/viec-lam-bao-ve-thu-kho)
 
 ## Bài viết
+- [Dịch vụ bảo vệ cuối năm 2026: Tuyển nhân sự Đất Việt](https://vieclambaove.vn/tin-tuc/dich-vu-bao-ve-cuoi-nam-2026-tuyen-nhan-su-dat-viet): Tìm hiểu dịch vụ bảo vệ Đất Việt dịp cuối năm 2026 tại TPHCM, Hà Nội: ca cố định, thời vụ, cơ động, giám sát. Chọn vị trí phù hợp và gọi đăng ký.
 - [Lương giám sát, quản lý khu vực bảo vệ 2026: bao nhiêu?](https://vieclambaove.vn/tin-tuc/luong-giam-sat-quan-ly-khu-vuc-bao-ve): Lương giám sát và quản lý khu vực ngành bảo vệ năm 2026: mức tham khảo, phụ cấp, thưởng, cách tính và điều kiện để lên chức.
 - [Khai giảng khóa đào tạo nghiệp vụ bảo vệ: cần chuẩn bị gì](https://vieclambaove.vn/tin-tuc/khai-giang-khoa-dao-tao-nghiep-vu-bao-ve): Khóa đào tạo nghiệp vụ bảo vệ cho nhân viên mới thường học gì, lễ khai giảng diễn ra thế nào và cần mang theo giấy tờ gì. Hướng dẫn dễ làm theo.
 - [Lương bảo vệ cố định và cơ động: vị trí nào cao hơn?](https://vieclambaove.vn/tin-tuc/luong-bao-ve-co-dinh-va-co-dong): So sánh lương bảo vệ cố định và cơ động: phụ cấp, tiền đêm, tăng ca, ví dụ tính tiền và những điều cần hỏi kỹ trước khi nhận việc.
