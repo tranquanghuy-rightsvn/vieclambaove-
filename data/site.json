@@ -4677,7 +4677,7 @@
    "height": "",
    "desc": "Mô tả công việc:\n- Làm việc theo ca trực được phân công; kiểm soát, bảo vệ ANTT, bảo vệ tài sản, phòng chống cháy nổ\n- Kiểm soát người và phương tiện ra vào khu vực làm việc.\n- Tuần tra, giám sát an ninh, đảm bảo trật tự và an toàn tài sản.\n- Kiểm tra, phát hiện và xử lý kịp thời các tình huống bất thường.\n- Hướng dẫn khách đến liên hệ công tác khi cần thiết.\n- Thực hiện công việc theo sự phân công của quản lý.\nYêu cầu công việc:\n- Ưu tiên người có kinh nghiệm làm công tác bảo vệ.\n- Có phẩm chất đạo đức tốt, chịu khó, trung thực, cẩn thận, hoà nhã, không trong thời gian thi hành kỷ luật hoặc xem xét thi hành kỷ luật và vi phạm pháp luật.\n- Có sức khoẻ tốt, làm việc theo ca.\n- Trình độ văn hoá: Tối thiểu là 9/12.\n- Thu nhập cạnh tranh\n- Thưởng Tháng 13/14, thưởng các ngày lễ, Tết, sinh nhật, kỷ niệm thành lập trường…\n- Đóng đầy đủ BHXH, BHYT, BHTN theo Luật lao động.\n- Phụ cấp ăn trưa\n- Gói bảo hiểm sức khỏe định kỳ hàng năm / bảo hiểm chăm sóc sức khỏe nâng cao.\n- Môi trường làm việc năng động, sáng tạo",
    "phone": "",
-   "views": 2,
+   "views": 3,
    "calls": 0,
    "images": [],
    "source": {
@@ -6087,7 +6087,7 @@
    "height": "",
    "desc": "Mô tả công việc:\nĐảm bảo an ninh trật tự tại các khu vực được phân công\nĐảm bảo hỗ trợ cho cư dân Khu đô thị, công trường đang xây dựng\nThực hiện các công việc khác từ cấp trên.\nYêu cầu công việc:\nCó sức khỏe tốt, chịu khó, không ngại việc, không có hình xăm lộ, không tiền án, tiền sự\nNam/nữ từ 18- 55 tuổi, tốt nghiệp THCS\nMôi trường làm việc chuyên nghiệp, được đào tạo bài bản, có cơ hội thăng tiến\nĐược hưởng các chế độ phúc lợi và ưu đãi từ tập đoàn Vingroup.\nThu nhập hẫn dẫn, chế độ đãi ngộ tốt\nCa làm việc 8 tiếng xoay ca, 1 tháng được nghỉ 4 ngày",
    "phone": "",
-   "views": 1,
+   "views": 2,
    "calls": 0,
    "images": [],
    "source": {
@@ -6958,6 +6958,16 @@
   }
  ],
  "posts": [
+  {
+   "id": "luong-chi-huy-muc-tieu",
+   "img": "/images/posts/luong-chi-huy-muc-tieu-aic56a727f.jpg",
+   "cat": "Bảng lương",
+   "title": "Lương chỉ huy mục tiêu bảo vệ gồm những khoản nào?",
+   "excerpt": "Lương chỉ huy mục tiêu gồm lương chức danh, phụ cấp trách nhiệm, làm thêm, ca đêm, thưởng. Cách đọc bảng lương và ví dụ tính tiền cụ thể.",
+   "read": 9,
+   "date": "27/12/2026",
+   "updatedAt": 1798315303796
+  },
   {
    "id": "phan-mem-quan-ly-ca-truc-bao-ve-camera-giam-sat",
    "img": "/images/posts/phan-mem-quan-ly-ca-truc-bao-ve-camera-giam-sat-aid516f162.jpg",
