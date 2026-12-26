@@ -24,7 +24,8 @@
     "Cần Giờ",
     "Quận 12",
     "Bình Tân",
-    "Quận 6"
+    "Quận 6",
+    "Đà Lạt"
    ]
   },
   {
@@ -3068,6 +3069,36 @@
  ],
  "jobs": [
   {
+   "id": 247,
+   "title": "8 Nhân Viên Bảo Vệ Tp.hcm",
+   "company": "nam-ky",
+   "province": "tp-hcm",
+   "district": "Đà Lạt",
+   "address": "TP. Đà Lạt, Lâm Đồng",
+   "target": "toa-nha",
+   "shift": "",
+   "qty": 1,
+   "salaryMin": 7,
+   "salaryMax": 9,
+   "housing": false,
+   "meals": false,
+   "urgent": false,
+   "tier": "normal",
+   "age": "",
+   "height": "",
+   "desc": "**NAM KỲ SECURITY TUYỂN NHÂN VIÊN BẢO VỆ TẠI TP.HCM**\nBạn đang tìm công việc ổn định, địa điểm làm việc thuận tiện? Ứng tuyển ngay vào các vị trí sau nhé!\n**Địa điểm và thời gian làm việc**\n1 **Trần Hưng Đạo - 2 người**\n228-228A Trần Hưng Đạo, Phường Cầu Ông Lãnh.\nThứ 2-6: ca luân phiên 08h00-16h00 hoặc 12h00-20h00.\nThứ 7-CN: 08h30-18h30.\n2 **Lũy Bán Bích - 1 người**\n710 Lũy Bán Bích, Phường Tân Sơn Nhì.\nThứ 2-6: 08h00-20h00; thứ 7-CN: 08h30-18h30.\n3 **Nguyễn Thị Thập - 1 người**\n422 Nguyễn Thị Thập, Phường Tân Hưng.\n08h30-18h30, làm cả tuần.\n4 **Trần Não - 1 người**\n06 Trần Não, Khu phố 2, Phường An Khánh.\n08h30-18h30, làm cả tuần.\n5 **Lê Văn Việt - 1 người**\n431 Lê Văn Việt, Phường Tăng Nhơn Phú.\n08h30-18h30, làm cả tuần.\n6 **Đường 3/2 - 1 người**\n324 Đường 3/2, Phường Hòa Hưng.\n08h30-18h30, làm cả tuần.\n7 **Quang Trung - 1 người**\n56-58 Quang Trung, Phường Gò Vấp.\n08h30-18h30, làm cả tuần.\n**Yêu cầu:** Nam, nữ phù hợp công việc; có trách nhiệm, trung thực, tác phong nghiêm túc; giao tiếp lịch sự, tinh thần phục vụ tốt. Ưu tiên có kinh nghiệm bảo vệ.\nQuan tâm công việc, hãy liên hệ **Công ty CP Dịch Vụ Bảo Vệ Nam Kỳ** để ứng tuyển nhé!",
+   "phone": "",
+   "views": 0,
+   "calls": 0,
+   "images": [],
+   "source": {
+    "name": "muaban.net"
+   },
+   "postedAt": 1798326119409,
+   "expiresAt": 1800918119409,
+   "updatedAt": 1798326119409
+  },
+  {
    "id": 246,
    "title": "Bảo Vệ Ca Đêm Ở Hoàng Quốc Việt Q7 Lương 9tr",
    "company": "bao-ve-phu-an-viet-nam",
@@ -3147,7 +3178,7 @@
    "height": "",
    "desc": "Mô tả công việc:\n- Thực hiện kiểm soát an ninh tại cổng chính và khu vực xuất nhập hàng hóa đối với nhân sự nữ.\n- Thực hiện nhiệm vụ tuần tra khu vực được phân công, giám sát các chốt bảo vệ đối với nhân sự nam.\n- Đảm bảo an toàn tài sản, hàng hóa và trật tự khu vực làm việc theo quy trình nghiệp vụ của công ty.\n- Thực hiện ghi chép sổ sách bàn giao ca trực đầy đủ, báo cáo kịp thời các tình huống phát sinh cho quản lý.\nYêu cầu công việc:\n- Khả năng đọc viết cơ bản để phục vụ công việc ghi chép nhật ký ca trực.\n- Sức khỏe tốt, tác phong làm việc nghiêm túc, trung thực và có tinh thần trách nhiệm cao.\n- Có khả năng làm việc theo ca, sẵn sàng tuân thủ nội quy lao động và các yêu cầu về an ninh.\n- Ưu tiên ứng viên có tinh thần kỷ luật tốt, biết lắng nghe và phối hợp cùng đồng đội.\nQuyền lợi:\n- Mức lương chi trả từ 8.000.000 đ đến 10.000.000 đ/tháng tùy theo vị trí và ca làm việc.\n- Được cung cấp hai bữa cơm trong ca trực tại nhà ăn công ty.\n- Hỗ trợ chỗ ở miễn phí tại nhà đội dành cho nhân viên có nhu cầu.\n- Tham gia đầy đủ BHXH, BHYT, BHTN theo quy định của pháp luật lao động hiện hành.\n- Mức lương chi trả từ 8.000.000 đ đến 10.000.000 đ/tháng tùy theo vị trí và ca làm việc.\n- Được cung cấp hai bữa cơm trong ca trực tại nhà ăn công ty.\n- Hỗ trợ chỗ ở miễn phí tại nhà đội dành cho nhân viên có nhu cầu.\n- Tham gia đầy đủ BHXH, BHYT, BHTN theo quy định của pháp luật lao động hiện hành.\nKhông yêu cầu",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -3177,7 +3208,7 @@
    "height": "",
    "desc": "## TUYỂN CHỈ HUY & NHÂN VIÊN CƠ ĐỘNG\n**Dự án mới - Quản lý tòa nhà chung cư cao tầng**\n- **Mức lương:** 15.000.000 đồng/tháng\n- **Quy mô đội ngũ:** Quản lý 20 nhân viên bảo vệ\n### Quyền lợi\n- Tham gia BHXH sau 01 tháng làm việc\n- Hỗ trợ ứng lương 100.000 đồng/ngày trong tháng đầu\n- Có nhà đội\n- Hỗ trợ laptop phục vụ công việc nếu chưa có\nỨng tuyển ngay để tham gia dự án mới!",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
@@ -6598,7 +6629,7 @@
    "height": "Cao 1m65",
    "desc": "Mô tả công việc:\nBảo vệ anh ninh, trật tự và an toàn PCCC Công ty\nBảo vệ tài sản của Công ty\nTheo dõi, giám sát, duy trì việc thực hiện nội quy tại Công ty\nĐI LÀM NGAY\nLàm tại: 58 Nguyễn Thông, Phường 9, Quận 3, HCM\n(Chi tiết công việc sẽ được phổ biến khi phỏng vấn và nhận việc)\nPhỏng vấn tại Trụ sở công ty: 18/49 Quốc Lộ 1A, Khu Phố 1, P. Bình Hưng Hòa A, Q. Bình Tân, Tp. HCM (Công ty sơn Expo- gần cầu Bình Thuận)\nYêu cầu công việc:\nKhông xăm mình khoặc bị khuyết tật.\nTác phong nhanh nhẹn, hoạt bát, trung thực, bản lĩnh, tính kỷ luật cao. Không tiền án tiền sự, không vi phạm kỷ luật ở nơi làm trước.\nHồ sơ đầy đủ rõ ràng.\nNam, tuổi từ 30 đến 50; Sức khỏe tốt (Cao 1m65, nặng 60kg trở lên, ngoại hình khá)\nChữ viết rõ ràng, dễ đọc, biết trình bày bằng văn bản như: Viết biên bản, ghi sổ sách bảo vệ...\nLương & điều kiện, địa điểm làm việc:\nThử việc 1 tháng hưởng lương 7.000.000đ\nLương: 7.000.000đ / tháng + 700.000đ tiền chuyên cần\nLàm việc 8 tiếng / 1 ngày / 7 ngày/tuần. (Làm theo chế độ 3 ca, 1 tuần xoay ca 1 lần)\nNgười lao động được tham gia đầy đủ chế độ: BHXH, BHYT, BH thất nghiệp, Bảo hiểm tai nạn 24 / 24h;",
    "phone": "",
-   "views": 0,
+   "views": 1,
    "calls": 0,
    "images": [],
    "source": {
