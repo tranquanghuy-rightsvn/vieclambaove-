@@ -45,7 +45,7 @@ export const POST_CATS = [
   { slug: 'nghiep-vu', name: 'Nghiệp vụ' },
   { slug: 'phong-van', name: 'Phỏng vấn' },
   { slug: 'phap-ly', name: 'Pháp lý' },
-  { slug: 'quang-cao-doanh-nghiep', name: 'Quảng cáo doanh nghiệp', alias: ['tin tức doanh nghiệp'] },
+  { slug: 'tin-tuc-doanh-nghiep', name: 'Tin tức doanh nghiệp', alias: ['quảng cáo doanh nghiệp'] },
   { slug: 'dien-dan-nghe-nghiep', name: 'Diễn đàn nghề nghiệp', alias: ['nghề nghiệp'] }
 ];
 export function postCat(name) {

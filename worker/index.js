@@ -16,7 +16,6 @@ const OLD_301 = {
   // Chuyên mục video đã đổi tên / bỏ (2026-12-28)
   '/video/van-hoa-doanh-nghiep': '/video/quang-cao-doanh-nghiep',
   '/video/tin-tuc-doanh-nghiep': '/video/quang-cao-doanh-nghiep',
-  '/tin-tuc/tin-tuc-doanh-nghiep': '/tin-tuc/quang-cao-doanh-nghiep',
   '/video/phap-luat-doanh-nghiep': '/video',
   '/video/goc-khach-hang': '/video',
   '/video/du-an-tieu-bieu': '/video',
@@ -97,6 +96,8 @@ export default {
     if (/^\/chuyen-muc\/viec-lam-moi-nhat\/?$/.test(url.pathname)) return Response.redirect(url.origin + '/', 301);
     // Bài cũ của site trước còn trên Google: bài cùng chủ đề → 301 sang trang tương ứng, bài lạc chủ đề để 404
     const oldPath = url.pathname.replace(/\/+$/, '');
+    // Tên này chỉ dùng vài giờ ngày 28/12/2026. Trình duyệt có thể còn nhớ 301 chiều ngược lại: dùng 302 + ?v=1 để không lặp vòng
+    if (oldPath === '/tin-tuc/quang-cao-doanh-nghiep') return new Response(null, { status: 302, headers: { location: url.origin + '/tin-tuc/tin-tuc-doanh-nghiep?v=1', 'cache-control': 'no-store' } });
     if (OLD_301[oldPath]) return Response.redirect(url.origin + OLD_301[oldPath], 301);
     if (/^\/cong-ty\/?$/.test(url.pathname)) return Response.redirect(url.origin + '/cong-ty-tuyen-dung' + url.search, 301);
     // Toàn site thống nhất KHÔNG có / cuối: /slug/ → /slug (301, giữ query)
