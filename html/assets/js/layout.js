@@ -48,7 +48,8 @@ export function match(path) {
 export const NAV = [
   ['jobs', '/viec-lam-bao-ve', 'Việc làm'],
   ['blog', '/tin-tuc', 'Tin tức'],
-  ['video', '/video', 'Video']
+  ['video', '/video', 'Video'],
+  ['partners', PARTNER_PAGE, 'Quảng cáo']
 ];
 // Menu con theo sơ đồ website: Việc làm (nhóm > vị trí), Tin tức và Video (chuyên mục)
 const navTopic = (slug) => { const t = TOPICS.find((x) => x.slug === slug); return [topicPath(t), t.short]; };
@@ -58,8 +59,8 @@ const SUBS = {
   blog: { all: ['/tin-tuc', 'Tất cả tin tức'], groups: [{ items: POST_CATS.map((c) => ['/tin-tuc/' + c.slug, c.name]) }] },
   video: { all: ['/video', 'Tất cả video'], groups: [{ items: VIDEO_CATS.map((c) => ['/video/' + c.slug, c.name]) }] }
 };
-const subMenu = (k) => { const m = SUBS[k]; return `<div class="nav-menu ${m.cls || ''}"><a class="nav-all" href="${m.all[0]}">${m.all[1]}</a><div class="nav-cols">${m.groups.map((g) => `<div>${g.head ? `<a class="nav-h" href="${g.head[0]}">${g.head[1]}</a>` : ''}${g.items.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</div>`).join('')}</div></div>`; };
-const drawerSub = (k) => SUBS[k].groups.map((g) => (g.head ? `<a class="sub sub-h" href="${g.head[0]}">${g.head[1]}</a>` : '') + g.items.map(([h, t]) => `<a class="sub${g.head ? ' sub-2' : ''}" href="${h}">${esc(t)}</a>`).join('')).join('');
+const subMenu = (k) => { const m = SUBS[k]; return !m ? '' : `<div class="nav-menu ${m.cls || ''}"><a class="nav-all" href="${m.all[0]}">${m.all[1]}</a><div class="nav-cols">${m.groups.map((g) => `<div>${g.head ? `<a class="nav-h" href="${g.head[0]}">${g.head[1]}</a>` : ''}${g.items.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</div>`).join('')}</div></div>`; };
+const drawerSub = (k) => (SUBS[k]?.groups || []).map((g) => (g.head ? `<a class="sub sub-h" href="${g.head[0]}">${g.head[1]}</a>` : '') + g.items.map(([h, t]) => `<a class="sub${g.head ? ' sub-2' : ''}" href="${h}">${esc(t)}</a>`).join('')).join('');
 
 function acctLink(u) {
   if (!u) return { href: '/dang-nhap', label: 'Đăng nhập' };
