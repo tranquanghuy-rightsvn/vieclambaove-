@@ -96,7 +96,7 @@ export async function crawlDaily(env, opts = {}) {
   const started = now();
   const cats = await categories(env);
   const seen = await getKv(env, 'crawl_seen', {});
-  const { items, stats } = await crawl({ provinces: cats.provinces, seen, pages: opts.pages || 2, max: opts.max || 40 });
+  const { items, stats } = await crawl({ provinces: cats.provinces, seen, pages: opts.pages || 0, max: opts.max || 40 });
   const { created, skipped } = items.length ? await importJobs(env, items) : { created: [], skipped: [] };
   await setKv(env, 'crawl_seen', seen);
   const why = {}; skipped.forEach((x) => (why[x.reason] = (why[x.reason] || 0) + 1));

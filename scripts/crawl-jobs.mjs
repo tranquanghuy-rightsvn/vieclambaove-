@@ -3,7 +3,7 @@
 //   node scripts/crawl-jobs.mjs                 # chạy thử: cào + chuẩn hoá, ghi crawl-out/jobs-<ngày>.json, KHÔNG nhập
 //   node scripts/crawl-jobs.mjs --import        # cào rồi nhập luôn vào website (tin lên ngay, tự xuất bản)
 //   node scripts/crawl-jobs.mjs --import-file crawl-out/jobs-2026-11-24.json   # nhập file đã cào (sau khi xem lại)
-// Tuỳ chọn: --pages 3 (số trang danh sách mỗi nguồn), --max 40 (tối đa tin mỗi nguồn), --only vieclam24h,123job
+// Tuỳ chọn: --pages 3 (số trang danh sách mỗi nguồn, bỏ trống = theo từng nguồn), --max 40 (tối đa tin mỗi nguồn), --only vieclam24h,muaban
 // Khoá quản trị: biến VLBV_ADMIN_KEY hoặc file .admin-key (đã gitignore). Website: biến VLBV_URL.
 // Logic cào nằm ở worker/crawl.js (dùng chung với cron).
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -44,7 +44,7 @@ const seenFile = join(root, 'crawl-out/seen.json');
 const { provinces } = JSON.parse(readFileSync(join(root, 'data/site.json'), 'utf8'));
 const { items, stats, seen } = await crawl({
   provinces, seen: existsSync(seenFile) ? JSON.parse(readFileSync(seenFile, 'utf8')) : {},
-  pages: Number(opt('pages', 2)), max: Number(opt('max', 40)), only: opt('only', '') ? String(opt('only')).split(',') : null, log: (s) => console.log(s)
+  pages: Number(opt('pages', 0)), max: Number(opt('max', 40)), only: opt('only', '') ? String(opt('only')).split(',') : null, log: (s) => console.log(s)
 });
 const file = join(root, `crawl-out/jobs-${today}.json`);
 writeFileSync(file, JSON.stringify(items, null, 1));

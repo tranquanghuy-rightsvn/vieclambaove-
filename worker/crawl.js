@@ -146,12 +146,11 @@ function fromMuaban(html) {
 }
 
 /* ---------------- Nguồn ---------------- */
+// pages: số trang danh sách xem mỗi lượt (tin mới hay bị đẩy xuống trang 3-5). 123job.vn đã bỏ 28/12/2026: robots.txt cấm trang tìm kiếm và chặn máy quét.
 const SOURCES = [
-  { name: 'vieclam24h.vn', list: (p) => `https://vieclam24h.vn/viec-lam-an-ninh-bao-ve-o2.html${p > 1 ? '?page=' + p : ''}`,
+  { name: 'vieclam24h.vn', pages: 5, list: (p) => `https://vieclam24h.vn/viec-lam-an-ninh-bao-ve-o2.html${p > 1 ? '?page=' + p : ''}`,
     links: (h) => [...h.matchAll(/href="(\/[a-z0-9-]+\/[a-z0-9-]+id\d{9}\.html)[?"]/g)].map((m) => 'https://vieclam24h.vn' + m[1]), parse: (h) => { const jp = jsonLd(h); return jp && fromJobPosting(jp); } },
-  { name: '123job.vn', list: (p) => `https://123job.vn/tuyen-dung?q=b%E1%BA%A3o+v%E1%BB%87${p > 1 ? '&page=' + p : ''}`,
-    links: (h) => [...h.matchAll(/href="(https:\/\/123job\.vn\/viec-lam\/[A-Za-z0-9-]+)"/g)].map((m) => m[1]), parse: (h) => { const jp = jsonLd(h); return jp && fromJobPosting(jp); } },
-  { name: 'muaban.net', list: (p) => `https://muaban.net/viec-lam/an-ninh-bao-ve${p > 1 ? '?page=' + p : ''}`,
+  { name: 'muaban.net', pages: 5, list: (p) => `https://muaban.net/viec-lam/an-ninh-bao-ve${p > 1 ? '?page=' + p : ''}`,
     links: (h) => [...h.matchAll(/href="((?:https:\/\/muaban\.net)?\/viec-lam\/an-ninh-bao-ve-[a-z0-9-]+\/[a-z0-9-]+-id\d+)"/g)].map((m) => (m[1].startsWith('http') ? m[1] : 'https://muaban.net' + m[1])), parse: fromMuaban },
   { name: 'careerlink.vn', list: (p) => `https://www.careerlink.vn/viec-lam/k/bao-ve${p > 1 ? '?page=' + p : ''}`,
     links: (h) => [...h.matchAll(/href="(\/tim-viec-lam\/[^"?#]+\/\d{6,})"/g)].map((m) => 'https://www.careerlink.vn' + m[1]), parse: (h) => { const jp = jsonLd(h); return jp && fromJobPosting(jp); } }
@@ -192,7 +191,7 @@ export function normalize(raw, url, source) {
 
 /* ---------------- Chạy một lượt ---------------- */
 // seen: { url: 'YYYY-MM-DD' } các link đã xử lý (khỏi tải lại trong 30 ngày). Trả về tin đã chuẩn hoá + thống kê.
-export async function crawl({ provinces, seen = {}, pages = 2, max = 40, only = null, log = () => {} }) {
+export async function crawl({ provinces, seen = {}, pages = 0, max = 40, only = null, log = () => {} }) {
   PROVINCES = provinces; today = vnDay(); last = 0;
   const items = [], keys = new Set(), stats = {};
   for (const src of SOURCES) {
@@ -200,7 +199,7 @@ export async function crawl({ provinces, seen = {}, pages = 2, max = 40, only = 
     const st = (stats[src.name] = { links: 0, ok: 0, skip: {} });
     const bump = (r) => (st.skip[r] = (st.skip[r] || 0) + 1);
     const urls = new Set();
-    for (let p = 1; p <= pages; p++) {
+    for (let p = 1; p <= (pages || src.pages || 2); p++) {
       try { src.links(await get(src.list(p))).forEach((u) => urls.add(u.split('#')[0])); }
       catch (e) { st.error = `Trang danh sách ${p}: ${e.message}`; break; }
     }
