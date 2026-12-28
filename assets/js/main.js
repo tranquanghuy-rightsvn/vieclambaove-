@@ -1,8 +1,10 @@
 // Điểm vào: khai báo tuyến, vẽ khung trang, xử lý sự kiện chung
 import { $, icon, esc, user, store, toggleSave, applyJob, reportJob, quickProfile, toast, SITE, api, syncMe } from './core.js';
 import { onRender, clean, go } from './router.js';
-import { SITE_LOCKED } from './site-config.js';
+import { SITE_LOCKED, DOMAIN, TEMP_HOST } from './site-config.js';
 import { match, headerHtml, footerHtml, notFoundPage, docTitle, DEFAULT_DESC, cleanLinks, noSlash } from './layout.js';
+
+if (location.hostname === TEMP_HOST) location.replace(DOMAIN + location.pathname + location.search + location.hash);
 
 function setMeta(name, content, attr = 'name') {
   let m = document.head.querySelector(`meta[${attr}="${name}"]`);

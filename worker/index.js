@@ -7,7 +7,7 @@ import { now } from './lib.js';
 import { crawlDaily } from './admin.js';
 // Bài viết tự động chạy nền (Cloudflare Workflows, khai báo ở wrangler.jsonc)
 export { AutoPostFlow } from './auto-post.js';
-import { SITE_LOCKED } from '../assets/js/site-config.js';
+import { SITE_LOCKED, DOMAIN } from '../assets/js/site-config.js';
 
 // URL bài viết của site cũ còn Google index (2026-12-16)
 const OLD_301 = {
@@ -111,7 +111,11 @@ export default {
     } else if (req.method === 'GET' && (await existsLive(env, url.pathname))) {
       // Nội dung vừa duyệt chưa kịp build: trả khung trang (200) để JS vẽ ngay từ dữ liệu trực tiếp
       const shell = await env.ASSETS.fetch(new Request(url.origin + '/_shell'));
-      return new Response(shell.body, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', ...(SITE_LOCKED ? { 'x-robots-tag': 'noindex, nofollow' } : {}) } });
+      // Khung mặc định có noindex + canonical trang chủ: phải bỏ, nếu không Google có thể loại tin/bài mới đăng
+      const html = (await shell.text())
+        .replace(/<meta name="robots"[^>]*>/, SITE_LOCKED ? '<meta name="robots" content="noindex, nofollow">' : '')
+        .replace(/<link rel="canonical"[^>]*>/, () => `<link rel="canonical" href="${encodeURI(DOMAIN + url.pathname.replace(/[^\w/.-]/g, ''))}">`);
+      return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', ...(SITE_LOCKED ? { 'x-robots-tag': 'noindex, nofollow' } : {}) } });
     }
     const nf = await env.ASSETS.fetch(new Request(url.origin + '/_404'));
     return new Response(nf.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });

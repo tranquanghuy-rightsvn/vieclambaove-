@@ -14,7 +14,7 @@ import { crawl, statsText } from '../worker/crawl.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true; };
-const SITE = (process.env.VLBV_URL || 'https://vieclambaove.web100-vn.workers.dev').replace(/\/$/, '');
+const SITE = (process.env.VLBV_URL || 'https://vieclambaove.vn').replace(/\/$/, '');
 const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 /* ---------------- Nhập vào website ---------------- */
 function adminKey() {

@@ -192,7 +192,7 @@ trình duyệt: không gọi server, không đổi D1/Worker, KHÔNG chặn vi�
 
 ## X. Script Properties (tên cố định)
 
-- `WORKER_URL` - gốc website, vd `https://vieclambaove.web100-vn.workers.dev` (không có `/` cuối).
+- `WORKER_URL` - địa chỉ gọi API (không có `/` cuối). Link "Xem website", link bài/tin KHÔNG lấy từ đây mà cố định `https://vieclambaove.vn` (`siteUrl` trong `gas/Code.js`).
 - `ADMIN_API_KEY` - trùng secret `ADMIN_API_KEY` của Worker (`wrangler secret put ADMIN_API_KEY`).
 - `SPREADSHEET_ID` - KHÔNG cần điền, tự tạo lần đầu.
 - Trigger: chạy tay `installTriggers()` 1 lần để cài trigger `dailyExpire` 0h-1h mỗi ngày (giờ VN).
