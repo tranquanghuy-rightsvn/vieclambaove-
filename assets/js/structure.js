@@ -45,7 +45,7 @@ export const POST_CATS = [
   { slug: 'nghiep-vu', name: 'Nghiệp vụ' },
   { slug: 'phong-van', name: 'Phỏng vấn' },
   { slug: 'phap-ly', name: 'Pháp lý' },
-  { slug: 'tin-tuc-doanh-nghiep', name: 'Tin tức doanh nghiệp' },
+  { slug: 'quang-cao-doanh-nghiep', name: 'Quảng cáo doanh nghiệp', alias: ['tin tức doanh nghiệp'] },
   { slug: 'dien-dan-nghe-nghiep', name: 'Diễn đàn nghề nghiệp', alias: ['nghề nghiệp'] }
 ];
 export function postCat(name) {
@@ -57,7 +57,7 @@ export function postCat(name) {
 export const VIDEO_CATS = [
   { slug: 'cam-nang-nghe-nghiep', name: 'Cẩm nang nghề nghiệp' },
   { slug: 'suc-khoe-doi-song', name: 'Sức khoẻ đời sống' },
-  { slug: 'tin-tuc-doanh-nghiep', name: 'Tin tức doanh nghiệp' }
+  { slug: 'quang-cao-doanh-nghiep', name: 'Quảng cáo doanh nghiệp' }
 ];
 export const videoCatBySlug = (s) => VIDEO_CATS.find((c) => c.slug === s) || null;
 

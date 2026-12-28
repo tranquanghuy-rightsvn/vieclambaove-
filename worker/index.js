@@ -14,7 +14,9 @@ const OLD_301 = {
   '/tuyen-bao-ve-van-phong-cong-ty-tai-quan-10': '/viec-lam-bao-ve/quan-10-tp-hcm',
   '/nhan-vien-bao-ve-benh-vien-chuyen-nghiep-lam-cong-viec-gi': '/viec-lam-bao-ve-truong-hoc-benh-vien',
   // Chuyên mục video đã đổi tên / bỏ (2026-12-28)
-  '/video/van-hoa-doanh-nghiep': '/video/tin-tuc-doanh-nghiep',
+  '/video/van-hoa-doanh-nghiep': '/video/quang-cao-doanh-nghiep',
+  '/video/tin-tuc-doanh-nghiep': '/video/quang-cao-doanh-nghiep',
+  '/tin-tuc/tin-tuc-doanh-nghiep': '/tin-tuc/quang-cao-doanh-nghiep',
   '/video/phap-luat-doanh-nghiep': '/video',
   '/video/goc-khach-hang': '/video',
   '/video/du-an-tieu-bieu': '/video',

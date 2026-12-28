@@ -69,7 +69,7 @@ AdSense, danh sách đen, email báo việc mới.
   Tiêu đề (bắt buộc), Mô tả (tuỳ chọn), Hiển thị (bật/tắt).
 - Slug tự sinh từ tiêu đề lúc tạo, BẤT BIẾN (URL `/video/<slug>`).
 - Xoá có bước xác nhận.
-- Chuyên mục (28/12/2026): Cẩm nang nghề nghiệp, Sức khoẻ đời sống, Tin tức doanh nghiệp. Đổi ở `assets/js/structure.js` thì sửa cả ô chọn trong `gas/app.html`.
+- Chuyên mục (28/12/2026): Cẩm nang nghề nghiệp, Sức khoẻ đời sống, Quảng cáo doanh nghiệp (tên cũ: Tin tức doanh nghiệp, đổi ở cả mục Tin tức). Đổi ở `assets/js/structure.js` thì sửa cả ô chọn trong `gas/app.html`.
 - Video tự động (28/12/2026, tab Bài viết tự động, loại Video): quản trị dán link YouTube (mỗi dòng 1 link), Worker lấy tiêu đề
   video qua oEmbed, theo lịch 3h sáng AI viết bài theo tiêu đề rồi đăng. Đã bỏ cách nhập tiêu đề để AI tự tìm video (migration 0025).
 
