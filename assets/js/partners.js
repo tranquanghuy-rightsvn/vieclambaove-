@@ -5,8 +5,9 @@ import { V, esc, icon, company } from './core.js';
 import { PLACES, STRIP, STRIP_SIZES, BOX, ytId } from './ads-data.js';
 
 export const PARTNER_PAGE = '/quang-cao-cong-ty-bao-ve';
-// Công ty đăng nhập thấy ô trống để mua ngay trên trang (assets/js/ad-buy.js)
-export const BUY_PAGE_AD = '/dang-nhap?vai-tro=nha-tuyen-dung';
+// Trang quảng cáo trong quản lý tuyển dụng; chưa đăng nhập thì qua đăng nhập rồi tự về lại trang này
+export const ADS_DESK = '/trang-quan-ly-tuyen-dung/top-cong-ty';
+export const ADS_LOGIN = '/dang-nhap?vai-tro=nha-tuyen-dung&tiep=' + ADS_DESK;
 const live = (a) => !a.expiresAt || a.expiresAt > Date.now();
 
 // Quảng cáo quản trị đặt ở 1 khu vực

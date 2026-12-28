@@ -1977,17 +1977,14 @@ img[src$="blog-tuan-tra.jpg"] { object-position: 50% 75% !important; }
 .pt-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; background: #fff; border-radius: var(--r-card); box-shadow: var(--card-sh); padding: 16px; scroll-margin-top: 90px; }
 .pt-img { aspect-ratio: 16 / 10; background: var(--fill); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .pt-img img { width: 100%; height: 100%; object-fit: contain; }
-.pt-body h2 { font-size: 19px; margin: 0 0 4px; }
+.pt-body h3 { font-size: 19px; margin: 0 0 4px; }
 .pt-title { font-weight: 600; margin: 0 0 6px; }
 .pt-desc { white-space: pre-line; color: var(--txt-2); margin: 0 0 12px; }
 .pt-act { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .pt-cta { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; background: var(--brand); color: #d5d9ec; border-radius: var(--r-card); padding: 24px; }
-.pt-cta h2 { color: #fff; font-size: 20px; margin: 0 0 4px; }
+.pt-cta h1 { color: #fff; font-size: 20px; margin: 0 0 4px; }
 .pt-cta p { margin: 0; }
 .pt-cta > div:first-child { flex: 1 1 520px; }
-.pt-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
-.pt-shots img { display: block; width: 100%; height: auto; border-radius: 8px; }
-@media (max-width: 720px) { .pt-shots { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) {
   .spon-wide .spon-list.n2, .spon-wide .spon-list.n3 { grid-template-columns: 1fr; }
   .pt-row { grid-template-columns: 1fr; gap: 12px; }
@@ -2406,3 +2403,28 @@ mark.ae-hl::after { content: attr(data-n); display: inline-block; margin-left: 3
 .ae-list p { margin: 2px 0 0; }
 .ae-li-acts { display: flex; gap: 12px; margin-top: 2px; }
 .ae-pin[hidden] { display: none; }
+
+/* Trang Quảng cáo: các gói (viền dùng box-shadow vì toàn site ẩn border) */
+.plans-page { padding-top: 20px; padding-bottom: 32px; }
+.plans-page h2 { font-size: 21px; margin: 30px 0 14px; }
+.plans-page .pt-cta h1 { font-size: 27px; margin: 0 0 6px; }
+.plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.plan { display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #fff; border-radius: var(--r-card); box-shadow: var(--card-sh); }
+.plan h3 { font-size: 17px; margin: 0; }
+.plan p { margin: 0; }
+.plan-price b { font-size: 21px; color: var(--pay-c); }
+.plan-price span { color: var(--txt-2); }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--txt-2); }
+.plan li { display: flex; gap: 8px; align-items: flex-start; }
+.plan li .ico { flex: none; margin-top: 3px; }
+.plan-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto !important; padding-top: 4px; }
+.plans-more { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.ad-other { margin-top: 16px; }
+.ad-other ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.ad-other li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 16px; align-items: center; }
+.ad-other li small { display: block; }
+@media (max-width: 640px) { .ad-other li { grid-template-columns: 1fr auto; } .ad-other li > span { grid-column: 1 / -1; } }
+.plan ul { align-content: start; }
+/* Menu 4 mục: thu gọn khoảng cách để đầu trang vừa khung */
+@media (min-width: 961px) { .nav a { padding-inline: 6px; } .mast-act { gap: 6px; } .mast .wrap { gap: 10px; } }
+@media (min-width: 961px) and (max-width: 1060px) { .emp-link { display: none; } }

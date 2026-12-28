@@ -1,6 +1,6 @@
 // API quản trị: chỉ trang admin GAS gọi, xác thực bằng khoá bí mật ADMIN_API_KEY
 // (header Authorization: Bearer <key>). Không dùng cookie, không mở cho trình duyệt.
-import { fail, json, now, DAY, MAX_LIFE, body, str, sha256, slugify, hasLink, normPhone } from './lib.js';
+import { fail, json, now, DAY, MAX_LIFE, body, str, sha256, slugify, hasLink, normPhone, cleanKw } from './lib.js';
 import { createCompany, putImage, IMG_TYPES } from './api.js';
 import { adminAds } from './ads.js';
 import { autoPostAdmin } from './auto-post.js';
@@ -431,7 +431,7 @@ Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
 
   /* ---------- Tin tức (bài viết) ---------- */
   if (p === '/posts' && m === 'GET') {
-    const r = await env.DB.prepare(`SELECT id, slug, cat, title, excerpt, cover, published, views, published_at, created_at, updated_at, LENGTH(content) AS size,
+    const r = await env.DB.prepare(`SELECT id, slug, cat, title, excerpt, kw, cover, published, views, published_at, created_at, updated_at, LENGTH(content) AS size,
       origin != '' OR content LIKE '%class="tv-%' AS smart,
       (SELECT COALESCE(SUM(cost), 0) FROM auto_topics WHERE post_id = posts.id) AS cost_write,
       (SELECT COALESCE(SUM(cost), 0) FROM smart_runs WHERE post_id = posts.id) AS cost_smart FROM posts ORDER BY published_at DESC, id DESC`).all();
@@ -460,6 +460,9 @@ Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
     if (!excerpt) fail(400, 'Vui lòng nhập mô tả ngắn.');
     const content = cleanHtml(b.content);
     if (content.replace(/<[^>]+>/g, '').trim().length < 50) fail(400, 'Nội dung bài quá ngắn.');
+    // Từ khoá SEO: bài Smart content bắt buộc có. Không gửi lên thì giữ nguyên.
+    const kw = b.kw === undefined ? null : cleanKw(b.kw);
+    if (kw === '' && /class="tv-/.test(content)) fail(400, 'Bài Smart content cần có Từ khoá chính.');
     // Bản gốc khi bài đang dùng Smart content ('' = không dùng). Không gửi lên thì giữ nguyên.
     const origin = b.origin === undefined ? null : cleanHtml(b.origin);
     // Lượt AI làm lúc bài chưa lưu: nối vào bài để tính đúng chi phí của bài
@@ -479,16 +482,16 @@ Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
       const base = slugify(b.slug || title).slice(0, 90).replace(/-+$/, '') || 'bai-viet';
       let slug = base;
       for (let i = 2; RESERVED_POST_SLUGS.includes(slug) || await env.DB.prepare('SELECT 1 FROM posts WHERE slug = ?').bind(slug).first(); i++) slug = `${base}-${i}`;
-      const r = await env.DB.prepare('INSERT INTO posts (slug, cat, title, excerpt, cover, content, origin, published, views, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?) RETURNING id, slug')
-        .bind(slug, cat, title, excerpt, cover, content, origin || '', published, pubAt, t, t).first();
+      const r = await env.DB.prepare('INSERT INTO posts (slug, cat, title, excerpt, cover, content, origin, kw, published, views, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?) RETURNING id, slug')
+        .bind(slug, cat, title, excerpt, cover, content, origin || '', kw || '', published, pubAt, t, t).first();
       await linkRuns(r.id);
       await markDirty(env);
       return json({ ok: true, id: r.id, slug: r.slug });
     }
     if (m === 'PUT' && pm[1]) {
       // Đường dẫn (slug) không đổi sau khi tạo: Google và các trang khác đã trỏ tới
-      const r = await env.DB.prepare('UPDATE posts SET cat = ?, title = ?, excerpt = ?, cover = ?, content = ?, origin = COALESCE(?, origin), published = ?, published_at = ?, updated_at = ? WHERE id = ? RETURNING slug')
-        .bind(cat, title, excerpt, cover, content, origin, published, pubAt, t, Number(pm[1])).first();
+      const r = await env.DB.prepare('UPDATE posts SET cat = ?, title = ?, excerpt = ?, cover = ?, content = ?, origin = COALESCE(?, origin), kw = COALESCE(?, kw), published = ?, published_at = ?, updated_at = ? WHERE id = ? RETURNING slug')
+        .bind(cat, title, excerpt, cover, content, origin, kw, published, pubAt, t, Number(pm[1])).first();
       if (!r) fail(404, 'Không tìm thấy bài viết.');
       await linkRuns(Number(pm[1]));
       await markDirty(env);

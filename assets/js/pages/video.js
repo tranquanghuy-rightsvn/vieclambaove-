@@ -3,7 +3,7 @@ import { VIDEO_CATS, videoCatBySlug } from '../structure.js';
 import { V, esc, icon, crumbs, url, pay, activeJobs, company, province, jobThumb, SITE } from '../core.js';
 
 // Chuyên mục video (sơ đồ website mục 4). Video chưa chọn chuyên mục: xếp tạm theo tiêu đề
-export const videoCat = (v) => videoCatBySlug(v.cat) || videoCatBySlug(/sức khỏe|sức khoẻ|ăn uống|giấc ngủ|gia đình/i.test(v.title) ? 'suc-khoe-doi-song' : /hỏi đáp|hỏi nhanh/i.test(v.title) ? 'hoi-dap-nhanh' : 'cam-nang-nghe-nghiep');
+export const videoCat = (v) => videoCatBySlug(v.cat) || videoCatBySlug(/sức khỏe|sức khoẻ|ăn uống|giấc ngủ|gia đình/i.test(v.title) ? 'suc-khoe-doi-song' : /doanh nghiệp/i.test(v.title) ? 'tin-tuc-doanh-nghiep' : 'cam-nang-nghe-nghiep');
 const thumb = (v) => `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg`;
 const vDate = (v) => new Date(v.date).toLocaleDateString('vi-VN');
 export const card = (v) => `<a class="vcard" href="/video/${v.slug}">

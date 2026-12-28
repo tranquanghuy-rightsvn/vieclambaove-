@@ -1,12 +1,40 @@
-import { esc, icon, crumbs } from '../core.js';
-import { allAds, PARTNER_PAGE, BUY_PAGE_AD } from '../partners.js';
+import { esc, icon, crumbs, user } from '../core.js';
+import { allAds, PARTNER_PAGE, ADS_DESK, ADS_LOGIN } from '../partners.js';
+import { PLACES, PLACE_IDS, TOP_ROW_PRICES, AD_DAYS_MAX, vnd } from '../ads-data.js';
+import { EDIT_FREE, EDIT_PRICE } from '../company-page-data.js';
+
+// Mỗi gói: hợp với nhu cầu nào (tên, vị trí, giá lấy từ bảng giá PLACES)
+const FIT = {
+  top: 'Đưa logo và tên công ty vào nhóm nổi bật trên trang chủ. Hiện ngay sau khi mua.',
+  'trang-chu': 'Hình ngang cả bề rộng trang chủ, bấm vào mở tin tuyển dụng của công ty.',
+  'trang-chu-khung': 'Một hình dọc lớn, chỉ dành cho 1 công ty tại một thời điểm.',
+  'tin-tuc': 'Tiếp cận người đang đọc về lương, nghiệp vụ và kinh nghiệm xin việc.',
+  video: 'Hình ngang trên đầu trang video nghề bảo vệ.',
+  'video-o': 'Đưa video YouTube giới thiệu công ty lên đầu danh sách video.',
+  'trang-con': 'Hiện cạnh tin tuyển dụng, đúng lúc ứng viên đang chọn việc.'
+};
+const priceOf = (id) => (id === 'top' ? `${vnd(Math.min(...TOP_ROW_PRICES))} - ${vnd(Math.max(...TOP_ROW_PRICES))}` : vnd(PLACES[id].price));
+
+// Nút tới trang quảng cáo trong quản lý tuyển dụng, tuỳ người xem
+function buyBtn(cls, label) {
+  const u = user();
+  if (u && u.role !== 'employer') return `<button type="button" class="${cls}" data-toast="Bạn đang dùng tài khoản người tìm việc. Hãy đăng xuất rồi đăng nhập tài khoản nhà tuyển dụng để mua quảng cáo.">${label}</button>`;
+  return `<a class="${cls}" href="${u ? ADS_DESK : ADS_LOGIN}">${label}</a>`;
+}
 
 export default function () {
   const list = allAds();
+  const plan = (id) => { const p = PLACES[id]; return `<article class="plan">
+      <h3>${esc(p.name)}</h3>
+      <p class="plan-price"><b>${priceOf(id)}</b><span>/ngày</span></p>
+      <p>${FIT[id] || ''}</p>
+      <ul><li>${icon('pin', 'ico-s')}<span>${esc(p.where)}</span></li><li>${icon('list', 'ico-s')}<span>${p.n} vị trí</span></li></ul>
+      <p class="plan-act">${buyBtn('btn btn-primary btn-s', 'Đăng ký gói')}<a class="btn btn-soft btn-s" href="${p.page}">Xem vị trí</a></p>
+    </article>`; };
   const row = (a) => `<article class="pt-row" id="cty-${a.id}">
     <div class="pt-img">${a.img ? `<img src="${esc(a.img)}" alt="${esc(a.name)}" loading="lazy">` : `<span class="spon-ph">${icon('shield')}</span>`}</div>
     <div class="pt-body">
-      <h2>${esc(a.name)}</h2>
+      <h3>${esc(a.name)}</h3>
       ${a.title ? `<p class="pt-title">${esc(a.title)}</p>` : ''}
       ${a.desc ? `<p class="pt-desc">${esc(a.desc)}</p>` : ''}
       <p class="pt-act">
@@ -16,19 +44,23 @@ export default function () {
     </div>
   </article>`;
   return {
-    nav: 'partners', title: 'Quảng cáo công ty bảo vệ', canonical: PARTNER_PAGE,
-    desc: 'Giới thiệu các công ty bảo vệ, công ty dịch vụ bảo vệ. Đặt quảng cáo tại trang tin tức và video của Việc Làm Bảo Vệ.',
-    html: `<div class="wrap" style="padding-top:20px">
-      ${crumbs([['Trang chủ', '/'], ['Quảng cáo công ty bảo vệ', null]])}
-      <h1 class="page-h">Quảng cáo công ty bảo vệ</h1>
-      <p class="mute">Nội dung do công ty đặt quảng cáo cung cấp.</p>
-      <div class="pt-list">${list.length ? list.map(row).join('') : '<div class="empty"><h3>Chưa có công ty quảng cáo</h3><p class="mute">Công ty của bạn có thể xuất hiện đầu tiên tại đây.</p></div>'}</div>
+    nav: 'partners', title: 'Quảng cáo công ty bảo vệ: các gói và bảng giá', canonical: PARTNER_PAGE,
+    desc: 'Các gói quảng cáo dành cho công ty bảo vệ trên Việc Làm Bảo Vệ: vị trí hiển thị, giá theo ngày và cách đăng ký.',
+    html: `<div class="wrap plans-page">
+      ${crumbs([['Trang chủ', '/'], ['Quảng cáo', null]])}
       <section class="pt-cta">
-        <div><h2>Đặt quảng cáo công ty bảo vệ</h2>
-        <p>Hiện ở trang chủ, trang tin tức, trang video, các trang việc làm và trang này. Đăng nhập tài khoản công ty, các ô còn trống hiện ngay trên trang: bấm ô, tải hình, ướm thử rồi thanh toán bằng số dư. Quảng cáo chạy sau khi quản trị duyệt, không duyệt được hoàn tiền.</p>
-        <div class="pt-shots"><img src="/assets/img/ads/vi-tri-tin-tuc.webp" alt="Vị trí quảng cáo ở trang Tin tức" width="1098" height="531" loading="lazy"><img src="/assets/img/ads/vi-tri-video.webp" alt="Vị trí quảng cáo ở trang Video" width="1098" height="531" loading="lazy"></div></div>
-        <p class="pt-act"><a class="btn btn-gold" href="${BUY_PAGE_AD}">${icon('star')}Đăng nhập để mua quảng cáo</a><a class="btn btn-ghost" href="tel:0986864878">${icon('phone')}09 86 86 48 78</a><a class="btn btn-ghost" href="mailto:vieclambaove@gmail.com">${icon('send')}Gửi email</a></p>
+        <div><h1>Quảng cáo công ty bảo vệ</h1>
+        <p>Đưa công ty và tin tuyển dụng của bạn tới người đang tìm việc bảo vệ. Chọn vị trí, chọn số ngày (1 đến ${AD_DAYS_MAX}), trả theo ngày.</p></div>
+        <p class="pt-act">${buyBtn('btn btn-gold', icon('star') + (user()?.role === 'employer' ? 'Vào trang quảng cáo' : 'Đăng nhập để đăng ký gói'))}<a class="btn btn-ghost" href="tel:0986864878">${icon('phone')}09 86 86 48 78</a></p>
       </section>
+      <h2>Các gói quảng cáo</h2>
+      <div class="plans">${PLACE_IDS.map(plan).join('')}</div>
+      <h2>Cách đăng ký</h2>
+      <ol class="pay-steps"><li><b>1</b>Đăng nhập tài khoản nhà tuyển dụng</li><li><b>2</b>Nạp tiền bằng mã QR</li><li><b>3</b>Chọn vị trí, số ngày, tải hình</li><li><b>4</b>Quảng cáo chạy sau khi được duyệt</li></ol>
+      <p class="mute">Top công ty tiêu biểu hiện ngay, không cần duyệt. Quảng cáo không được duyệt sẽ được hoàn tiền vào số dư.</p>
+      <h2>Dịch vụ khác cho nhà tuyển dụng</h2>
+      <ul class="plans-more"><li><b>Đăng tin tuyển dụng:</b> miễn phí.</li><li><b>Trang công ty bằng AI:</b> ${EDIT_FREE} lượt miễn phí, sau đó ${vnd(EDIT_PRICE)}/lần.</li></ul>
+      ${list.length ? `<h2>Công ty đang quảng cáo</h2><p class="mute">Nội dung do công ty đặt quảng cáo cung cấp.</p><div class="pt-list">${list.map(row).join('')}</div>` : ''}
     </div>`
   };
 }

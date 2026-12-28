@@ -2,10 +2,10 @@
 // bằng các khối tv- của assets/css/article.css, giữ nguyên chữ, ảnh, link của người viết.
 // Chạy nền bằng workflow AutoPostFlow (GAS chỉ chờ được khoảng 1 phút, AI cần vài phút); trang quản trị hỏi kết quả vài giây 1 lần.
 // Kết quả CHƯA lên website: người viết xem trước rồi bấm Lưu bài viết.
-import { fail, json, now, body, str } from './lib.js';
+import { fail, json, now, body, str, cleanKw } from './lib.js';
 import { askClaudeText } from './ai.js';
 import { autoCfg, sitePaths, tidy, tag, textLen } from './auto-post.js';
-import { SMART_PROMPT, SMART_POST_RULES, SMART_EDIT_RULES } from './auto-post-prompts.js';
+import { SMART_PROMPT, SMART_POST_RULES, SMART_EDIT_RULES, seoRules } from './auto-post-prompts.js';
 
 const STUCK = 45 * 60 * 1000;
 const MAX = 200000;
@@ -21,7 +21,9 @@ export async function runSmart(env, id) {
   const edit = r.kind === 'edit';
   const system = `${cfg.smart || SMART_PROMPT}\n\n${SMART_POST_RULES}${edit ? '\n\n' + SMART_EDIT_RULES : ''}`;
   const user = `TIÊU ĐỀ BÀI (đã có trên trang, không lặp lại): ${r.title}
-
+${r.kw ? `
+${seoRules(r.kw, r.descr)}
+` : ''}
 ${edit ? 'BẢN SMART CONTENT HIỆN TẠI' : 'BÀI VIẾT'} (HTML):
 <bai_viet>
 ${r.source}
@@ -63,15 +65,17 @@ export async function smartAdmin(req, env, p, m) {
   if (p === '/posts/smart' && m === 'POST') {
     const b = await body(req);
     const title = str(b.title, 200), html = String(b.html || '').trim(), kind = b.kind === 'edit' ? 'edit' : 'new', note = str(b.note, 4000);
+    const kw = cleanKw(b.kw), descr = str(b.desc, 400);
     const key = /^[a-z0-9]{8,40}$/.test(b.key || '') ? b.key : fail(400, 'Thiếu mã bài đang soạn, vui lòng tải lại trang.');
     if (!title) fail(400, 'Vui lòng nhập tiêu đề bài trước.');
+    if (!kw) fail(400, 'Vui lòng nhập Từ khoá chính trước khi dùng Smart content.');
     if (textLen(html) < 200) fail(400, 'Nội dung bài quá ngắn, hãy viết nội dung trước rồi mới chuyển Smart content.');
     if (html.length > MAX) fail(400, 'Bài quá dài để chuyển Smart content.');
     if (/src\s*=\s*["'](data|blob):/i.test(html)) fail(400, 'Còn ảnh chưa tải lên xong, vui lòng chờ vài giây.');
     if (kind === 'edit' && !note) fail(400, 'Hãy ghi góp ý cần sửa.');
     const postId = Number(b.postId) || null;
     if (await env.DB.prepare("SELECT 1 AS x FROM smart_runs WHERE status = 'running' AND created_at > ? AND (draft_key = ? OR post_id = ?)").bind(t - STUCK, key, postId).first('x')) fail(409, 'AI đang làm bài này, vui lòng chờ xong.');
-    const { id } = await env.DB.prepare('INSERT INTO smart_runs (post_id, draft_key, kind, title, note, source, created_at) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id').bind(postId, key, kind, title, note, html, t).first();
+    const { id } = await env.DB.prepare('INSERT INTO smart_runs (post_id, draft_key, kind, title, note, kw, descr, source, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id').bind(postId, key, kind, title, note, kw, descr, html, t).first();
     try { await env.AUTO_POST.create({ id: `smart-${id}-${t}`, params: { smartId: id } }); } catch (e) {
       console.error('smart content', e.message);
       await failSmart(env, id, 'Chưa khởi động được.');

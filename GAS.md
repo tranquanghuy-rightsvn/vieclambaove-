@@ -69,6 +69,9 @@ AdSense, danh sách đen, email báo việc mới.
   Tiêu đề (bắt buộc), Mô tả (tuỳ chọn), Hiển thị (bật/tắt).
 - Slug tự sinh từ tiêu đề lúc tạo, BẤT BIẾN (URL `/video/<slug>`).
 - Xoá có bước xác nhận.
+- Chuyên mục (28/12/2026): Cẩm nang nghề nghiệp, Sức khoẻ đời sống, Tin tức doanh nghiệp. Đổi ở `assets/js/structure.js` thì sửa cả ô chọn trong `gas/app.html`.
+- Video tự động (28/12/2026, tab Bài viết tự động, loại Video): quản trị dán link YouTube (mỗi dòng 1 link), Worker lấy tiêu đề
+  video qua oEmbed, theo lịch 3h sáng AI viết bài theo tiêu đề rồi đăng. Đã bỏ cách nhập tiêu đề để AI tự tìm video (migration 0025).
 
 ## IV-b. Tin tức (bài viết) - thêm 24/11/2026
 
@@ -109,8 +112,10 @@ trình duyệt: không gọi server, không đổi D1/Worker, KHÔNG chặn vi�
   nút nổi "Điểm SEO" góc phải → panel: vòng điểm 0-100, 4 ô thống kê, tiêu chí chia 4 nhóm (✓ đạt /
   ! một phần / ✕ chưa đạt / – không áp dụng, kèm số liệu và gợi ý). Phần hiển thị tìm theo
   `[data-seo]` TRONG `#post-form` / `#video-form`.
-- Ô từ khoá: cụm đầu là từ khoá chính, các cụm sau dấu phẩy là từ khoá phụ. KHÔNG lưu lên website:
-  giữ ở localStorage `vlbv-seo-kw` của máy đang dùng, khoá `post:<đường dẫn>` / `video:<mã YouTube>`.
+- Ô từ khoá: cụm đầu là từ khoá chính, các cụm sau dấu phẩy là từ khoá phụ. Bài viết (28/12/2026): lưu ở
+  `posts.kw` (migration 0026), không hiện trên website; bài Smart content bắt buộc có, gửi kèm cho AI; từ khoá chính trùng bài
+  khác thì cảnh báo ở form, danh sách, bảng điểm và lúc Lưu (vẫn cho lưu). Bài tự động: AI tự chọn, được đưa danh sách đã dùng để tránh.
+  Video: chỉ giữ ở localStorage `vlbv-seo-kw` của máy đang dùng, khoá `video:<mã YouTube>`.
 - Điểm có trọng số (nhóm Bắt buộc 4-10, nhóm khác 2-6), chia tổng trọng số tiêu chí áp dụng được;
   ≥ 80 Tốt · 50-79 Khá · < 50 Cần cải thiện. Tiêu đề trang tính cả " | Việc Làm Bảo Vệ"
   (`layout.docTitle`) 40-65 ký tự, mô tả 120-160, mật độ từ khoá 0,5-2,5%, ≥ 2 tiêu đề mục.
@@ -146,7 +151,7 @@ trình duyệt: không gọi server, không đổi D1/Worker, KHÔNG chặn vi�
 - Công ty chỉ mua được vị trí trống, mỗi lúc giữ 1 vị trí, tối đa 30 ngày/lần, không hoàn tiền.
 - Nạp tiền: công ty tạo lệnh, chuyển khoản theo mã nội dung, quản trị (admin) đối chiếu rồi xác nhận số tiền đã nhận. Chưa tự động đối soát.
 - Tài khoản nhận tiền: quản trị nhập (kv `bank`). Chưa nhập thì chưa nạp được.
-- Bỏ "Quảng cáo" khỏi menu. Khối quảng cáo thủ công (IV-c) chỉ còn ở trang Tin tức và Video.
+- Menu "Quảng cáo" (thêm lại 28/12/2026, ai cũng xem được) mở trang giới thiệu các gói `/quang-cao-cong-ty-bao-ve`. Khối quảng cáo thủ công (IV-c) chỉ còn ở trang Tin tức và Video.
 
 ## V. Công ty, Người dùng website
 

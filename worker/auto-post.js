@@ -5,16 +5,17 @@
 // Chạy nền bằng Cloudflare Workflows: mỗi bước tự thử lại khi lỗi, không bị giới hạn thời gian như 1 lượt gọi API
 // (GAS chỉ chờ được khoảng 1 phút, còn AI viết 1 bài mất vài phút).
 // Chủ đề đã viết (hoặc trùng tiêu đề bài đã có) thì không viết lại.
-// Video (kind = 'video', lịch riêng 3h sáng, mặc định 3 ngày 1 video): Claude tra YouTube → hệ thống kiểm tra video có thật, nhúng được →
-// Claude chọn video sát chủ đề → viết mô tả + nội dung dưới video (văn bản thường, không smart content) → đăng vào bảng videos.
+// Video (kind = 'video', lịch riêng 3h sáng, mặc định 3 ngày 1 video): quản trị dán link YouTube → hệ thống lấy tiêu đề video →
+// Claude viết mô tả + nội dung dưới video theo tiêu đề đó (văn bản thường, không smart content) → đăng vào bảng videos.
 import { WorkflowEntrypoint } from 'cloudflare:workers';
 import { NonRetryableError } from 'cloudflare:workflows';
-import { fail, json, now, body, str, slugify, sha256 } from './lib.js';
+import { fail, json, now, body, str, slugify, sha256, cleanKw, mainKw } from './lib.js';
 import { getKv, setKv, markDirty, publish } from './publish.js';
 import { askClaudeText as askRaw } from './ai.js';
 import { POST_CATS, RESERVED_POST_SLUGS, VIDEO_CATS, RESERVED_VIDEO_SLUGS } from '../assets/js/structure.js';
+import { ytId } from '../assets/js/ads-data.js';
 import { runSmart, failSmart } from './smart.js';
-import { WRITE_PROMPT, SMART_PROMPT, FIND_VIDEO_PROMPT, PICK_VIDEO_PROMPT, VIDEO_PROMPT, COVER_PROMPT } from './auto-post-prompts.js';
+import { WRITE_PROMPT, SMART_PROMPT, seoRules, VIDEO_PROMPT, COVER_PROMPT } from './auto-post-prompts.js';
 
 const CFG_KEY = 'auto_post';
 const DAY_KEY = { post: 'auto_post_day', video: 'auto_video_day' };
@@ -142,7 +143,8 @@ export const textLen = (html) => html.replace(/<(svg)[\s\S]*?<\/\1>/gi, ' ').rep
 /* ---------- Các bước ---------- */
 async function writeSeo(env, topic, cfg) {
   const paths = await sitePaths(env);
-  const titles = (await env.DB.prepare('SELECT title FROM posts ORDER BY id DESC LIMIT 200').all()).results.map((r) => '- ' + r.title);
+  const old = (await env.DB.prepare('SELECT title, kw FROM posts ORDER BY id DESC LIMIT 200').all()).results;
+  const titles = old.map((r) => '- ' + r.title), used = old.map((r) => r.kw.split(',')[0].trim()).filter(Boolean);
   const user = `CHỦ ĐỀ: ${topic.title}
 ${topic.note ? `GHI CHÚ CỦA BAN BIÊN TẬP: ${topic.note}\n` : ''}${topic.cat ? `CHUYÊN MỤC BẮT BUỘC: ${topic.cat}\n` : ''}NGÀY VIẾT: ${new Date(now() + 7 * 3600e3).toISOString().slice(0, 10)} (dùng để nói "năm nay", số liệu phải còn hiệu lực tới ngày này)
 
@@ -151,17 +153,24 @@ DANH SÁCH CHUYÊN MỤC: ${POST_CATS.map((c) => c.name).join(', ')}
 BÀI ĐÃ CÓ TRÊN WEBSITE (không viết trùng nội dung, chọn góc khác nếu chủ đề gần giống):
 ${titles.join('\n') || '(chưa có)'}
 
+TỪ KHOÁ CHÍNH ĐÃ DÙNG (mỗi bài 1 từ khoá chính riêng, không chọn lại):
+${used.join(', ') || '(chưa có)'}
+
+BẮT BUỘC trả thêm <keywords>từ khoá chính, từ khoá phụ 1, từ khoá phụ 2</keywords>. Từ khoá chính là cụm 3 đến 6 chữ người tìm hay gõ, xuất hiện nguyên cụm trong SEO title, meta description, slug, đoạn mở đầu, ít nhất 1 H2 và phần kết.
+
 DANH SÁCH TRANG CÓ THẬT (chỉ được đặt link tới các đường dẫn này):
 ${[...paths].join('\n')}`;
   const out = await askClaudeText(env, cfg.write || WRITE_PROMPT, user, { web: cfg.web !== false }, topic.id);
-  const r = { seoTitle: tag(out, 'seo_title'), meta: tag(out, 'meta_description'), slug: slugify(tag(out, 'slug')), cat: tag(out, 'category'), h1: tag(out, 'h1'), md: tag(out, 'article') };
+  const r = { seoTitle: tag(out, 'seo_title'), meta: tag(out, 'meta_description'), slug: slugify(tag(out, 'slug')), kw: cleanKw(tag(out, 'keywords')), cat: tag(out, 'category'), h1: tag(out, 'h1'), md: tag(out, 'article') };
   if (!r.seoTitle || !r.md || r.md.length < 1500) throw new Error('AI trả bài thiếu tiêu đề hoặc nội dung quá ngắn.');
+  if (!r.kw) throw new Error('AI trả bài thiếu từ khoá SEO.');
+  if (used.some((k) => mainKw(k) === mainKw(r.kw))) console.warn('từ khoá chính trùng bài khác:', r.kw); // vẫn đăng, trang quản trị hiện cảnh báo
   return r;
 }
 
 async function toSmart(env, a, cfg, topicId) {
   const paths = await sitePaths(env);
-  const out = await askClaudeText(env, cfg.smart || SMART_PROMPT, `TIÊU ĐỀ BÀI (đã có trên trang, không lặp lại): ${a.h1 || a.seoTitle}\n\nBÀI VIẾT (Markdown):\n${a.md}`, {}, topicId);
+  const out = await askClaudeText(env, cfg.smart || SMART_PROMPT, `TIÊU ĐỀ BÀI (đã có trên trang, không lặp lại): ${a.h1 || a.seoTitle}\n\n${seoRules(a.kw, a.meta)}\n\nBÀI VIẾT (Markdown):\n${a.md}`, {}, topicId);
   const html = tidy(tag(out, 'article_html') || out, paths);
   // Bài smart content phải giữ gần đủ chữ của bài gốc (tránh AI cắt bớt)
   const mdLen = a.md.replace(/[#*_>|`\-[\]()]/g, ' ').replace(/\/[a-z0-9/-]+/g, ' ').replace(/\s+/g, ' ').trim().length;
@@ -177,8 +186,8 @@ async function savePost(env, topic, a, html, cover) {
   const base = (a.slug || slugify(title)).slice(0, 90).replace(/-+$/, '') || 'bai-viet';
   let slug = base;
   for (let i = 2; RESERVED_POST_SLUGS.includes(slug) || (await env.DB.prepare('SELECT 1 FROM posts WHERE slug = ?').bind(slug).first()); i++) slug = `${base}-${i}`;
-  const p = await env.DB.prepare('INSERT INTO posts (slug, cat, title, excerpt, cover, content, published, views, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 1, 0, ?, ?, ?) RETURNING id, slug')
-    .bind(slug, cat, title, str(a.meta, 400), cover || '', html, t, t, t).first();
+  const p = await env.DB.prepare('INSERT INTO posts (slug, cat, title, excerpt, cover, content, kw, published, views, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 1, 0, ?, ?, ?) RETURNING id, slug')
+    .bind(slug, cat, title, str(a.meta, 400), cover || '', html, a.kw, t, t, t).first();
   await env.DB.prepare("UPDATE auto_topics SET status = 'done', post_id = ?, error = '', done_at = ? WHERE id = ?").bind(p.id, t, topic.id).run();
   await markDirty(env);
   return p;
@@ -194,36 +203,28 @@ async function ytInfo(id) {
     return { yt: id, ytTitle: String(j.title || ''), channel: String(j.author_name || '') };
   } catch { return null; }
 }
-async function findVideo(env, topic) {
-  const have = new Set((await env.DB.prepare('SELECT youtube_id FROM videos').all()).results.map((r) => r.youtube_id));
-  const out = await askClaudeText(env, FIND_VIDEO_PROMPT, `CHỦ ĐỀ: ${topic.title}${topic.note ? `\nGHI CHÚ: ${topic.note}` : ''}\nVIDEO ĐÃ CÓ TRÊN WEBSITE (không chọn lại): ${[...have].join(', ') || '(chưa có)'}`, { web: true }, topic.id);
-  const ids = [...new Set([...out.matchAll(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})/g)].map((m) => m[1]))].filter((id) => !have.has(id)).slice(0, 8);
-  const real = (await Promise.all(ids.map(ytInfo))).filter(Boolean);
-  if (!real.length) throw new Error('Không tìm được video YouTube phù hợp còn xem được.');
-  const pick = await askClaudeText(env, PICK_VIDEO_PROMPT, `CHỦ ĐỀ: ${topic.title}\nCÁC VIDEO:\n${real.map((v, i) => `${i + 1}. ${v.ytTitle} (kênh ${v.channel})`).join('\n')}`, {}, topic.id);
-  const n = Number(tag(pick, 'chon'));
-  if (!(n >= 1 && n <= real.length)) throw new Error('Không có video YouTube nào hợp chủ đề.');
-  return real[n - 1];
-}
+// Tiêu đề đăng lên website: tiêu đề YouTube bỏ hashtag
+const cleanTitle = (t) => str(t.replace(/(^|\s)#[\p{L}\p{N}_]+/gu, ' ').replace(/\s*[—–]\s*/g, ' - ').replace(/\s+/g, ' ').trim() || t, 150);
 async function writeVideo(env, topic, v, cfg) {
-  const cat = VIDEO_CATS.find((c) => c.slug === topic.cat)?.name || '';
-  const out = await askClaudeText(env, cfg.video || VIDEO_PROMPT, `CHỦ ĐỀ: ${topic.title}\nCHUYÊN MỤC: ${cat || 'tự chọn theo chủ đề'}\nTIÊU ĐỀ VIDEO THẬT TRÊN YOUTUBE: ${v.ytTitle}\nKÊNH: ${v.channel}${topic.note ? `\nGHI CHÚ: ${topic.note}` : ''}`, {}, topic.id);
+  const fixed = VIDEO_CATS.find((c) => c.slug === topic.cat);
+  const out = await askClaudeText(env, cfg.video || VIDEO_PROMPT, `TIÊU ĐỀ VIDEO: ${v.ytTitle}\nKÊNH: ${v.channel}\nCHUYÊN MỤC: ${fixed ? fixed.name : `chọn 1 trong: ${VIDEO_CATS.map((c) => c.name).join(', ')}`}${topic.note ? `\nGHI CHÚ: ${topic.note}` : ''}`, {}, topic.id);
   const content = tag(out, 'noi_dung').replace(/\r/g, '').replace(/\s*[—–]\s*/g, ' - ').trim().slice(0, 20000);
   if (content.length < 800) throw new Error('AI viết nội dung video quá ngắn.');
-  return { content, desc: tag(out, 'mo_ta').replace(/\s*[—–]\s*/g, ' - ').slice(0, 300) };
+  const cat = fixed || VIDEO_CATS.find((c) => slugify(c.name) === slugify(tag(out, 'chuyen_muc')));
+  return { content, desc: tag(out, 'mo_ta').replace(/\s*[—–]\s*/g, ' - ').slice(0, 300), cat: cat?.slug || '' };
 }
+const videoOnSite = async (env, yt) => !!(await env.DB.prepare('SELECT 1 AS x FROM videos WHERE youtube_id = ?').bind(yt).first('x'));
 async function saveVideo(env, topic, v, w) {
   const done = await env.DB.prepare('SELECT video_id FROM auto_topics WHERE id = ? AND video_id IS NOT NULL').bind(topic.id).first('video_id');
   if (done) return (await env.DB.prepare('SELECT id, slug FROM videos WHERE id = ?').bind(done).first()) || { id: done, slug: '' };
-  if (await env.DB.prepare('SELECT 1 AS x FROM videos WHERE youtube_id = ?').bind(v.yt).first('x')) throw new Error('Video này vừa được đăng ở mục khác.');
-  const title = str(topic.title, 150), t = now();
+  if (await videoOnSite(env, v.yt)) throw new Error('Video này vừa được đăng ở mục khác.');
+  const title = cleanTitle(v.ytTitle), t = now();
   const base = slugify(title).slice(0, 70) || 'video';
   let slug = base;
   for (let i = 2; RESERVED_VIDEO_SLUGS.includes(slug) || (await env.DB.prepare('SELECT 1 FROM videos WHERE slug = ?').bind(slug).first()); i++) slug = `${base}-${i}`;
   const descr = str(`${w.desc}${v.channel ? ` Nguồn: kênh YouTube ${v.channel}.` : ''}`, 3000);
-  const cat = VIDEO_CATS.some((c) => c.slug === topic.cat) ? topic.cat : '';
   const r = await env.DB.prepare('INSERT INTO videos (slug, youtube_id, title, descr, content, cat, published, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?) RETURNING id, slug')
-    .bind(slug, v.yt, title, descr, w.content, cat, t, t).first();
+    .bind(slug, v.yt, title, descr, w.content, w.cat, t, t).first();
   await env.DB.prepare("UPDATE auto_topics SET status = 'done', video_id = ?, error = '', done_at = ? WHERE id = ?").bind(r.id, t, topic.id).run();
   await markDirty(env);
   return r;
@@ -267,7 +268,11 @@ export class AutoPostFlow extends WorkflowEntrypoint {
       const cfg = await step.do('đọc cấu hình', async () => autoCfg(env));
       let p;
       if (topic.kind === 'video') {
-        const v = await step.do('1. tìm video YouTube', RETRY, ai(() => findVideo(env, topic)));
+        const v = await step.do('1. lấy tiêu đề video', RETRY, async () => {
+          const x = await ytInfo(topic.yt);
+          if (!x?.ytTitle) throw new Error('Không lấy được tiêu đề: video YouTube không còn xem được hoặc không cho nhúng.');
+          return x;
+        });
         const w = await step.do('2. viết nội dung video', RETRY, ai(() => writeVideo(env, topic, v, cfg)));
         p = await step.do('3. đăng video', () => saveVideo(env, topic, v, w));
       } else {
@@ -324,18 +329,19 @@ async function list(env) {
   });
 }
 
-// Đã có trên website (bài cùng tiêu đề / video cùng tiêu đề) thì bỏ qua
-const existsOnSite = async (env, kind, n) => (await env.DB.prepare(kind === 'video' ? 'SELECT title FROM videos' : 'SELECT title FROM posts').all()).results.some((x) => norm(x.title) === n);
+// Đã có trên website (bài cùng tiêu đề / cùng video YouTube) thì bỏ qua
+const existsOnSite = async (env, t) => (t.kind === 'video' ? videoOnSite(env, t.yt) : (await env.DB.prepare('SELECT title FROM posts').all()).results.some((x) => norm(x.title) === t.norm));
 
 // Lấy 1 chủ đề để viết và khởi động chạy nền
 async function startOne(env, kind, id, t) {
   for (;;) {
     const topic = id ? await env.DB.prepare("SELECT * FROM auto_topics WHERE id = ? AND status IN ('pending', 'failed')").bind(Number(id)).first()
-      : await env.DB.prepare("SELECT * FROM auto_topics WHERE status = 'pending' AND kind = ? ORDER BY id LIMIT 1").bind(kind).first();
-    if (!topic) return { skipped: id ? 'Chủ đề này không ở trạng thái chờ.' : `Hết chủ đề ${kind === 'video' ? 'video' : 'bài viết'} chờ viết.` };
-    if (await existsOnSite(env, topic.kind, topic.norm)) {
-      await env.DB.prepare("UPDATE auto_topics SET status = 'skipped', error = 'Website đã có mục cùng tiêu đề.', done_at = ? WHERE id = ?").bind(t, topic.id).run();
-      if (id) return { skipped: 'Website đã có mục cùng tiêu đề.' };
+      : await env.DB.prepare("SELECT * FROM auto_topics WHERE status = 'pending' AND kind = ? AND (kind != 'video' OR yt != '') ORDER BY id LIMIT 1").bind(kind).first();
+    if (!topic) return { skipped: id ? 'Chủ đề này không ở trạng thái chờ.' : kind === 'video' ? 'Hết video chờ viết bài.' : 'Hết chủ đề bài viết chờ viết.' };
+    if (topic.kind === 'video' && !topic.yt) return { skipped: 'Mục này chưa có link YouTube. Hãy thêm lại bằng link.' };
+    if (await existsOnSite(env, topic)) {
+      await env.DB.prepare("UPDATE auto_topics SET status = 'skipped', error = 'Website đã có mục này.', done_at = ? WHERE id = ?").bind(t, topic.id).run();
+      if (id) return { skipped: 'Website đã có mục này.' };
       continue;
     }
     if (await env.DB.prepare("SELECT 1 AS x FROM auto_topics WHERE status = 'running' AND kind = ?").bind(topic.kind).first('x')) return { skipped: `Đang có ${topic.kind === 'video' ? 'video' : 'bài'} đang viết.` };
@@ -373,12 +379,29 @@ async function start(env, b) {
   return json({ ok: true, ...res });
 }
 
-// Tiêu đề video dạng "Cẩm nang nghề nghiệp: ..." → tách chuyên mục video, bỏ phần đầu
-const loose = (x) => slugify(x).replace(/-va-/g, '-');
-function splitVideoCat(title) {
-  const m = title.match(/^([^:]{4,40}):\s*(.+)$/);
-  const c = m && VIDEO_CATS.find((v) => loose(v.name) === loose(m[1]));
-  return c ? { title: m[2].trim().replace(/^./, (x) => x.toUpperCase()), cat: c.slug } : { title, cat: '' };
+// 1 dòng quản trị dán (có thể kèm chữ) → mã video YouTube
+function lineYt(line) {
+  const u = (line.match(/(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\/\S+/i) || [])[0] || '';
+  return ytId(/^https?:/i.test(u) ? u : 'https://' + u);
+}
+// Thêm video vào hàng chờ: mỗi dòng 1 link YouTube, lấy tiêu đề thật của video làm chủ đề
+async function addVideos(env, b) {
+  const cat = VIDEO_CATS.find((c) => c.slug === b.cat)?.slug || '', note = str(b.note, 1000), t = now();
+  const lines = [...new Set(String(b.lines || '').split('\n').map((x) => x.trim()).filter(Boolean))];
+  if (!lines.length) fail(400, 'Dán ít nhất 1 link YouTube (mỗi dòng 1 link).');
+  if (lines.length > 30) fail(400, 'Mỗi lần thêm tối đa 30 video.');
+  const infos = await Promise.all(lines.map((l) => { const id = lineYt(l); return id ? ytInfo(id) : 'bad'; }));
+  const skipped = [];
+  let added = 0;
+  for (const [i, v] of infos.entries()) {
+    const short = lines[i].slice(0, 80);
+    if (v === 'bad') { skipped.push(short + ' (không phải link YouTube)'); continue; }
+    if (!v || !v.ytTitle) { skipped.push(short + ' (không lấy được tiêu đề: video riêng tư, đã xoá hoặc không cho nhúng)'); continue; }
+    if (await videoOnSite(env, v.yt)) { skipped.push(v.ytTitle + ' (đã có trên website)'); continue; }
+    const r = await env.DB.prepare("INSERT INTO auto_topics (kind, title, norm, yt, cat, note, created_at) VALUES ('video', ?, ?, ?, ?, ?, ?) ON CONFLICT(norm) DO NOTHING").bind(cleanTitle(v.ytTitle), 'yt:' + v.yt, v.yt, cat, note, t).run();
+    if (r.meta.changes) added++; else skipped.push(v.ytTitle + ' (đã có trong danh sách)');
+  }
+  return { added, skipped };
 }
 
 export async function autoPostAdmin(req, env, p, m) {
@@ -392,31 +415,30 @@ export async function autoPostAdmin(req, env, p, m) {
     await env.AUTO_POST.create({ id: 'covers-' + now(), params: { fixCovers: true } });
     return json({ ok: true, count: bad.length });
   }
-  // Thêm nhiều chủ đề: mỗi dòng 1 chủ đề. kind = 'video' thì cat là mã chuyên mục video
+  // Thêm nhiều chủ đề: mỗi dòng 1 chủ đề. kind = 'video': mỗi dòng 1 link YouTube, cat là mã chuyên mục video
   if (p === '/auto-posts/topics' && m === 'POST') {
-    const kind = b.kind === 'video' ? 'video' : 'post';
-    const cat = kind === 'video' ? (VIDEO_CATS.find((c) => c.slug === b.cat)?.slug || '') : (POST_CATS.find((c) => c.name === b.cat)?.name || '');
+    if (b.kind === 'video') { const r = await addVideos(env, b); return json({ ...(await (await list(env)).json()), ...r }); }
+    const cat = POST_CATS.find((c) => c.name === b.cat)?.name || '';
     const note = str(b.note, 1000), t = now();
     const lines = String(b.lines || '').split('\n').map((x) => str(x.replace(/^[-*•\d.)\s]+/, ''), 200)).filter((x) => x.length >= 8);
     if (!lines.length) fail(400, 'Nhập ít nhất 1 chủ đề (mỗi dòng 1 chủ đề, tối thiểu 8 ký tự).');
     if (lines.length > 200) fail(400, 'Mỗi lần thêm tối đa 200 chủ đề.');
-    const onSite = new Set((await env.DB.prepare(kind === 'video' ? 'SELECT title FROM videos' : 'SELECT title FROM posts').all()).results.map((x) => norm(x.title)));
+    const onSite = new Set((await env.DB.prepare('SELECT title FROM posts').all()).results.map((x) => norm(x.title)));
     const skipped = [];
     let added = 0;
     for (const line of lines) {
-      const v = kind === 'video' ? splitVideoCat(line) : { title: line, cat: '' };
-      const n = norm(v.title);
-      if (onSite.has(n)) { skipped.push(v.title + ' (đã có trên website)'); continue; }
-      const r = await env.DB.prepare('INSERT INTO auto_topics (kind, title, norm, cat, note, created_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(norm) DO NOTHING').bind(kind, v.title, n, v.cat || cat, note, t).run();
-      if (r.meta.changes) added++; else skipped.push(v.title + ' (đã có trong danh sách)');
+      const n = norm(line);
+      if (onSite.has(n)) { skipped.push(line + ' (đã có trên website)'); continue; }
+      const r = await env.DB.prepare("INSERT INTO auto_topics (kind, title, norm, cat, note, created_at) VALUES ('post', ?, ?, ?, ?, ?) ON CONFLICT(norm) DO NOTHING").bind(line, n, cat, note, t).run();
+      if (r.meta.changes) added++; else skipped.push(line + ' (đã có trong danh sách)');
     }
     const res = await (await list(env)).json();
     return json({ ...res, added, skipped });
   }
   const tm = p.match(/^\/auto-posts\/topics\/(\d+)(\/retry)?$/);
   if (tm && m === 'POST' && tm[2]) {
-    const r = await env.DB.prepare("UPDATE auto_topics SET status = 'pending', error = '', run_id = '' WHERE id = ? AND status IN ('failed', 'skipped')").bind(Number(tm[1])).run();
-    if (!r.meta.changes) fail(409, 'Chỉ đưa lại vào hàng chờ được chủ đề bị lỗi hoặc bị bỏ qua.');
+    const r = await env.DB.prepare("UPDATE auto_topics SET status = 'pending', error = '', run_id = '' WHERE id = ? AND status IN ('failed', 'skipped') AND (kind != 'video' OR yt != '')").bind(Number(tm[1])).run();
+    if (!r.meta.changes) fail(409, 'Chỉ đưa lại vào hàng chờ được mục bị lỗi hoặc bị bỏ qua (video phải có link YouTube).');
     return list(env);
   }
   if (tm && !tm[2] && m === 'DELETE') {

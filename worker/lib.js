@@ -133,3 +133,8 @@ export async function rateLimit(req, key, limit, windowSec) {
   await cache.put(url, new Response(String(n), { headers: { 'cache-control': `max-age=${windowSec}` } }));
 }
 export const ipHash = async (req) => sha256(req.headers.get('cf-connecting-ip') || 'local');
+
+// Từ khoá SEO "chính, phụ 1, phụ 2": dọn khoảng trắng, bỏ cụm trống và cụm lặp
+export const cleanKw = (s) => [...new Set(String(s || '').replace(/[\r\n;]+/g, ',').split(',').map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean))].join(', ').slice(0, 300);
+// So trùng từ khoá chính: không phân biệt hoa thường, cách đặt dấu (khoá / khóa)
+export const mainKw = (s) => slugify(cleanKw(s).split(',')[0] || '');

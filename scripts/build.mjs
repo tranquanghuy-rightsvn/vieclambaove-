@@ -106,7 +106,7 @@ const pub = [];          // [path, lastmod, inSitemap]: trang dựng tĩnh; ch�
 const add = (path, lastmod = BUILT, map = true) => pub.push([path, lastmod, map]);
 const live = V.jobs.filter((j) => !j.expiresAt || j.expiresAt > BUILT); // tin còn hạn lúc dựng
 const newest = (jobs) => Math.max(0, ...jobs.map((j) => j.updatedAt || j.postedAt || 0)) || BUILT;
-add('/', newest(live)); add('/viec-lam-bao-ve', newest(live)); add('/tin-tuc'); add('/quang-cao-cong-ty-bao-ve', BUILT, !!((V.partners || []).length || (V.spots || []).some((x) => x.place && x.place !== 'top'))); add('/video', (V.videos || []).length ? undefined : BUILT, !!(V.videos || []).length); add('/cong-ty-tuyen-dung');
+add('/', newest(live)); add('/viec-lam-bao-ve', newest(live)); add('/tin-tuc'); add('/quang-cao-cong-ty-bao-ve'); add('/video', (V.videos || []).length ? undefined : BUILT, !!(V.videos || []).length); add('/cong-ty-tuyen-dung');
 ['dieu-khoan', 'bao-mat', 'quy-che', 'lien-he'].forEach((s) => add('/chinh-sach/' + s));
 V.provinces.forEach((p) => {
   const pj = live.filter((j) => j.province === p.slug);
@@ -177,6 +177,7 @@ write('/llms.txt', [
   L('Việc làm bảo vệ', '/viec-lam-bao-ve', `toàn bộ ${live.length} tin đang tuyển, lọc theo tỉnh, ca làm, mức lương`),
   L('Nhà tuyển dụng', '/cong-ty-tuyen-dung', 'danh sách công ty đang tuyển'),
   L('Tin tức nghề bảo vệ', '/tin-tuc'),
+  L('Quảng cáo', '/quang-cao-cong-ty-bao-ve', 'các gói quảng cáo và bảng giá cho công ty bảo vệ'),
   L('Cảnh báo lừa đảo', '/tin-tuc/dau-hieu-cong-ty-bao-ve-lua-dao', 'dấu hiệu công ty bảo vệ lừa đảo người tìm việc'),
   '',
   '## Việc làm theo tỉnh',

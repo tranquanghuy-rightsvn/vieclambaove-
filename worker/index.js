@@ -12,7 +12,13 @@ import { SITE_LOCKED } from '../assets/js/site-config.js';
 // URL bài viết của site cũ còn Google index (2026-12-16)
 const OLD_301 = {
   '/tuyen-bao-ve-van-phong-cong-ty-tai-quan-10': '/viec-lam-bao-ve/quan-10-tp-hcm',
-  '/nhan-vien-bao-ve-benh-vien-chuyen-nghiep-lam-cong-viec-gi': '/viec-lam-bao-ve-truong-hoc-benh-vien'
+  '/nhan-vien-bao-ve-benh-vien-chuyen-nghiep-lam-cong-viec-gi': '/viec-lam-bao-ve-truong-hoc-benh-vien',
+  // Chuyên mục video đã đổi tên / bỏ (2026-12-28)
+  '/video/van-hoa-doanh-nghiep': '/video/tin-tuc-doanh-nghiep',
+  '/video/phap-luat-doanh-nghiep': '/video',
+  '/video/goc-khach-hang': '/video',
+  '/video/du-an-tieu-bieu': '/video',
+  '/video/hoi-dap-nhanh': '/video'
 };
 
 const isTemporaryHost = (url) => url.hostname.endsWith('.workers.dev') || url.hostname === 'localhost' || url.hostname === '127.0.0.1';
