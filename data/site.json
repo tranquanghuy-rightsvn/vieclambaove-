@@ -2740,6 +2740,23 @@
    "aggregated": true
   },
   {
+   "id": "phuong-bao-ve",
+   "name": "Phương Bảo Vệ",
+   "short": "Phương Bảo Vệ",
+   "initials": "P",
+   "color": "#1f2a6b",
+   "phone": "0943370376",
+   "about": "Thông tin công ty được tổng hợp từ tin tuyển dụng công khai.",
+   "size": "",
+   "founded": "",
+   "rating": null,
+   "reviews": 0,
+   "mst": "",
+   "license": "",
+   "verified": false,
+   "aggregated": true
+  },
+  {
    "id": "quan-an-toan-tri",
    "name": "Quán ăn TOÀN TRÍ",
    "short": "Quán ăn TOÀN TRÍ",
@@ -3119,6 +3136,36 @@
   }
  ],
  "jobs": [
+  {
+   "id": 257,
+   "title": "Tuyển Bảo Vệ Trường Học Đường Hoa Lan Quận Phú Nhuận",
+   "company": "phuong-bao-ve",
+   "province": "tp-hcm",
+   "district": "Phú Nhuận",
+   "address": "Quận Phú Nhuận, TP.HCM",
+   "target": "truong-hoc",
+   "shift": "8h",
+   "qty": 1,
+   "salaryMin": 11,
+   "salaryMax": 11,
+   "housing": false,
+   "meals": false,
+   "urgent": false,
+   "tier": "normal",
+   "age": "",
+   "height": "",
+   "desc": "Tuyển bảo vệ Trường Học Đường Hoa Lan Quận Phú Nhuận ( nhận từ 25 đến trên 60 - 65 tuổi)\nCa làm việc: 8h-21h ( ngủ trưa 1,5 tiếng, ai muốn về nhà thì về)\nMô tả công việc:\nMục tiêu bảo vệ trường học tư, là trường dạy nghề nên chủ yếu có khách vào chiều tối\nCông việc bao nhàn, ngồi trong nhà, mát mẻ, ít xe, người lớn tuổi làm bình thường. Nhiều khi cũng không có việc gì mà ngồi chơi từ sáng đến chiều\nLương thử việc: 7,500,000đ, tăng lương sau 1 tháng thử việc: 7,800,000đ\nỞ đây ai làm quen việc phụ huynh hay cho tiền, quà, bánh, trái cây...\nĐược nghỉ các ngày lễ hàng năm vẫn được hưởng lương.\nCó lương tháng 13\nAnh/chị quan tâm kết Zalo để trao đổi thêm. Zalo 0943 370 376 Phương",
+   "phone": "0943370376",
+   "views": 0,
+   "calls": 0,
+   "images": [],
+   "source": {
+    "name": "muaban.net"
+   },
+   "postedAt": 1798585260310,
+   "expiresAt": 1801177260310,
+   "updatedAt": 1798585260310
+  },
   {
    "id": 256,
    "title": "Tuyển bảo vệ quán trà Bình Thạnh, ca chiều tối 16h - 22h30",
