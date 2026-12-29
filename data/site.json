@@ -146,6 +146,11 @@
    "id": "cua-hang",
    "name": "Cửa hàng",
    "icon": "users"
+  },
+  {
+   "id": "mar-online",
+   "name": "marketing online",
+   "icon": "star"
   }
  ],
  "shifts": [
@@ -3529,7 +3534,7 @@
    "height": "",
    "desc": "Dẫn xe và sắp xếp xe gọn gàng tại bãi xe trước quán. Vui vẻ lịch sự với khách hàng...",
    "phone": "09 66 76 44 22",
-   "views": 1,
+   "views": 2,
    "calls": 0,
    "images": [
     "/images/jobs/239-6ed2c464.jpg"
@@ -4068,7 +4073,7 @@
    "height": "",
    "desc": "- Đảm bảo an ninh, trật tự, an toàn nề nếp nói chung.\n- Hỗ trợ, chỉ đạo BV dịch vụ giám sát ra/ vào nhà máy.\n- Tuần tra giám sát tình hình chung bên trong nhà máy.\n- Làm việc tại nhà máy Vsip2A\n* Kinh nghiệm / Kỹ năng chi tiết:\n- Tốt nghiệp THCS trở lên.\n- Không yêu cầu kinh nghiệm\n- Bộ đội xuất ngủ hoặc có kinh nghiệm ở vị trí tương đương là một lợi thế.",
    "phone": "",
-   "views": 1,
+   "views": 2,
    "calls": 0,
    "images": [],
    "source": {
@@ -5760,36 +5765,6 @@
    "updatedAt": 1796252513014
   },
   {
-   "id": 160,
-   "title": "Quận 3 - Bảo Vệ Nam - Trên 40 Tuổi",
-   "company": "am-thuc-hoang-yen-2",
-   "province": "tp-hcm",
-   "district": "Quận 3",
-   "address": "Hồ Chí Minh, Hồ Chí Minh",
-   "target": "toa-nha",
-   "shift": "gay",
-   "qty": 2,
-   "salaryMin": 8,
-   "salaryMax": 9,
-   "housing": false,
-   "meals": false,
-   "urgent": false,
-   "tier": "normal",
-   "age": "",
-   "height": "",
-   "desc": "Mô tả công việc:\nDẫn xe cho khách hàng.\nGiữ vệ sinh khu vực làm việc.\nChào đón khách (giao tiếp lịch sự với khách hàng).\nGiữ xe cho khách hàng.\nLàm theo sự hướng dẫn của cấp trên.\nYêu cầu công việc:\nSức khỏe tốt.\nThời gian làm việc: Ca gãy (9h- 14h, nghỉ ca, 17h- 22h), 1 tuần nghỉ 1 ngày\nLương 8- 9 triệu/ tháng.\nLàm lâu dài có chế độ BHXH, 12 ngày phép/ năm, và phúc lợi (hiếu- hỉ)\nLiên hệ (ĐT/ Zalo): Ms. Quỳnh - 0901346534 hoặc Ms. Huyền 0909538398\nQuà, thưởng lễ tết, du lịch công ty\nLương tháng 13\nTrợ cấp 2 suất cơm, phụ cấp gửi xe, thưởng Tips + Service Charge (500.000- 1.000.000 đ)\nXem xét tăng lương hàng năm\nĐược cấp đồng phục miễn phí",
-   "phone": "0901346534",
-   "views": 1,
-   "calls": 0,
-   "images": [],
-   "source": {
-    "name": "123job.vn"
-   },
-   "postedAt": 1796169600000,
-   "expiresAt": 1798502399999,
-   "updatedAt": 1796252513014
-  },
-  {
    "id": 156,
    "title": "[Tuyển gấp] Nhân Viên Bảo Vệ Nội Bộ ( Làm Việc Tại KCN Vĩnh Lộc)",
    "company": "cong-nghiep-bao-bi-visingpack",
@@ -6478,96 +6453,6 @@
    "postedAt": 1795993329484,
    "expiresAt": 1798585329484,
    "updatedAt": 1795993329484
-  },
-  {
-   "id": 119,
-   "title": "Tuyển Dụng Bảo Vệ Toà Nhà",
-   "company": "cptm-dvbv-ngay-dem-cn-song-han-da-nang",
-   "province": "da-nang",
-   "district": "Ngũ Hành Sơn",
-   "address": "Quận Ngũ Hành Sơn, Đà Nẵng, Ngũ Hành Sơn",
-   "target": "toa-nha",
-   "shift": "",
-   "qty": 6,
-   "salaryMin": 7.5,
-   "salaryMax": 10,
-   "housing": false,
-   "meals": false,
-   "urgent": false,
-   "tier": "normal",
-   "age": "",
-   "height": "",
-   "desc": "Tuần tra, giám sát an ninh toà nhàChụp hình báo cáo(Không liên quan đến hàng hoá, xe cộ)",
-   "phone": "",
-   "views": 2,
-   "calls": 0,
-   "images": [],
-   "source": {
-    "name": "123job.vn"
-   },
-   "postedAt": 1795910400000,
-   "expiresAt": 1798502400000,
-   "updatedAt": 1795993329484
-  },
-  {
-   "id": 118,
-   "title": "Công Ty Bảo Vệ Becatech",
-   "company": "tuyen-dung-bao-ve-becatech",
-   "province": "binh-duong",
-   "district": "Thủ Dầu Một",
-   "address": "Thành phố thủ Dầu Một, Bình Dương",
-   "target": "toa-nha",
-   "shift": "12h",
-   "qty": 1,
-   "salaryMin": 8.5,
-   "salaryMax": 8.5,
-   "housing": false,
-   "meals": false,
-   "urgent": false,
-   "tier": "normal",
-   "age": "",
-   "height": "",
-   "desc": "Tuyển dụng: Nhân viên bảo vệ (08 vị trí)\nĐịa điểm: Tòa nhà chung cư - Thành Phố Mới, BD\nMức lương: 8.250.000đ/ca 12h/tháng\nSố lượng: 08 nhân viên\nMô tả công việc:\n- Trực sảnh, cổng; tiếp nhận và đăng ký nhà thầu; tuần tra an ninh khu vực tòa nhà.\n- Thực hiện các nhiệm vụ bảo vệ khác theo phân công.\nQuyền lợi:\n- Có bố trí nhà đội (chỗ ở tập thể).\n- Đóng BHXH sau 01 tháng làm việc chính thức.\n- Tạm ứng ngày: 100.000đ khi cần.\nYêu cầu hồ sơ & điều kiện:\n- Có CCCD gốc và VNeID mức 2.\n- Hồ sơ bổ sung theo yêu cầu tuyển dụng (chi tiết trao đổi khi phỏng vấn).\nƯu tiên ứng viên có kinh nghiệm bảo vệ chung cư, tác phong chuyên nghiệp, trung thực, sức khỏe tốt.\nCách thức ứng tuyển:\nỨng viên quan tâm vui lòng nộp hồ sơ và ghi rõ vị trí ứng tuyển. Sẵn sàng phỏng vấn và bắt đầu công việc trong thời gian ngắn.",
-   "phone": "",
-   "views": 3,
-   "calls": 0,
-   "images": [],
-   "source": {
-    "name": "muaban.net"
-   },
-   "postedAt": 1795906949229,
-   "expiresAt": 1798498949229,
-   "updatedAt": 1795906949229
-  },
-  {
-   "id": 117,
-   "title": "Bảo Vệ Phòng Gym Cao Cấp Ca Khoán 24 - Bao Nhàn",
-   "company": "song-hoa-long-group",
-   "province": "tp-hcm",
-   "district": "Quận 3",
-   "address": "Phường 2, Quận 3, TP.HCM",
-   "target": "toa-nha",
-   "shift": "",
-   "qty": 1,
-   "salaryMin": 10,
-   "salaryMax": 11,
-   "housing": false,
-   "meals": false,
-   "urgent": false,
-   "tier": "normal",
-   "age": "",
-   "height": "",
-   "desc": "TUYỂN BẢO VỆ TRÔNG COI PHÒNG GYM CAO CẤP\n- CA KHOÁN 24:\n==>> NGÀY TRỰC TỐI NGỦ LẠI COI TÀI SẢN !\nCÔNG VIỆC:\n- Trực an ninh, sắp xếp xe ra vào phòng gym;\n- Khách chủ yếu tập buổi sáng và chiều tối còn cả ngày thảnh thơi...\n- Ca trực khoán 24h, đêm ngủ coi tài sản;\nQUYỀN LỢI:\n- Lương khoán 10,0 - 11,0 triệu/tháng.\n- Hỗ trợ ứng tiền ăn 100.000đ/ngày cho nhân viên khó khăn.\n- Cam kết trả lương đúng ngày, đúng giờ.\n- Tham gia BHXH, BHYT, BHTN nếu có nhu cầu.\n- Không cần kinh nghiệm, được đào tạo.\nCAM KẾT KHÔNG THU PHÍ TUYỂN DỤNG!\n- Công ty bảo vệ chuyên nghiệp, tuyển dụng trực tiếp, không phải môi giới.\n- 100% miễn phí, không thu bất kỳ khoản nào từ người lao động.\nLIÊN HỆ TRỰC TIẾP: 090908**** Hiện số Đã sao chép\nMr. Trí - Phòng Nhân sự\nĐăng ký hôm nay, có thể đi làm ngay ngày mai !\nCÔNG TY CỔ PHẦN DỊCH VỤ BẢO VỆ SONG HỎA LONG\nVăn phòng: 27/18/7 Nguyễn Bỉnh Khiêm, P.1, Q. Gò Vấp, TP.HCM.\nVui lòng gọi trước để hẹn lịch phỏng vấn!",
-   "phone": "",
-   "views": 0,
-   "calls": 0,
-   "images": [],
-   "source": {
-    "name": "muaban.net"
-   },
-   "postedAt": 1795906949229,
-   "expiresAt": 1798498949229,
-   "updatedAt": 1795906949229
   },
   {
    "id": 69,
