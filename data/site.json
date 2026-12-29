@@ -146,11 +146,6 @@
    "id": "cua-hang",
    "name": "Cửa hàng",
    "icon": "users"
-  },
-  {
-   "id": "marketing-online",
-   "name": "Marketing online",
-   "icon": "star"
   }
  ],
  "shifts": [
