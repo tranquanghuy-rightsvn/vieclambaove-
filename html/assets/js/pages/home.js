@@ -38,6 +38,10 @@ export default function () {
     ['Có chỗ ở miễn phí', '/viec-lam-bao-ve?che-do=o', 'bed', count((j) => j.housing)],
     ...RARE.map((id) => V.targets.find((t) => t.id === id)).filter(Boolean).map(tile)];
 
+  // Chia ô đều các hàng (13 ô: 7 + 6, không để 1 ô lẻ ở hàng cuối): mỗi ô biết hàng của nó có mấy ô
+  const perRow = (n, max) => { const rows = Math.ceil(n / max), out = []; for (let r = 0; r < rows; r++) { const k = Math.floor(n / rows) + (r < n % rows ? 1 : 0); for (let i = 0; i < k; i++) out.push(k); } return out; };
+  const rowD = perRow(tiles.length, 7), rowM = perRow(tiles.length, 4);
+
   const html = `
   <section class="hero">
     <img class="hero-img" src="/assets/img/photos/hero-bao-ve-security.webp" alt="" width="1224" height="768" fetchpriority="high" decoding="async" onload="this.classList.add('is-in')">
@@ -58,7 +62,7 @@ export default function () {
   <div class="wrap home">
     <section class="panel-box" aria-labelledby="catH">
       <div class="pb-head"><h2 id="catH">Tìm việc theo loại công việc</h2></div>
-      <div class="tiles">${tiles.map(([t, h, ic, n]) => `<a class="tile" href="${h}"><span class="tile-ic">${icon(ic)}</span><b>${esc(t)}</b><small>${n} việc làm</small></a>`).join('')}</div>
+      <div class="tiles">${tiles.map(([t, h, ic, n], i) => `<a class="tile" style="--d:${rowD[i]};--m:${rowM[i]}" href="${h}"><span class="tile-ic">${icon(ic)}</span><b>${esc(t)}</b><small>${n} việc làm</small></a>`).join('')}</div>
     </section>
 
     ${sponHtml('trang-chu')}

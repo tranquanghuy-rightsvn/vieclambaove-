@@ -27,7 +27,19 @@ function prose(text) {
 }
 const plain = (text) => String(text || '').replace(/^#+\s*|^[-*•]\s*/gm, '').replace(/\s+/g, ' ').trim();
 
-export default function ({ params: [slug] }) {
+// Bài soạn bằng trình soạn thảo: file HTML riêng assets/content/video/<slug>.html (dựng tĩnh thì đọc file, chuyển trang thì tải về)
+const cache = {};
+async function loadBody(id) {
+  if (cache[id] != null) return cache[id];
+  try {
+    if (globalThis.__readContent) cache[id] = globalThis.__readContent(`video/${id}.html`);
+    else { const r = await fetch(`/assets/content/video/${id}.html`); cache[id] = r.ok ? await r.text() : ''; }
+  } catch { return ''; }
+  return cache[id];
+}
+const htmlText = (h) => h.replace(/<(svg|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+export default async function ({ params: [slug] }) {
   const all = V.videos || [];
   const cat = videoCatBySlug(slug);
   if (!slug || cat) {
@@ -50,7 +62,8 @@ export default function ({ params: [slug] }) {
   const more = [...all.slice(i + 1), ...all.slice(0, i)].slice(0, 6);
   const latest = activeJobs().slice().sort((a, b) => a.posted - b.posted || b.id - a.id).slice(0, 6);
   const link = SITE + '/video/' + v.slug;
-  const text = plain(v.content);
+  const body = v.html ? await loadBody(v.slug) : prose(v.content);
+  const text = v.html ? htmlText(body) : plain(v.content);
   const desc = (v.desc || text || v.title).slice(0, 160);
   return {
     nav: 'video', title: v.title, desc, canonical: '/video/' + v.slug,
@@ -66,7 +79,7 @@ export default function ({ params: [slug] }) {
           <a class="btn btn-line btn-s" href="https://www.youtube.com/watch?v=${esc(v.yt)}" target="_blank" rel="noopener">${icon('play', 'ico-s')}Xem trên YouTube</a>
         </p>
         ${v.desc ? `<p class="vlead">${esc(v.desc)}</p>` : ''}
-        ${v.content ? `<section class="vtext"><p class="vtext-k">${icon('file', 'ico-s')}Bài viết theo chủ đề video</p><div class="prose vbody">${prose(v.content)}</div></section>` : ''}
+        ${body ? `${v.html ? '<link rel="stylesheet" href="/assets/css/article.css">' : ''}<section class="vtext"><p class="vtext-k">${icon('file', 'ico-s')}Bài viết theo chủ đề video</p><div class="prose ${v.html ? 'post-detail-body' : 'vbody'}">${body}</div></section>` : ''}
         <div class="vcta"><div><b>Đang tìm việc bảo vệ?</b><span>Hàng trăm tin tuyển dụng bảo vệ mới mỗi tuần, ứng tuyển miễn phí.</span></div><a class="btn btn-gold" href="/viec-lam-bao-ve">${icon('search')}Xem việc làm bảo vệ</a></div>
         ${more.length ? `<section class="sec vmore"><div class="sec-head"><h2>Video khác</h2><a class="more" href="/video">Xem tất cả ${icon('arrow', 'ico-s')}</a></div><div class="vgrid">${more.map(card).join('')}</div></section>` : ''}
       </article>
