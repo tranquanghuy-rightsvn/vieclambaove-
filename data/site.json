@@ -3137,6 +3137,36 @@
  ],
  "jobs": [
   {
+   "id": 258,
+   "title": "Nhân Viên Bảo Vệ - Quận 3, TPHCM",
+   "company": "4-oranges-co-ltd",
+   "province": "tp-hcm",
+   "district": "Quận 3",
+   "address": "58 Nguyễn Thông, Phường 9, Phường Xuân Hòa",
+   "target": "toa-nha",
+   "shift": "24h",
+   "qty": 5,
+   "salaryMin": 7.5,
+   "salaryMax": 8,
+   "housing": false,
+   "meals": true,
+   "urgent": false,
+   "tier": "normal",
+   "age": "tuổi từ 30 đến 50",
+   "height": "Cao 1m65",
+   "desc": "Mô tả công việc:\n- Bảo vệ tài sản của Công ty\n- Bảo vệ anh ninh, trật tự và an toàn PCCC Công ty\n- Theo dõi, giám sát, duy trì việc thực hiện nội quy tại Công ty\n- ĐI LÀM NGAY\n(Chi tiết công việc sẽ được phổ biến khi phỏng vấn và nhận việc)\nPhỏng vấn tại Trụ sở công ty: 18/49 Quốc Lộ 1A, Khu Phố 1, P. Bình Hưng Hòa A, Q. Bình Tân, Tp. HCM (Công ty sơn Expo - gần cầu Bình Thuận)\nLàm tại: 58 Nguyễn Thông, Phường 9, Quận 3, HCM\nYêu cầu công việc:\n- Nam, tuổi từ 30 đến 50; Sức khỏe tốt (Cao 1m65, nặng 60kg trở lên, ngoại hình khá)\n- Chữ viết rõ ràng, dễ đọc, biết trình bày bằng văn bản như: Viết biên bản, ghi sổ sách bảo vệ...\n- Tác phong nhanh nhẹn, hoạt bát, trung thực, bản lĩnh, tính kỷ luật cao. Không tiền án tiền sự, không vi phạm kỷ luật ở nơi làm trước.\n- Không xăm mình khoặc bị khuyết tật.\n- Hồ sơ đầy đủ rõ ràng.\nQuyền lợi:\n- Lương & điều kiện, địa điểm làm việc:\n- Lương: 7.000.000đ / tháng + 700.000đ tiền chuyên cần\n- Thử việc 1 tháng hưởng lương 7.000.000đ\n- Làm việc 8 tiếng / 1 ngày / 7 ngày/tuần. (Làm theo chế độ 3 ca, 1 tuần xoay ca 1 lần)\n- Người lao động được tham gia đầy đủ chế độ: BHXH, BHYT, BH thất nghiệp, Bảo hiểm tai nạn 24 / 24h;\n- Lương & điều kiện, địa điểm làm việc:\n- Lương: 7.000.000đ / tháng + 700.000đ tiền chuyên cần\n- Thử việc 1 tháng hưởng lương 7.000.000đ\n- Làm việc 8 tiếng / 1 ngày / 7 ngày/tuần. (Làm theo chế độ 3 ca, 1 tuần xoay ca 1 lần)\n- Người lao động được tham gia đầy đủ chế độ: BHXH, BHYT, BH thất nghiệp, Bảo hiểm tai nạn 24 / 24h;\nKhông yêu cầu",
+   "phone": "",
+   "views": 0,
+   "calls": 0,
+   "images": [],
+   "source": {
+    "name": "vieclam24h.vn"
+   },
+   "postedAt": 1798588800000,
+   "expiresAt": 1801180800000,
+   "updatedAt": 1798671663569
+  },
+  {
    "id": 257,
    "title": "Tuyển Bảo Vệ Trường Học Đường Hoa Lan Quận Phú Nhuận",
    "company": "phuong-bao-ve",
