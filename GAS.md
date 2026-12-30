@@ -70,6 +70,12 @@ AdSense, danh sách đen, email báo việc mới.
 - Slug tự sinh từ tiêu đề lúc tạo, BẤT BIẾN (URL `/video/<slug>`).
 - Xoá có bước xác nhận.
 - Chuyên mục (28/12/2026): Cẩm nang nghề nghiệp, Sức khoẻ đời sống, Quảng cáo doanh nghiệp (tên cũ: Tin tức doanh nghiệp; chỉ đổi ở Video, mục Tin tức vẫn là Tin tức doanh nghiệp). Đổi ở `assets/js/structure.js` thì sửa cả ô chọn trong `gas/app.html`.
+- Soạn bài dưới video (30/12/2026): dùng CHUNG khối soạn thảo với Tin tức (`#content-block`, `mountEditor_()` chuyển khối vào form đang mở,
+  `EDIT_CTX` = post | video): dán / nhập Word, chèn ảnh, HTML, Smart content, chấm SEO. Nội dung là HTML (`videos.content` bắt đầu bằng thẻ),
+  bài cũ dạng văn bản tự đổi sang HTML khi mở form. Xuất bản ra `assets/content/video/<slug>.html`.
+- Từ khoá video lưu ở `videos.kw` (migration 0029), báo trùng xét chung cả bài tin tức và video.
+- Link nội bộ: nút "AI gắn link nội bộ" (cả Tin tức), video chưa có link nào thì tự gắn lúc bấm Lưu. AI chỉ chọn cụm từ có sẵn,
+  máy chèn link (`/posts/smart/links`, `insertLinks` trong `worker/smart.js`) nên không đổi chữ; AI lỗi thì vẫn lưu bài.
 - Video tự động (28/12/2026, tab Bài viết tự động, loại Video): quản trị dán link YouTube (mỗi dòng 1 link), Worker lấy tiêu đề
   video qua oEmbed, theo lịch 3h sáng AI viết bài theo tiêu đề rồi đăng. Đã bỏ cách nhập tiêu đề để AI tự tìm video (migration 0025).
 
@@ -115,7 +121,7 @@ trình duyệt: không gọi server, không đổi D1/Worker, KHÔNG chặn vi�
 - Ô từ khoá: cụm đầu là từ khoá chính, các cụm sau dấu phẩy là từ khoá phụ. Bài viết (28/12/2026): lưu ở
   `posts.kw` (migration 0026), không hiện trên website; bài Smart content bắt buộc có, gửi kèm cho AI; từ khoá chính trùng bài
   khác thì cảnh báo ở form, danh sách, bảng điểm và lúc Lưu (vẫn cho lưu). Bài tự động: AI tự chọn, được đưa danh sách đã dùng để tránh.
-  Video: chỉ giữ ở localStorage `vlbv-seo-kw` của máy đang dùng, khoá `video:<mã YouTube>`.
+  Video: lưu ở `videos.kw` (migration 0029), localStorage chỉ là bản nháp.
 - Điểm có trọng số (nhóm Bắt buộc 4-10, nhóm khác 2-6), chia tổng trọng số tiêu chí áp dụng được;
   ≥ 80 Tốt · 50-79 Khá · < 50 Cần cải thiện. Tiêu đề trang tính cả " | Việc Làm Bảo Vệ"
   (`layout.docTitle`) 40-65 ký tự, mô tả 120-160, mật độ từ khoá 0,5-2,5%, ≥ 2 tiêu đề mục.

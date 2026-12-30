@@ -2,7 +2,7 @@
 //   thay đổi trong D1 → đánh dấu "cần xuất bản" → cron (2 phút/lần) gom dữ liệu thành data/site.json
 //   → commit vào GitHub (Contents API) → CI build sinh lại HTML tĩnh từng trang → deploy.
 // Trình duyệt và Google chỉ đọc file tĩnh do build sinh ra, không đọc D1 trực tiếp.
-import { now, sha256 } from './lib.js';
+import { now, sha256, isHtml } from './lib.js';
 import { publicSpots } from './ads.js';
 
 export async function getKv(env, key, fallback = null) {
@@ -60,7 +60,8 @@ export const publicPost = (p) => ({
 });
 export const POSTS_SQL = 'SELECT * FROM posts WHERE published = 1 ORDER BY published_at DESC, id DESC';
 
-export const publicVideo = (v) => ({ slug: v.slug, yt: v.youtube_id, title: v.title, desc: v.descr, ...(v.cat ? { cat: v.cat } : {}), ...(v.content ? { content: v.content } : {}), date: v.created_at, updatedAt: v.updated_at });
+// Nội dung HTML đi riêng như bài tin tức (file assets/content/video/<slug>.html); văn bản kiểu cũ vẫn nằm trong dữ liệu
+export const publicVideo = (v) => ({ slug: v.slug, yt: v.youtube_id, title: v.title, desc: v.descr, ...(v.cat ? { cat: v.cat } : {}), ...(isHtml(v.content) ? { html: 1 } : v.content ? { content: v.content } : {}), date: v.created_at, updatedAt: v.updated_at });
 
 // Tin công khai: đang hiển thị, chưa hết hạn, công ty không bị khoá
 export const LIVE_SQL = `SELECT j.* FROM jobs j JOIN companies c ON c.id = j.company_id
@@ -82,6 +83,7 @@ export async function buildData(env) {
   const data = { ...cats, companies: cos.results.map(publicCompany), jobs: jobs.results.map(publicJob), videos: videos.results.map(publicVideo), posts: posts.results.map(publicPost), partners: partners.results.map(publicPartner), social, spots };
   // Nội dung bài không đưa vào dữ liệu công khai (nặng); commit thành file riêng khi xuất bản
   Object.defineProperty(data, 'postContents', { value: Object.fromEntries(posts.results.map((p) => [p.slug, p.content])), enumerable: false });
+  Object.defineProperty(data, 'videoContents', { value: Object.fromEntries(videos.results.filter((v) => isHtml(v.content)).map((v) => [v.slug, v.content])), enumerable: false });
   return data;
 }
 
@@ -98,7 +100,7 @@ export async function markDirty(env) {
 /* ---------- /data/site.js trực tiếp từ D1 ---------- */
 // Tăng số này mỗi khi đổi khuôn dữ liệu công khai (thêm/bớt trường, thêm mục như posts):
 // bản đã lưu từ code cũ sẽ tự dựng lại ngay lần đọc đầu tiên sau khi deploy.
-const LIVE_VERSION = 10;
+const LIVE_VERSION = 11;
 export async function buildLive(env) {
   const data = await buildData(env);
   const body = `/* Dữ liệu trực tiếp lúc ${new Date().toISOString()} - không sửa tay */
@@ -127,7 +129,7 @@ export async function serveLive(env, req) {
 /* ---------- GitHub Git Data API: 1 commit / lần xuất bản ---------- */
 const DATA_PATH = 'data/site.json';
 const IMG_DIR = 'html/images/';
-const POST_DIR = 'assets/content/tin-tuc/';
+const POST_DIR = 'assets/content/tin-tuc/', VIDEO_DIR = 'assets/content/video/';
 
 function b64(bytes) {
   let bin = '';
@@ -156,7 +158,7 @@ function wantedImages(data) {
   (data.spots || []).forEach((s) => [s.img, s.imgMd, s.imgSm].forEach((u) => u?.startsWith('/images/') && set.add(u.slice(8))));
   // Ảnh bài tin tức: ảnh đại diện + ảnh chèn trong nội dung
   (data.posts || []).forEach((p) => p.img?.startsWith('/images/') && set.add(p.img.slice(8)));
-  Object.values(data.postContents || {}).forEach((html) => (String(html).match(/\/images\/posts\/[a-z0-9-]+\.(?:jpg|png|webp)/g) || []).forEach((u) => set.add(u.slice(8))));
+  [...Object.values(data.postContents || {}), ...Object.values(data.videoContents || {})].forEach((html) => (String(html).match(/\/images\/posts\/[a-z0-9-]+\.(?:jpg|png|webp)/g) || []).forEach((u) => set.add(u.slice(8))));
   return set;
 }
 
@@ -170,14 +172,15 @@ async function commitOnce(env, data, json) {
   const ref = await gh(env, 'GET', `git/ref/heads/${encodeURIComponent(branch)}`);
   const head = await gh(env, 'GET', `git/commits/${ref.object.sha}`);
   const tree = [{ path: DATA_PATH, mode: '100644', type: 'blob', content: json }];
-  // Nội dung bài tin tức: ghi file cho bài đang hiển thị, xoá file của bài đã ẩn/xoá
-  const postFiles = data.postContents || {};
-  for (const [slug, html] of Object.entries(postFiles)) tree.push({ path: `${POST_DIR}${slug}.html`, mode: '100644', type: 'blob', content: html });
-  try {
-    (await gh(env, 'GET', `contents/${POST_DIR.slice(0, -1)}?ref=${encodeURIComponent(branch)}`))
-      .filter((f) => f.name.endsWith('.html') && !(f.name.slice(0, -5) in postFiles))
-      .forEach((f) => tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null }));
-  } catch (e) { if (e.status !== 404) throw e; }
+  // Nội dung bài tin tức, bài dưới video: ghi file cho bài đang hiển thị, xoá file của bài đã ẩn/xoá
+  for (const [dir, files] of [[POST_DIR, data.postContents || {}], [VIDEO_DIR, data.videoContents || {}]]) {
+    for (const [slug, html] of Object.entries(files)) tree.push({ path: `${dir}${slug}.html`, mode: '100644', type: 'blob', content: html });
+    try {
+      (await gh(env, 'GET', `contents/${dir.slice(0, -1)}?ref=${encodeURIComponent(branch)}`))
+        .filter((f) => f.name.endsWith('.html') && !(f.name.slice(0, -5) in files))
+        .forEach((f) => tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null }));
+    } catch (e) { if (e.status !== 404) throw e; }
+  }
   for (const name of add) {
     const obj = await env.FILES.get('img/' + name);
     if (!obj) continue; // ảnh đã bị xoá khỏi R2 (NTD vừa xoá) - bỏ qua

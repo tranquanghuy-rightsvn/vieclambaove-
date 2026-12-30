@@ -1,10 +1,11 @@
 // API quản trị: chỉ trang admin GAS gọi, xác thực bằng khoá bí mật ADMIN_API_KEY
 // (header Authorization: Bearer <key>). Không dùng cookie, không mở cho trình duyệt.
-import { fail, json, now, DAY, MAX_LIFE, body, str, sha256, slugify, hasLink, normPhone, cleanKw } from './lib.js';
+import { fail, json, now, DAY, MAX_LIFE, body, str, sha256, slugify, hasLink, normPhone, cleanKw, isHtml } from './lib.js';
 import { createCompany, putImage, IMG_TYPES } from './api.js';
 import { adminAds } from './ads.js';
-import { autoPostAdmin } from './auto-post.js';
-import { smartAdmin, smartRuns } from './smart.js';
+import { autoPostAdmin, autoCfg, sitePaths, videoHtml, videoSeo } from './auto-post.js';
+import { VIDEO_PROMPT } from './auto-post-prompts.js';
+import { smartAdmin, smartRuns, linkRuns } from './smart.js';
 import { aiKeyStatus, saveAiKey, askJson } from './ai.js';
 import { VIDEO_CATS, RESERVED_POST_SLUGS, RESERVED_VIDEO_SLUGS } from '../assets/js/structure.js';
 import { markDirty, getKv, setKv, categories, publish, publishStatus, buildData, SLOTS, SOCIALS } from './publish.js';
@@ -372,18 +373,10 @@ async function adminRoute(req, env, url, p) {
   }
 
   // Chỉ dẫn cho AI viết bài dưới video: dựa trên chủ đề, không bịa lời trong video
-const VIDEO_WRITER = `Bạn viết bài cho chuyên trang việc làm bảo vệ vieclambaove.vn. Bài đặt ngay dưới một video YouTube, người đọc là nhân viên bảo vệ (nhiều người mới vào nghề, đọc trên điện thoại).
-Viết một bài tiếng Việt có dấu, 450 đến 700 chữ, theo đúng CHỦ ĐỀ của video (tiêu đề, mô tả). Bạn KHÔNG xem được video: không viết "trong video, tác giả nói...", không trích lời, không bịa số liệu, mức phạt hay điều luật cụ thể. Viết kiến thức chung, đúng thực tế nghề bảo vệ ở Việt Nam, thực tế và dễ làm theo.
-Cách trình bày (văn bản thường, không HTML, không markdown khác):
-- Mở đầu 1 đến 2 đoạn ngắn nói vì sao chủ đề này quan trọng.
-- 3 đến 5 mục, mỗi mục bắt đầu bằng dòng "## Tiêu đề mục", trong mục dùng đoạn văn ngắn và gạch đầu dòng "- ".
-- Kết bằng mục "## Lời khuyên" ngắn.
-- Để trống 1 dòng giữa các đoạn. Câu ngắn, từ ngữ bình dân. Không dùng link, không quảng cáo công ty nào.
-Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
-
 /* ---------- Video YouTube ---------- */
   if (p === '/videos' && m === 'GET') {
-    const r = await env.DB.prepare('SELECT * FROM videos ORDER BY created_at DESC').all();
+    const r = await env.DB.prepare(`SELECT id, slug, youtube_id, title, descr, cat, kw, published, created_at, updated_at, origin != '' OR content LIKE '%class="tv-%' AS smart,
+      (SELECT COALESCE(SUM(cost), 0) FROM auto_topics WHERE video_id = videos.id) + (SELECT COALESCE(SUM(cost), 0) FROM smart_runs WHERE video_id = videos.id) AS cost FROM videos ORDER BY created_at DESC`).all();
     return json({ items: r.results });
   }
   // AI viết bài nội dung theo chủ đề video (tiêu đề, mô tả, chuyên mục); quản trị xem lại rồi mới lưu
@@ -392,12 +385,19 @@ Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
     const title = str(b.title, 150);
     if (!title) fail(400, 'Nhập tiêu đề video trước.');
     const cat = VIDEO_CATS.find((c) => c.slug === b.cat)?.name || '';
-    const r = await askJson(env, VIDEO_WRITER, `Tiêu đề video: ${title}\nChuyên mục: ${cat || 'tự chọn theo tiêu đề'}\nMô tả: ${str(b.desc, 1500) || '(không có)'}`);
-    const content = String(r?.content || '').replace(/\r/g, '').trim().slice(0, 20000);
-    if (content.length < 200) fail(502, 'AI chưa viết được nội dung, vui lòng bấm lại.');
-    return json({ ok: true, content });
+    const kw = cleanKw(b.kw), [cfg, paths] = await Promise.all([autoCfg(env), sitePaths(env)]);
+    const r = await askJson(env, `${cfg.video || VIDEO_PROMPT}\n\nLẦN NÀY trả về JSON thay cho định dạng trả lời ở trên: {"content": "<toàn bộ phần noi_dung>", "keywords": "<từ khoá chính, từ khoá phụ>", "desc": "<mô tả 120 đến 155 ký tự>"}.`,
+      `TIÊU ĐỀ VIDEO: ${title}\nCHUYÊN MỤC: ${cat || 'tự chọn theo tiêu đề'}\nMÔ TẢ: ${str(b.desc, 1500) || '(không có)'}\n\n${await videoSeo(env, kw, paths)}`);
+    const text = String(r?.content || '').replace(/\r/g, '').replace(/\s*[—–]\s*/g, ' - ').trim().slice(0, 20000);
+    if (text.length < 200) fail(502, 'AI chưa viết được nội dung, vui lòng bấm lại.');
+    return json({ ok: true, content: videoHtml(text, paths), kw: kw || cleanKw(r.keywords), desc: str(r.desc, 300) });
   }
   const vm = p.match(/^\/videos(?:\/(\d+))?$/);
+  if (vm && vm[1] && m === 'GET') {
+    const v = await env.DB.prepare('SELECT * FROM videos WHERE id = ?').bind(Number(vm[1])).first();
+    if (!v) fail(404, 'Không tìm thấy video.');
+    return json({ item: v, runs: await smartRuns(env, v.id, 'video_id') });
+  }
   if (vm && (m === 'POST' || m === 'PUT')) {
     const b = await body(req);
     const yt = youtubeId(b.url || b.youtubeId);
@@ -405,20 +405,27 @@ Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
     const title = str(b.title, 150);
     if (!title) fail(400, 'Vui lòng nhập tiêu đề video.');
     const descr = str(b.desc, 3000);
-    const content = String(b.content ?? '').replace(/\r/g, '').trim().slice(0, 20000); // nội dung chi tiết (văn bản, hiển thị đã escape)
+    // HTML từ trình soạn thảo, hoặc văn bản kiểu cũ (hiển thị đã escape). null = giữ nguyên: bản trang quản trị cũ còn mở
+    // không tải nội dung về nữa nên gửi lên ô trống, không được để ghi đè mất bài
+    const raw = String(b.content ?? '').replace(/\r/g, '').trim();
+    const content = isHtml(raw) ? cleanHtml(raw) : raw ? raw.slice(0, 20000) : b.draftKey ? '' : null;
+    const kw = b.kw === undefined ? null : cleanKw(b.kw), origin = b.origin === undefined ? null : cleanHtml(b.origin);
+    if (kw === '' && /class="tv-/.test(content || '')) fail(400, 'Bài Smart content cần có Từ khoá chính.');
     const published = b.published === false ? 0 : 1;
     const cat = VIDEO_CATS.some((c) => c.slug === b.cat) ? b.cat : ''; // chuyên mục video
     if (m === 'POST' && !vm[1]) {
       const base = slugify(title).slice(0, 70) || 'video';
       let slug = base;
       for (let i = 2; RESERVED_VIDEO_SLUGS.includes(slug) || await env.DB.prepare('SELECT 1 FROM videos WHERE slug = ?').bind(slug).first(); i++) slug = `${base}-${i}`;
-      const v = await env.DB.prepare('INSERT INTO videos (slug, youtube_id, title, descr, content, cat, published, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *').bind(slug, yt, title, descr, content, cat, published, t, t).first();
+      const v = await env.DB.prepare('INSERT INTO videos (slug, youtube_id, title, descr, content, origin, kw, cat, published, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, slug').bind(slug, yt, title, descr, content || '', origin || '', kw || '', cat, published, t, t).first();
+      await linkRuns(env, b.draftKey, v.id, 'video_id');
       await markDirty(env);
       return json({ ok: true, item: v });
     }
     if (m === 'PUT' && vm[1]) {
-      const r = await env.DB.prepare('UPDATE videos SET youtube_id = ?, title = ?, descr = ?, content = ?, cat = ?, published = ?, updated_at = ? WHERE id = ?').bind(yt, title, descr, content, cat, published, t, Number(vm[1])).run();
+      const r = await env.DB.prepare('UPDATE videos SET youtube_id = ?, title = ?, descr = ?, content = COALESCE(?, content), origin = COALESCE(?, origin), kw = COALESCE(?, kw), cat = ?, published = ?, updated_at = ? WHERE id = ?').bind(yt, title, descr, content, origin, kw, cat, published, t, Number(vm[1])).run();
       if (!r.meta.changes) fail(404, 'Không tìm thấy video.');
+      await linkRuns(env, b.draftKey, Number(vm[1]), 'video_id');
       await markDirty(env);
       return json({ ok: true });
     }
@@ -436,7 +443,7 @@ Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
       (SELECT COALESCE(SUM(cost), 0) FROM auto_topics WHERE post_id = posts.id) AS cost_write,
       (SELECT COALESCE(SUM(cost), 0) FROM smart_runs WHERE post_id = posts.id) AS cost_smart FROM posts ORDER BY published_at DESC, id DESC`).all();
     // Lượt AI của bài chưa lưu hoặc đã xoá: không thuộc bài nào trong danh sách nhưng vẫn là tiền đã tiêu
-    const other = await env.DB.prepare('SELECT COALESCE(SUM(cost), 0) AS c FROM smart_runs WHERE post_id IS NULL OR post_id NOT IN (SELECT id FROM posts)').first('c');
+    const other = await env.DB.prepare('SELECT COALESCE(SUM(cost), 0) AS c FROM smart_runs WHERE (post_id IS NULL OR post_id NOT IN (SELECT id FROM posts)) AND (video_id IS NULL OR video_id NOT IN (SELECT id FROM videos))').first('c');
     return json({ items: r.results, otherCost: other || 0 });
   }
   // Tải ảnh cho bài (ảnh đại diện / ảnh trong nội dung): JSON { data: "data:image/jpeg;base64,...", name: "<slug gợi ý>" }
@@ -465,8 +472,6 @@ Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
     if (kw === '' && /class="tv-/.test(content)) fail(400, 'Bài Smart content cần có Từ khoá chính.');
     // Bản gốc khi bài đang dùng Smart content ('' = không dùng). Không gửi lên thì giữ nguyên.
     const origin = b.origin === undefined ? null : cleanHtml(b.origin);
-    // Lượt AI làm lúc bài chưa lưu: nối vào bài để tính đúng chi phí của bài
-    const linkRuns = (id) => /^[a-z0-9]{8,40}$/.test(b.draftKey || '') ? env.DB.prepare('UPDATE smart_runs SET post_id = ? WHERE draft_key = ? AND post_id IS NULL').bind(id, b.draftKey).run() : null;
     const cover = str(b.cover, 300);
     if (cover && !/^\/(images\/posts|assets\/img)\/[\w./-]+\.(jpe?g|png|webp)$/i.test(cover)) fail(400, 'Ảnh đại diện không hợp lệ.');
     // Ảnh đã làm ảnh đại diện của bài khác thì không dùng lại (chỉ kiểm khi đổi ảnh: bài cũ lỡ trùng vẫn sửa được nội dung)
@@ -484,7 +489,7 @@ Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
       for (let i = 2; RESERVED_POST_SLUGS.includes(slug) || await env.DB.prepare('SELECT 1 FROM posts WHERE slug = ?').bind(slug).first(); i++) slug = `${base}-${i}`;
       const r = await env.DB.prepare('INSERT INTO posts (slug, cat, title, excerpt, cover, content, origin, kw, published, views, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?) RETURNING id, slug')
         .bind(slug, cat, title, excerpt, cover, content, origin || '', kw || '', published, pubAt, t, t).first();
-      await linkRuns(r.id);
+      await linkRuns(env, b.draftKey, r.id);
       await markDirty(env);
       return json({ ok: true, id: r.id, slug: r.slug });
     }
@@ -493,7 +498,7 @@ Trả về JSON: {"content": "<toàn bộ bài viết>"}.`;
       const r = await env.DB.prepare('UPDATE posts SET cat = ?, title = ?, excerpt = ?, cover = ?, content = ?, origin = COALESCE(?, origin), kw = COALESCE(?, kw), published = ?, published_at = ?, updated_at = ? WHERE id = ? RETURNING slug')
         .bind(cat, title, excerpt, cover, content, origin, kw, published, pubAt, t, Number(pm[1])).first();
       if (!r) fail(404, 'Không tìm thấy bài viết.');
-      await linkRuns(Number(pm[1]));
+      await linkRuns(env, b.draftKey, Number(pm[1]));
       await markDirty(env);
       return json({ ok: true, id: Number(pm[1]), slug: r.slug });
     }
@@ -602,22 +607,27 @@ function cleanProvinces(list) {
   const seen = new Set();
   return list.map((x) => {
     const name = str(x.name, 60);
-    const slug = str(x.slug, 40) || slugify(name);
-    if (!name || !/^[a-z0-9-]+$/.test(slug) || seen.has(slug)) fail(400, `Tỉnh/thành "${name || slug}" thiếu tên hoặc trùng mã.`);
+    if (!name) fail(400, 'Có một tỉnh/thành chưa nhập Tên.');
+    const slug = cleanCode(x.slug, name);
+    if (!slug || seen.has(slug)) fail(400, `Tỉnh/thành "${name}": mã "${slug}" bị trùng, hãy đổi mã khác.`);
     seen.add(slug);
     const districts = [...new Set((Array.isArray(x.districts) ? x.districts : String(x.districts || '').split(',')).map((d) => str(d, 60)).filter(Boolean))];
     if (!districts.length) fail(400, `"${name}" cần ít nhất 1 quận/huyện.`);
     return { slug, name, short: str(x.short, 30) || name, districts };
   });
 }
+// Mã của mục: gõ sai kiểu (dấu cách, chữ hoa, có dấu) thì tự sửa, để trống thì tạo từ tên
+const cleanCode = (code, name) => { const c = str(code, 40); return /^[a-z0-9]+(-[a-z0-9]+)*$/.test(c) ? c : (slugify(c) || slugify(name)).slice(0, 40).replace(/-+$/, ''); };
 function cleanList(list, withIcon) {
   if (!Array.isArray(list) || !list.length) fail(400, 'Danh mục không được để trống.');
-  const seen = new Set();
+  const seen = new Map();
   return list.map((x) => {
     const name = str(x.name, 60);
-    const id = str(x.id, 40) || slugify(name);
-    if (!name || !/^[a-z0-9-]+$/.test(id) || seen.has(id)) fail(400, `Mục "${name || id}" thiếu tên hoặc trùng mã.`);
-    seen.add(id);
+    if (!name) fail(400, 'Có một dòng chưa nhập Tên.');
+    const id = cleanCode(x.id, name);
+    if (!id) fail(400, `Mục "${name}": mã chỉ gồm chữ không dấu, số và dấu gạch ngang.`);
+    if (seen.has(id)) fail(400, `Mục "${name}" có mã "${id}" trùng với mục "${seen.get(id)}". Hãy đổi mã khác.`);
+    seen.set(id, name);
     return withIcon ? { id, name, icon: str(x.icon, 20) || 'building' } : { id, name };
   });
 }

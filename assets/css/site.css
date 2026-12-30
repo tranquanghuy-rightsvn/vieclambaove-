@@ -2428,3 +2428,9 @@ mark.ae-hl::after { content: attr(data-n); display: inline-block; margin-left: 3
 /* Menu 4 mục: thu gọn khoảng cách để đầu trang vừa khung */
 @media (min-width: 961px) { .nav a { padding-inline: 6px; } .mast-act { gap: 6px; } .mast .wrap { gap: 10px; } }
 @media (min-width: 961px) and (max-width: 1060px) { .emp-link { display: none; } }
+
+/* Ô "Tìm việc theo loại công việc": các hàng chia đều và lấp kín bề ngang (--d số ô mỗi hàng trên máy tính, --m trên điện thoại) */
+.tiles { display: flex; flex-wrap: wrap; --g: 12px; gap: var(--g); }
+.tiles .tile { flex: 1 1 calc((100% - (var(--m) - 1) * var(--g)) / var(--m) - 1px); min-width: 0; box-sizing: border-box; }
+@media (min-width: 961px) { .tiles .tile { flex-basis: calc((100% - (var(--d) - 1) * var(--g)) / var(--d) - 1px); } }
+@media (max-width: 640px) { .tiles { --g: 8px; } }

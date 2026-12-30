@@ -6,7 +6,7 @@
 // (GAS chỉ chờ được khoảng 1 phút, còn AI viết 1 bài mất vài phút).
 // Chủ đề đã viết (hoặc trùng tiêu đề bài đã có) thì không viết lại.
 // Video (kind = 'video', lịch riêng 3h sáng, mặc định 3 ngày 1 video): quản trị dán link YouTube → hệ thống lấy tiêu đề video →
-// Claude viết mô tả + nội dung dưới video theo tiêu đề đó (văn bản thường, không smart content) → đăng vào bảng videos.
+// Claude viết mô tả + từ khoá + nội dung dưới video theo tiêu đề đó (đổi sang HTML, không smart content) → đăng vào bảng videos.
 import { WorkflowEntrypoint } from 'cloudflare:workers';
 import { NonRetryableError } from 'cloudflare:workflows';
 import { fail, json, now, body, str, slugify, sha256, cleanKw, mainKw } from './lib.js';
@@ -15,7 +15,7 @@ import { askClaudeText as askRaw } from './ai.js';
 import { POST_CATS, RESERVED_POST_SLUGS, VIDEO_CATS, RESERVED_VIDEO_SLUGS } from '../assets/js/structure.js';
 import { ytId } from '../assets/js/ads-data.js';
 import { runSmart, failSmart } from './smart.js';
-import { WRITE_PROMPT, SMART_PROMPT, seoRules, VIDEO_PROMPT, COVER_PROMPT } from './auto-post-prompts.js';
+import { WRITE_PROMPT, SMART_PROMPT, seoRules, VIDEO_PROMPT, VIDEO_SEO_RULES, COVER_PROMPT } from './auto-post-prompts.js';
 
 const CFG_KEY = 'auto_post';
 const DAY_KEY = { post: 'auto_post_day', video: 'auto_video_day' };
@@ -140,11 +140,40 @@ export function tidy(html, paths, keep = {}) {
 export const tag = (s, name) => ((String(s).match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`, 'i')) || [])[1] || '').trim();
 export const textLen = (html) => html.replace(/<(svg)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&#?\w+;/g, 'x').replace(/\s+/g, ' ').trim().length;
 
+/** Từ khoá chính đã dùng ở bài tin tức và video (mỗi trang 1 từ khoá chính riêng). */
+const usedKws = async (env) => (await env.DB.prepare("SELECT kw FROM posts WHERE kw != '' UNION SELECT kw FROM videos WHERE kw != ''").all()).results.map((r) => r.kw.split(',')[0].trim()).filter(Boolean);
+
+/** Bài dưới video do AI viết ("## " mục, "- " gạch đầu dòng, **đậm**, [chữ](/duong-dan)) → HTML cho trình soạn thảo. */
+export function videoHtml(text, paths) {
+  const e = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const inline = (s) => e(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+  const out = [];
+  let list = [];
+  const flush = () => { if (list.length) out.push(`<ul>${list.map((x) => `<li>${x}</li>`).join('')}</ul>`); list = []; };
+  for (const raw of String(text || '').split('\n')) {
+    const l = raw.trim(), h = l.match(/^(#{2,4})\s+(.*)$/);
+    if (h) { flush(); out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); }
+    else if (/^[-*•]\s/.test(l)) list.push(inline(l.replace(/^[-*•]\s*/, '')));
+    else { flush(); if (l) out.push(`<p>${inline(l)}</p>`); }
+  }
+  flush();
+  return tidy(out.join('\n'), paths);
+}
+/** Phần bắt buộc gửi kèm mỗi lần AI viết bài dưới video: từ khoá, link nội bộ. kw rỗng = AI tự chọn. */
+export async function videoSeo(env, kw, paths) {
+  const used = kw ? [] : await usedKws(env);
+  return `${VIDEO_SEO_RULES}
+${kw ? seoRules(kw) : `TỪ KHOÁ CHÍNH ĐÃ DÙNG (không chọn lại): ${used.join(', ') || '(chưa có)'}`}
+
+DANH SÁCH TRANG CÓ THẬT (chỉ được đặt link tới các đường dẫn này):
+${[...paths].join('\n')}`;
+}
+
 /* ---------- Các bước ---------- */
 async function writeSeo(env, topic, cfg) {
   const paths = await sitePaths(env);
-  const old = (await env.DB.prepare('SELECT title, kw FROM posts ORDER BY id DESC LIMIT 200').all()).results;
-  const titles = old.map((r) => '- ' + r.title), used = old.map((r) => r.kw.split(',')[0].trim()).filter(Boolean);
+  const old = (await env.DB.prepare('SELECT title FROM posts ORDER BY id DESC LIMIT 200').all()).results;
+  const titles = old.map((r) => '- ' + r.title), used = await usedKws(env);
   const user = `CHỦ ĐỀ: ${topic.title}
 ${topic.note ? `GHI CHÚ CỦA BAN BIÊN TẬP: ${topic.note}\n` : ''}${topic.cat ? `CHUYÊN MỤC BẮT BUỘC: ${topic.cat}\n` : ''}NGÀY VIẾT: ${new Date(now() + 7 * 3600e3).toISOString().slice(0, 10)} (dùng để nói "năm nay", số liệu phải còn hiệu lực tới ngày này)
 
@@ -207,11 +236,14 @@ async function ytInfo(id) {
 const cleanTitle = (t) => str(t.replace(/(^|\s)#[\p{L}\p{N}_]+/gu, ' ').replace(/\s*[—–]\s*/g, ' - ').replace(/\s+/g, ' ').trim() || t, 150);
 async function writeVideo(env, topic, v, cfg) {
   const fixed = VIDEO_CATS.find((c) => c.slug === topic.cat);
-  const out = await askClaudeText(env, cfg.video || VIDEO_PROMPT, `TIÊU ĐỀ VIDEO: ${v.ytTitle}\nKÊNH: ${v.channel}\nCHUYÊN MỤC: ${fixed ? fixed.name : `chọn 1 trong: ${VIDEO_CATS.map((c) => c.name).join(', ')}`}${topic.note ? `\nGHI CHÚ: ${topic.note}` : ''}`, {}, topic.id);
+  const paths = await sitePaths(env);
+  const out = await askClaudeText(env, cfg.video || VIDEO_PROMPT, `TIÊU ĐỀ VIDEO: ${v.ytTitle}\nKÊNH: ${v.channel}\nCHUYÊN MỤC: ${fixed ? fixed.name : `chọn 1 trong: ${VIDEO_CATS.map((c) => c.name).join(', ')}`}${topic.note ? `\nGHI CHÚ: ${topic.note}` : ''}\n\n${await videoSeo(env, '', paths)}`, {}, topic.id);
   const content = tag(out, 'noi_dung').replace(/\r/g, '').replace(/\s*[—–]\s*/g, ' - ').trim().slice(0, 20000);
   if (content.length < 800) throw new Error('AI viết nội dung video quá ngắn.');
+  const kw = cleanKw(tag(out, 'keywords'));
+  if (!kw) throw new Error('AI trả bài thiếu từ khoá SEO.');
   const cat = fixed || VIDEO_CATS.find((c) => slugify(c.name) === slugify(tag(out, 'chuyen_muc')));
-  return { content, desc: tag(out, 'mo_ta').replace(/\s*[—–]\s*/g, ' - ').slice(0, 300), cat: cat?.slug || '' };
+  return { content: videoHtml(content, paths), kw, desc: tag(out, 'mo_ta').replace(/\s*[—–]\s*/g, ' - ').slice(0, 300), cat: cat?.slug || '' };
 }
 const videoOnSite = async (env, yt) => !!(await env.DB.prepare('SELECT 1 AS x FROM videos WHERE youtube_id = ?').bind(yt).first('x'));
 async function saveVideo(env, topic, v, w) {
@@ -223,8 +255,8 @@ async function saveVideo(env, topic, v, w) {
   let slug = base;
   for (let i = 2; RESERVED_VIDEO_SLUGS.includes(slug) || (await env.DB.prepare('SELECT 1 FROM videos WHERE slug = ?').bind(slug).first()); i++) slug = `${base}-${i}`;
   const descr = str(`${w.desc}${v.channel ? ` Nguồn: kênh YouTube ${v.channel}.` : ''}`, 3000);
-  const r = await env.DB.prepare('INSERT INTO videos (slug, youtube_id, title, descr, content, cat, published, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?) RETURNING id, slug')
-    .bind(slug, v.yt, title, descr, w.content, w.cat, t, t).first();
+  const r = await env.DB.prepare('INSERT INTO videos (slug, youtube_id, title, descr, content, kw, cat, published, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?) RETURNING id, slug')
+    .bind(slug, v.yt, title, descr, w.content, w.kw, w.cat, t, t).first();
   await env.DB.prepare("UPDATE auto_topics SET status = 'done', video_id = ?, error = '', done_at = ? WHERE id = ?").bind(r.id, t, topic.id).run();
   await markDirty(env);
   return r;
@@ -315,7 +347,7 @@ export class AutoPostFlow extends WorkflowEntrypoint {
 /* ---------- Quản trị: /api/admin/auto-posts* ---------- */
 async function list(env) {
   const [topics, totals, cfg, deleted, ...days] = await Promise.all([
-    env.DB.prepare(`SELECT t.*, p.slug AS post_slug, p.title AS post_title, v.slug AS video_slug, v.title AS video_title FROM auto_topics t
+    env.DB.prepare(`SELECT t.*, p.slug AS post_slug, p.title AS post_title, v.slug AS video_slug, v.title AS video_title, COALESCE(p.kw, v.kw, '') AS kw FROM auto_topics t
       LEFT JOIN posts p ON p.id = t.post_id LEFT JOIN videos v ON v.id = t.video_id
       ORDER BY (t.status = 'running') DESC, (t.status = 'pending') DESC, CASE WHEN t.status = 'pending' THEN t.id END ASC, t.done_at DESC, t.id DESC LIMIT 500`).all(),
     // Tổng tiền AI đã tiêu: mọi chủ đề (kể cả lần lỗi) + chủ đề đã xoá (kv auto_cost_deleted)

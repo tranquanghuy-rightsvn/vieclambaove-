@@ -81,10 +81,10 @@ export default {
     }
     if (url.pathname === '/robots.txt') return robots(url);
     if (url.pathname === '/data/site.js') return serveLive(env, req);
-    // Nội dung bài tin tức: luôn lấy bản mới nhất (vừa sửa trong trang quản trị), không có thì dùng file tĩnh
-    const pc = url.pathname.match(/^\/assets\/content\/tin-tuc\/([a-z0-9-]+)\.html$/);
+    // Nội dung bài tin tức, bài dưới video: luôn lấy bản mới nhất (vừa sửa trong trang quản trị), không có thì dùng file tĩnh
+    const pc = url.pathname.match(/^\/assets\/content\/(tin-tuc|video)\/([a-z0-9-]+)\.html$/);
     if (pc) {
-      const r = await env.DB.prepare('SELECT content FROM posts WHERE slug = ? AND published = 1').bind(pc[1]).first().catch(() => null);
+      const r = await env.DB.prepare(`SELECT content FROM ${pc[1] === 'video' ? 'videos' : 'posts'} WHERE slug = ? AND published = 1`).bind(pc[2]).first().catch(() => null);
       if (r) return new Response(r.content, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' } });
     }
     if (url.pathname.startsWith('/assets/')) return env.ASSETS.fetch(req);

@@ -138,3 +138,6 @@ export const ipHash = async (req) => sha256(req.headers.get('cf-connecting-ip') 
 export const cleanKw = (s) => [...new Set(String(s || '').replace(/[\r\n;]+/g, ',').split(',').map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean))].join(', ').slice(0, 300);
 // So trùng từ khoá chính: không phân biệt hoa thường, cách đặt dấu (khoá / khóa)
 export const mainKw = (s) => slugify(cleanKw(s).split(',')[0] || '');
+
+// Nội dung video: bắt đầu bằng thẻ = HTML (trình soạn thảo), còn lại = văn bản kiểu cũ ("## ", "- ")
+export const isHtml = (s) => /^\s*<[a-z]/i.test(String(s || ''));
