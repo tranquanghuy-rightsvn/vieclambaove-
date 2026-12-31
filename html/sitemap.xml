@@ -85,6 +85,7 @@
   <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-ca-12-tieng-dong-nai</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-ca-8-tieng</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-ca-8-tieng-tp-hcm</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-ca-8-tieng-ha-noi</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-ca-8-tieng-binh-duong</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-bao-an-o</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-bao-an-o-tp-hcm</loc><lastmod>2026-12-31</lastmod></url>
@@ -96,6 +97,7 @@
   <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-luong-cao-tp-hcm</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-luong-cao-ha-noi</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-luong-cao-binh-duong</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-luong-cao-dong-nai</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-tuyen-gap</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-tuyen-gap-tp-hcm</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/viec-lam-bao-ve-tuyen-gap-ha-noi</loc><lastmod>2026-12-31</lastmod></url>
@@ -167,7 +169,7 @@
   <url><loc>https://vieclambaove.vn/tin/tuyen-bao-ve-truong-hoc-duong-hoa-lan-quan-phu-nhuan-257</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://vieclambaove.vn/tin/nhan-vien-bao-ve-noi-bo-p-linh-xuan-tp-hcm-332</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/tin/20-bao-ve-truc-cong-truong-bai-cont-nha-may-o-binh-duong-co-nha-doi-ung-an-co-ca-24-24-329</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://vieclambaove.vn/tin/nhan-vien-bao-ve-an-ninh-sieu-thi-328</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vieclambaove.vn/tin/nhan-vien-bao-ve-8211-an-ninh-sieu-thi-328</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/tin/nhan-vien-bao-ve-nha-hang-le-thanh-ton-quan-1-326</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/tin/bao-ve-noi-bo-tap-doan-luong-cao-tai-dong-da-luong-12-14-tr-325</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/tin/tuyen-bao-ve-coi-ham-xe-cong-ty-324</loc><lastmod>2026-12-31</lastmod></url>
@@ -188,6 +190,7 @@
   <url><loc>https://vieclambaove.vn/tin/nhan-vien-bao-ve-noi-bo-tai-ghien-quan-261</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/tin/tuyen-bao-ve-quan-tra-binh-thanh-ca-chieu-toi-16h-22h30-256</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://vieclambaove.vn/tin/can-1-bao-ve-tai-quan-an-han-quoc-q-go-vap-255</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://vieclambaove.vn/tin/tuyen-dung-nhan-vien-bao-ve-ha-noi-341</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/tin/tuyen-bao-ve-q-binh-thanh-336</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/tin/can-50-bao-ve-truong-hoc-ngan-hang-toa-nha-di-lam-ngay-tai-ha-noi-va-cac-tinh-lan-can-323</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/tin/tuyen-bao-ve-quan-tra-binh-thanh-ca-chieu-toi-16h-22h30-315</loc><lastmod>2026-12-31</lastmod></url>
@@ -320,19 +323,25 @@
   <url><loc>https://vieclambaove.vn/cong-ty/bao-ve-phu-an-viet-nam</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/bao-ve-sgs</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/bao-ve-nhat-viet</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vieclambaove.vn/cong-ty/247</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vieclambaove.vn/cong-ty/bv-tung-son</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/dvbv-vs-cn-thang-loi</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/pt-dia-oc-sai-gon-5</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/cpdv-bao-ve-nhat-viet-2</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/dvbv-an-ninh-canh-ve</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://vieclambaove.vn/cong-ty/247</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/dvbv-becamex-group</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://vieclambaove.vn/cong-ty/bv-tung-son</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/nam-thanh-long</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://vieclambaove.vn/cong-ty/4-oranges-co-ltd</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://vieclambaove.vn/cong-ty/bingsu</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/nam-viet-24h</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/ngay-va-dem</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/tung-son</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vieclambaove.vn/cong-ty/an-ninh-khoa-long</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vieclambaove.vn/cong-ty/long-hai-tbs-24</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vieclambaove.vn/cong-ty/dvbv-thuan-viet</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vieclambaove.vn/cong-ty/dvbv-tap-doan-becamex</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vieclambaove.vn/cong-ty/sgs</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vieclambaove.vn/cong-ty/tap-doan-becamex</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vieclambaove.vn/cong-ty/4-oranges-co-ltd</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://vieclambaove.vn/cong-ty/bingsu</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/binh-an-3</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/xuat-nhap-khau-hoa-chat-tan-phu-cuong</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/cong-nghe-an-ninh-tri-tue-toan-cau</loc><lastmod>2026-12-02</lastmod></url>
@@ -373,13 +382,7 @@
   <url><loc>https://vieclambaove.vn/cong-ty/thuong-mai-dich-vu-cong-ich-van-trung</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/thai-long-247</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/baller-headwear-viet-nam</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://vieclambaove.vn/cong-ty/an-ninh-khoa-long</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/dp-tam-dan</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://vieclambaove.vn/cong-ty/long-hai-tbs-24</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://vieclambaove.vn/cong-ty/dvbv-thuan-viet</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://vieclambaove.vn/cong-ty/dvbv-tap-doan-becamex</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://vieclambaove.vn/cong-ty/sgs</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://vieclambaove.vn/cong-ty/tap-doan-becamex</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/ghien-quan</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/kinh-doanh-dich-vu-bao-ve-chuyen-nghiep-hnk-2</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/kinh-doanh-thuong-mai-dich-vu-va-dau-tu-thang-</loc><lastmod>2026-12-05</lastmod></url>
@@ -403,6 +406,7 @@
   <url><loc>https://vieclambaove.vn/cong-ty/benh-vien-tham-my-a-au</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/viet-han-thang-long-sepre-24</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/dvbv-thanh-binh-phu-my</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vieclambaove.vn/cong-ty/vincom-2</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/khach-san-thien-bao-binh</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/kinh-doanh-dich-vu-bao-ve-chuyen-nghiep-hnk</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://vieclambaove.vn/cong-ty/kurabe-industrial-viet-nam</loc><lastmod>2026-12-17</lastmod></url>
