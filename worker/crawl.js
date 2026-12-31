@@ -47,7 +47,7 @@ const oneLine = (s) => clean(s).replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
 const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
 const slug = (s) => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const titleCase = (s) => (s === s.toUpperCase() && /[A-ZĐ]/.test(s) ? s.toLowerCase().replace(/(^|\s)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/([\[(]\s*)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()) : s);
-const isSecurityJob = (t) => /bảo vệ|an ninh|security|vệ sĩ|vệ sỹ/i.test(t) && !/thực vật|bảo vệ môi trường|hse|bảo vệ thực|kinh doanh|sale|camera|kỹ thuật|kế toán|bảo vệ sức khỏe|lập trình|marketing/i.test(t);
+const isSecurityJob = (t) => /bảo vệ|an ninh|security|vệ sĩ|vệ sỹ/i.test(t) && !/thực vật|bảo vệ môi trường|hse|bảo vệ thực|kinh doanh|sale|camera|kỹ thuật|kế toán|bảo vệ sức khỏe|an ninh mạng|an toàn dữ liệu|an toàn thông tin|kỹ sư|lập trình|marketing/i.test(t);
 
 /* ---------------- Danh mục của website (truyền vào khi chạy) ---------------- */
 let PROVINCES = [];
@@ -57,7 +57,7 @@ const REGION = [ // nhận diện tỉnh theo chữ trong địa chỉ (gồm t�
 ];
 // Khu công nghiệp / địa danh hay gặp nhưng địa chỉ mới (sau sáp nhập) không còn tên quận/huyện
 const LANDMARKS = [[/vsip ?(1|i)\b|vsip binh duong|kcn viet huong|binh hoa, thuan an/, 'binh-duong', 'Thuận An'], [/vsip ?(2|ii)|vinh tan|nam tan uyen/, 'binh-duong', 'Tân Uyên'],
-  [/my phuoc|bau bang/, 'binh-duong', 'Bến Cát'], [/song than|kcn tan dong hiep/, 'binh-duong', 'Dĩ An'], [/amata|loteco|kcn bien hoa/, 'dong-nai', 'Biên Hòa'], [/vsip bac ninh|que vo/, 'bac-ninh', 'Quế Võ']];
+  [/phuong sai gon\b/, 'tp-hcm', 'Quận 1'], [/my phuoc|bau bang/, 'binh-duong', 'Bến Cát'], [/song than|kcn tan dong hiep/, 'binh-duong', 'Dĩ An'], [/amata|loteco|kcn bien hoa/, 'dong-nai', 'Biên Hòa'], [/vsip bac ninh|que vo/, 'bac-ninh', 'Quế Võ']];
 function locate(text, region) {
   const f = fold(text);
   for (const [re, province, district] of LANDMARKS) if (re.test(f)) return { province, district };
@@ -81,6 +81,31 @@ function districtFromAddress(addr) { // "Phường X, TP. Thủ Đức - Quận 
   const p = parts.find((x) => /^(quận|huyện|thị xã|tp\.?|thành phố)\s+/i.test(x) && !/(hồ chí minh|hcm|hà nội|đà nẵng)$/i.test(x));
   return p ? p.replace(/^(quận|huyện|thị xã|tp\.?|thành phố)\s+/i, (m) => (/^quận/i.test(m) && /^\d/.test(p.slice(m.length)) ? 'Quận ' : '')).trim() : '';
 }
+
+// Phường mới (sau sáp nhập 2025) và quận/huyện chưa có trên website → quận/huyện cũ. Chỉ ghi tên phường không trùng giữa các quận.
+const WARDS = {
+  'tp-hcm': { 'Quận 1': 'Sài Gòn, Tân Định, Bến Thành, Cầu Ông Lãnh', 'Quận 3': 'Bàn Cờ, Xuân Hòa, Nhiêu Lộc', 'Quận 4': 'Xóm Chiếu, Khánh Hội, Vĩnh Hội', 'Quận 5': 'Chợ Quán, An Đông, Chợ Lớn', 'Quận 6': 'Bình Tây, Bình Tiên, Bình Phú, Phú Lâm',
+    'Quận 7': 'Tân Thuận, Phú Thuận, Tân Mỹ', 'Quận 8': 'Chánh Hưng, Phú Định, Bình Đông', 'Quận 10': 'Diên Hồng, Vườn Lài, Hòa Hưng', 'Quận 11': 'Minh Phụng, Bình Thới', 'Quận 12': 'Đông Hưng Thuận, Trung Mỹ Tây, Tân Thới Hiệp, Thới An, An Phú Đông',
+    'Bình Tân': 'An Lạc, Tân Tạo, Bình Trị Đông, Bình Hưng Hòa', 'Bình Thạnh': 'Gia Định, Thạnh Mỹ Tây, Bình Lợi Trung, Bình Quới', 'Gò Vấp': 'Hạnh Thông, An Nhơn, An Hội Đông, Thông Tây Hội, An Hội Tây', 'Phú Nhuận': 'Đức Nhuận, Cầu Kiệu',
+    'Tân Bình': 'Tân Sơn Hòa, Tân Sơn Nhất, Tân Hòa, Bảy Hiền', 'Tân Phú': 'Tây Thạnh, Tân Sơn Nhì, Phú Thọ Hòa, Phú Thạnh', 'Thủ Đức': 'Hiệp Bình, Tam Bình, Linh Xuân, Tăng Nhơn Phú, Long Trường, Cát Lái, Bình Trưng', 'Bình Chánh': 'Bình Hưng, Vĩnh Lộc, Tân Nhựt', 'Củ Chi': 'Củ Chi, Phú Hòa Đông, Tân An Hội', 'Nhà Bè': 'Nhà Bè, Hiệp Phước' },
+  'ha-noi': { 'Ba Đình': 'Ngọc Hà, Giảng Võ', 'Hoàn Kiếm': 'Cửa Nam', 'Hai Bà Trưng': 'Bạch Mai, Vĩnh Tuy', 'Đống Đa': 'Kim Liên, Láng, Ô Chợ Dừa', 'Cầu Giấy': 'Nghĩa Đô, Yên Hòa', 'Thanh Xuân': 'Khương Đình, Phương Liệt', 'Hoàng Mai': 'Hoàng Mai, Định Công, Tương Mai, Lĩnh Nam, Yên Sở, Hoàng Liệt',
+    'Tây Hồ': 'Tây Hồ', 'Nam Từ Liêm': 'Từ Liêm, Đại Mỗ, Tây Mỗ, Xuân Phương', 'Bắc Từ Liêm': 'Bắc Từ Liêm, Phú Diễn, Xuân Đỉnh, Đông Ngạc, Thượng Cát, Tây Tựu', 'Hà Đông': 'Kiến Hưng, Dương Nội, Yên Nghĩa', 'Long Biên': 'Bồ Đề, Việt Hưng, Phúc Lợi' },
+  'da-nang': { 'Thanh Khê': 'Thanh Khê', 'Cẩm Lệ': 'Cẩm Lệ', 'Sơn Trà': 'An Hải', 'Liên Chiểu': 'Hòa Khánh', 'Hải Châu': 'Hòa Cường' },
+  'binh-duong': { 'Thuận An': 'Lái Thiêu, Thuận Giao', 'Dĩ An': 'Tân Đông Hiệp', 'Thủ Dầu Một': 'Phú Lợi, Chánh Hiệp' },
+  'dong-nai': { 'Biên Hòa': 'Trấn Biên, Trảng Dài, Hố Nai' },
+  'bac-ninh': { 'TP Bắc Ninh': 'Kinh Bắc, Võ Cường, Vũ Ninh' }
+};
+// Chỉ nhận khi phường đứng riêng giữa hai dấu phẩy và địa chỉ có nhắc đúng tỉnh (Bình Dương nay thuộc TP.HCM)
+function locateWard(addr) {
+  const parts = fold(addr || '').split(/[,\-]/).map((x) => x.trim().replace(/^(phuong|xa|quan|huyen|p\.)\s*/, '')), f = fold(addr || '');
+  const inProvince = (p) => REGION.some(([s, re]) => (s === p || (p === 'binh-duong' && s === 'tp-hcm')) && re.test(f));
+  for (const [province, list] of Object.entries(WARDS)) if (inProvince(province)) for (const [district, names] of Object.entries(list)) {
+    if (names.split(', ').some((n) => parts.includes(fold(n)))) return { province, district };
+  }
+  return null;
+}
+// Dòng "Địa điểm làm việc: ..." trong mô tả, dùng khi ô địa chỉ chỉ ghi tên tỉnh
+const workLine = (desc) => (desc.match(/(?:địa điểm(?: làm việc)?|nơi làm việc|địa chỉ làm việc)\s*:\s*([^\n]{8,160})/i) || [])[1] || '';
 
 /* ---------------- Phân loại ---------------- */
 const TARGETS = [['kcn', /nha may|khu cong nghiep|\bkcn\b|xuong|kho hang|kho bai|\bkho\b|cong trinh|cang/], ['ngan-hang', /ngan hang|vietcombank|bidv|agribank|techcombank|vietinbank|atm/],
@@ -154,22 +179,23 @@ function fromJoboko(html) {
   const place = m ? oneLine(m[1]) : '';
   if (place) {
     raw.region = place; // "TP.HCM:438 Quốc Lộ 13, Phường Bến Cát (Thị xã Bến Cát, Bình Dương cũ)": bỏ tên tỉnh ở đầu, mở ngoặc ra để đọc được quận/huyện cũ
-    raw.address = place.replace(/^[^:,\d]{2,20}:\s*/, '').replace(/\s*\(([^()]*?)\s+cũ\)/g, ', $1');
+    raw.address = place.replace(/^[^:,\d]{2,20}:\s*/, '').replace(/\s*\(([^()]*?)\s+cũ\)/g, ', $1').replace(/(thủ đức)\s*(\|\s*quận \d+\s*)+/gi, '$1');
   }
   return raw;
 }
 
 /* ---------------- Nguồn ---------------- */
+// more: danh sách phụ [link, số trang], xem trước danh sách chính: tìm riêng tỉnh ít tin và từ khoá gần nghĩa.
 // pages: số trang danh sách xem mỗi lượt (tin mới hay bị đẩy xuống trang 3-5). 123job.vn đã bỏ 28/12/2026: robots.txt cấm trang tìm kiếm và chặn máy quét.
 const SOURCES = [
   { name: 'vieclam24h.vn', pages: 5, list: (p) => `https://vieclam24h.vn/viec-lam-an-ninh-bao-ve-o2.html${p > 1 ? '?page=' + p : ''}`,
     links: (h) => [...h.matchAll(/href="(\/[a-z0-9-]+\/[a-z0-9-]+id\d{9}\.html)[?"]/g)].map((m) => 'https://vieclam24h.vn' + m[1]), parse: (h) => { const jp = jsonLd(h); return jp && fromJobPosting(jp); } },
-  { name: 'muaban.net', pages: 5, list: (p) => `https://muaban.net/viec-lam/an-ninh-bao-ve${p > 1 ? '?page=' + p : ''}`,
+  { name: 'muaban.net', pages: 5, more: [['ha-noi', 3], ['da-nang', 2], ['dong-nai', 1], ['bac-ninh', 1], ['binh-duong', 3]].map(([p, n]) => ['https://muaban.net/viec-lam/an-ninh-bao-ve-' + p, n]), list: (p) => `https://muaban.net/viec-lam/an-ninh-bao-ve${p > 1 ? '?page=' + p : ''}`,
     links: (h) => [...h.matchAll(/href="((?:https:\/\/muaban\.net)?\/viec-lam\/an-ninh-bao-ve-[a-z0-9-]+\/[a-z0-9-]+-id\d+)"/g)].map((m) => (m[1].startsWith('http') ? m[1] : 'https://muaban.net' + m[1])), parse: fromMuaban },
   { name: 'careerlink.vn', list: (p) => `https://www.careerlink.vn/viec-lam/k/bao-ve${p > 1 ? '?page=' + p : ''}`,
     links: (h) => [...h.matchAll(/href="(\/tim-viec-lam\/[^"?#]+\/\d{6,})"/g)].map((m) => 'https://www.careerlink.vn' + m[1]), parse: (h) => { const jp = jsonLd(h); return jp && fromJobPosting(jp); } },
   // JobOKO: trang tìm kiếm lẫn nhiều nghề khác nên chỉ mở link có chữ bảo vệ / an ninh / vệ sĩ
-  { name: 'joboko.com', pages: 5, list: (p) => `https://vn.joboko.com/tim-viec-lam-bao-ve${p > 1 ? '?p=' + p : ''}`,
+  { name: 'joboko.com', pages: 5, more: ['bac-ninh', 'dong-nai', 'da-nang', 'ha-noi'].map((p) => ['https://vn.joboko.com/tim-viec-lam-bao-ve-tai-' + p, 1]).concat([['https://vn.joboko.com/tim-viec-lam-an-ninh', 1], ['https://vn.joboko.com/tim-viec-lam-ve-si', 1]]), list: (p) => `https://vn.joboko.com/tim-viec-lam-bao-ve${p > 1 ? '?p=' + p : ''}`,
     links: (h) => [...h.matchAll(/href="(\/viec-lam-[^"?#]*(?:bao-ve|an-ninh|security|ve-si)[^"?#]*xvi\d+)/g)].map((m) => 'https://vn.joboko.com' + m[1]), parse: fromJoboko }
 ];
 
@@ -190,12 +216,18 @@ export function normalize(raw, url, source) {
   if (!title || !isSecurityJob(title)) return { skip: 'Không phải tin bảo vệ' };
   if (!company) return { skip: 'Thiếu tên công ty' };
   if (!isOrg(company)) return { skip: 'Người đăng là cá nhân' };
-  const where = locate(`${title} ${raw.address || ''}`, raw.region) || locate(all, raw.region);
+  // Tiêu đề ghi rõ quận/huyện thì theo tiêu đề (ô địa chỉ có khi là trụ sở công ty)
+  const byTitle = locate(title, '');
+  let where = (byTitle?.district && byTitle) || locate(`${title} ${raw.address || ''}`, raw.region) || locate(all, raw.region);
   if (!where || !PROVINCES.some((p) => p.slug === where.province)) return { skip: 'Ngoài 6 tỉnh của website' };
   // TP.HCM: "Quận 11", "Q.11", "Q11" trong tiêu đề được ưu tiên (kể cả quận chưa có trên website)
   const qn = where.province === 'tp-hcm' && fold(title).match(/(?:^|[^a-z])(?:quan|q\.?)\s*(\d{1,2})(?![\d,])/);
   if (qn && Number(qn[1]) >= 1 && Number(qn[1]) <= 12 && !/,\s*q/i.test(title)) { const q = 'Quận ' + Number(qn[1]); where.district = PROVINCES[0].districts.concat(...PROVINCES.map((x) => x.districts)).find((d) => d === q || d.startsWith(q + ' (')) || q; }
   where.district ||= districtFromAddress(raw.address);
+  if (!where.district) {
+    const line = workLine(desc), byLine = line && locate(line, '');
+    where = locateWard(raw.address) || (byLine?.district ? byLine : null) || locateWard(line) || where;
+  }
   if (!where.district) return { skip: 'Không rõ quận/huyện' };
   const pay = salary(raw.salaryMin, raw.salaryMax, `${title}\n${desc}`);
   if (!pay) return { skip: 'Không có mức lương rõ ràng' };
@@ -220,9 +252,14 @@ export async function crawl({ provinces, seen = {}, pages = 0, max = 40, only = 
     const st = (stats[src.name] = { links: 0, ok: 0, skip: {} });
     const bump = (r) => (st.skip[r] = (st.skip[r] || 0) + 1);
     const urls = new Set();
-    for (let p = 1; p <= (pages || src.pages || 2); p++) {
-      try { src.links(await get(src.list(p))).forEach((u) => urls.add(u.split('#')[0])); }
-      catch (e) { st.error = `Trang danh sách ${p}: ${e.message}`; break; }
+    const param = src.name === 'joboko.com' ? '?p=' : '?page=';
+    const lists = (src.more || []).map(([u, n]) => [(p) => u + (p > 1 ? param + p : ''), n]).concat([[src.list, pages || src.pages || 2]]);
+    for (const [link, count] of lists) for (let p = 1; p <= count; p++) {
+      try {
+        const found = src.links(await get(link(p)));
+        found.forEach((u) => urls.add(u.split('#')[0]));
+        if (!found.length) break; // hết trang
+      } catch (e) { st.error = `Trang danh sách ${link(p)}: ${e.message}`; break; } // danh sách này lỗi: vẫn xem các danh sách còn lại
     }
     st.links = urls.size;
     let n = 0;
