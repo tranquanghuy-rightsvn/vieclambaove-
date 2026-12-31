@@ -62,9 +62,10 @@ function locate(text, region) {
   const f = fold(text);
   for (const [re, province, district] of LANDMARKS) if (re.test(f)) return { province, district };
   // Quận/huyện đã có trên website: so khớp cả tên đầy đủ và tên bỏ ngoặc
-  for (const p of PROVINCES) for (const d of p.districts) {
+  // (lượt đầu chỉ nhận tên có chữ quận/huyện/thị xã/TP đứng trước, tránh nhầm "KCN Tân Bình, Quận Tân Phú")
+  for (const lead of ['(quan|huyen|thi xa|tp\\.?|thanh pho) ', '']) for (const p of PROVINCES) for (const d of p.districts) {
     const base = fold(d.replace(/\s*\(.*\)/, ''));
-    const re = new RegExp('(^|[^a-z0-9])' + base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9])');
+    const re = new RegExp('(^|[^a-z0-9])' + (/^quan \d/.test(base) ? '' : lead) + base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9])');
     if (base.length >= 4 && re.test(f)) {
       // "Quận 1" chỉ nhận khi văn bản cũng nói tới tỉnh đó (tránh nhầm Hà Nội / TP.HCM)
       const rg = REGION.find(([s]) => s === p.slug)[1];
@@ -87,9 +88,9 @@ const WARDS = {
   'tp-hcm': { 'Quận 1': 'Sài Gòn, Tân Định, Bến Thành, Cầu Ông Lãnh', 'Quận 3': 'Bàn Cờ, Xuân Hòa, Nhiêu Lộc', 'Quận 4': 'Xóm Chiếu, Khánh Hội, Vĩnh Hội', 'Quận 5': 'Chợ Quán, An Đông, Chợ Lớn', 'Quận 6': 'Bình Tây, Bình Tiên, Bình Phú, Phú Lâm',
     'Quận 7': 'Tân Thuận, Phú Thuận, Tân Mỹ', 'Quận 8': 'Chánh Hưng, Phú Định, Bình Đông', 'Quận 10': 'Diên Hồng, Vườn Lài, Hòa Hưng', 'Quận 11': 'Minh Phụng, Bình Thới', 'Quận 12': 'Đông Hưng Thuận, Trung Mỹ Tây, Tân Thới Hiệp, Thới An, An Phú Đông',
     'Bình Tân': 'An Lạc, Tân Tạo, Bình Trị Đông, Bình Hưng Hòa', 'Bình Thạnh': 'Gia Định, Thạnh Mỹ Tây, Bình Lợi Trung, Bình Quới', 'Gò Vấp': 'Hạnh Thông, An Nhơn, An Hội Đông, Thông Tây Hội, An Hội Tây', 'Phú Nhuận': 'Đức Nhuận, Cầu Kiệu',
-    'Tân Bình': 'Tân Sơn Hòa, Tân Sơn Nhất, Tân Hòa, Bảy Hiền', 'Tân Phú': 'Tây Thạnh, Tân Sơn Nhì, Phú Thọ Hòa, Phú Thạnh', 'Thủ Đức': 'Hiệp Bình, Tam Bình, Linh Xuân, Tăng Nhơn Phú, Long Trường, Cát Lái, Bình Trưng', 'Bình Chánh': 'Bình Hưng, Vĩnh Lộc, Tân Nhựt', 'Củ Chi': 'Củ Chi, Phú Hòa Đông, Tân An Hội', 'Nhà Bè': 'Nhà Bè, Hiệp Phước' },
+    'Tân Bình': 'Tân Sơn Hòa, Tân Sơn Nhất, Tân Hòa, Bảy Hiền', 'Tân Phú': 'Tây Thạnh, Tân Sơn Nhì, Phú Thọ Hòa, Phú Thạnh', 'Thủ Đức': 'Hiệp Bình, Tam Bình, Linh Xuân, Tăng Nhơn Phú, Long Trường, Cát Lái, Bình Trưng, An Khánh', 'Bình Chánh': 'Bình Hưng, Vĩnh Lộc, Tân Nhựt', 'Củ Chi': 'Củ Chi, Phú Hòa Đông, Tân An Hội', 'Nhà Bè': 'Nhà Bè, Hiệp Phước' },
   'ha-noi': { 'Ba Đình': 'Ngọc Hà, Giảng Võ', 'Hoàn Kiếm': 'Cửa Nam', 'Hai Bà Trưng': 'Bạch Mai, Vĩnh Tuy', 'Đống Đa': 'Kim Liên, Láng, Ô Chợ Dừa', 'Cầu Giấy': 'Nghĩa Đô, Yên Hòa', 'Thanh Xuân': 'Khương Đình, Phương Liệt', 'Hoàng Mai': 'Hoàng Mai, Định Công, Tương Mai, Lĩnh Nam, Yên Sở, Hoàng Liệt',
-    'Tây Hồ': 'Tây Hồ', 'Nam Từ Liêm': 'Từ Liêm, Đại Mỗ, Tây Mỗ, Xuân Phương', 'Bắc Từ Liêm': 'Bắc Từ Liêm, Phú Diễn, Xuân Đỉnh, Đông Ngạc, Thượng Cát, Tây Tựu', 'Hà Đông': 'Kiến Hưng, Dương Nội, Yên Nghĩa', 'Long Biên': 'Bồ Đề, Việt Hưng, Phúc Lợi' },
+    'Tây Hồ': 'Tây Hồ, Phú Thượng', 'Nam Từ Liêm': 'Từ Liêm, Đại Mỗ, Tây Mỗ, Xuân Phương', 'Bắc Từ Liêm': 'Bắc Từ Liêm, Phú Diễn, Xuân Đỉnh, Đông Ngạc, Thượng Cát, Tây Tựu', 'Hà Đông': 'Kiến Hưng, Dương Nội, Yên Nghĩa', 'Long Biên': 'Bồ Đề, Việt Hưng, Phúc Lợi' },
   'da-nang': { 'Thanh Khê': 'Thanh Khê', 'Cẩm Lệ': 'Cẩm Lệ', 'Sơn Trà': 'An Hải', 'Liên Chiểu': 'Hòa Khánh', 'Hải Châu': 'Hòa Cường' },
   'binh-duong': { 'Thuận An': 'Lái Thiêu, Thuận Giao', 'Dĩ An': 'Tân Đông Hiệp', 'Thủ Dầu Một': 'Phú Lợi, Chánh Hiệp' },
   'dong-nai': { 'Biên Hòa': 'Trấn Biên, Trảng Dài, Hố Nai' },
@@ -196,7 +197,10 @@ const SOURCES = [
     links: (h) => [...h.matchAll(/href="(\/tim-viec-lam\/[^"?#]+\/\d{6,})"/g)].map((m) => 'https://www.careerlink.vn' + m[1]), parse: (h) => { const jp = jsonLd(h); return jp && fromJobPosting(jp); } },
   // JobOKO: trang tìm kiếm lẫn nhiều nghề khác nên chỉ mở link có chữ bảo vệ / an ninh / vệ sĩ
   { name: 'joboko.com', pages: 5, more: ['bac-ninh', 'dong-nai', 'da-nang', 'ha-noi'].map((p) => ['https://vn.joboko.com/tim-viec-lam-bao-ve-tai-' + p, 1]).concat([['https://vn.joboko.com/tim-viec-lam-an-ninh', 1], ['https://vn.joboko.com/tim-viec-lam-ve-si', 1]]), list: (p) => `https://vn.joboko.com/tim-viec-lam-bao-ve${p > 1 ? '?p=' + p : ''}`,
-    links: (h) => [...h.matchAll(/href="(\/viec-lam-[^"?#]*(?:bao-ve|an-ninh|security|ve-si)[^"?#]*xvi\d+)/g)].map((m) => 'https://vn.joboko.com' + m[1]), parse: fromJoboko }
+    links: (h) => [...h.matchAll(/href="(\/viec-lam-[^"?#]*(?:bao-ve|an-ninh|security|ve-si)[^"?#]*xvi\d+)/g)].map((m) => 'https://vn.joboko.com' + m[1]), parse: fromJoboko },
+  // Timviec365: chỉ tin ngày đăng gốc; ngày "Cập nhật" trên trang tự làm mới cho cả tin nhiều tháng trước nên không dùng
+  { name: 'timviec365.vn', pages: 2, list: (p) => `https://timviec365.vn/viec-lam-bao-ve-c30v0${p > 1 ? '?page=' + p : ''}`,
+    links: (h) => [...h.matchAll(/href="(?:https:\/\/timviec365\.vn)?(\/[^"?#]*(?:bao-ve|an-ninh|security|ve-si)[^"?#]*-p\d{5,}\.html)/g)].map((m) => 'https://timviec365.vn' + m[1]), parse: (h) => { const jp = jsonLd(h); return jp && fromJobPosting(jp); } }
 ];
 
 // Tên người đăng phải là tổ chức (công ty, cửa hàng, trường...); tên cá nhân thì bỏ để không công khai tên người
@@ -226,7 +230,7 @@ export function normalize(raw, url, source) {
   where.district ||= districtFromAddress(raw.address);
   if (!where.district) {
     const line = workLine(desc), byLine = line && locate(line, '');
-    where = locateWard(raw.address) || (byLine?.district ? byLine : null) || locateWard(line) || where;
+    where = locateWard(`${raw.address || ''}, ${raw.region || ''}`) || (byLine?.district ? byLine : null) || locateWard(line) || where;
   }
   if (!where.district) return { skip: 'Không rõ quận/huyện' };
   const pay = salary(raw.salaryMin, raw.salaryMax, `${title}\n${desc}`);
