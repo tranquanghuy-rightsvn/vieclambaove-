@@ -221,9 +221,32 @@ const SOURCES = [
 export const isOrg = (name) => /(?<!\p{L})(?:c[oô]ng ty|\bcty\b|tnhh|\bcp\b|c[oổ] ph[aầ]n|t[aậ]p đo[aà]n|ng[aâ]n h[aà]ng|tr[uư][oờ]ng|b[eệ]nh vi[eệ]n|kh[aá]ch s[aạ]n|nh[aà] h[aà]ng|nh[aà] kh[aá]ch|h[oộ] kinh doanh|trung t[aâ]m|chi nh[aá]nh|si[eê]u th[iị]|x[uư][oở]ng|qu[aá]n|c[uử]a h[aà]ng|security|corp\p{L}*|group|\p{L}*bank|\bjsc\b|ltd|co\.|company|school|hotel|resort|bank|vi[eệ]n|b[aả]o v[eệ]|an ninh|v[eệ] s[iĩ]|đ[aạ]i l[yý]|showroom|spa|clinic)(?!\p{L})/iu.test(String(name));
 const goodLogo = (u) => /^https?:\/\//.test(u || '') && !/default|no[-_]?logo|placeholder|avatar|noimage|no-image/i.test(u);
 
-// Khoá nhận ra cùng một tin ở nhiều trang: công ty (bỏ "Công ty TNHH", "CP"...) + tiêu đề + quận + tỉnh, không phân biệt dấu, hoa thường
-const coreName = (s) => slug(s).split('-').join(' ').replace(/\b(cong ty|cty|chi nhanh|trach nhiem huu han|tnhh|co phan|cp|mot thanh vien|1 thanh vien|mtv|1tv)\b/g, ' ').replace(/\s+/g, ' ').trim() || slug(s);
-export const jobKey = (j) => [coreName(j.company), slug(j.title), slug(String(j.district).replace(/\s*\(.*\)/, '')), j.province].join('|');
+// Nhận ra cùng một tin ở nhiều trang. Tên công ty bỏ loại hình và chữ ngành ("Công ty TNHH", "CP DV Bảo vệ", "CPDV"...), không phân biệt dấu, hoa thường.
+const words = (s) => slug(s).split('-').join(' ');
+const coreName = (s) => words(s).replace(/\b(cong ty|cty|chi nhanh|trach nhiem huu han|tnhh|co phan|cp|mot thanh vien|1 thanh vien|mtv|1tv|dich vu|dv|dvbv|cpdv|bao ve|bv|thuong mai|tm)\b/g, ' ').replace(/\s+/g, ' ').trim() || words(s);
+const districtKey = (d) => slug(String(d || '').replace(/\s*\(.*\)/, ''));
+const phrases = (t) => { const w = words(t).split(' '); return new Set(w.slice(2).map((x, i) => `${w[i]} ${w[i + 1]} ${x}`)); };
+function sameText(a, b) { // tỉ lệ cụm 3 chữ giống nhau, tính theo tin ngắn hơn; tin quá ngắn thì không kết luận
+  const [s, l] = a.size < b.size ? [a, b] : [b, a];
+  return s.size < 12 ? 0 : [...s].filter((x) => l.has(x)).length / s.size;
+}
+/** Bộ nhớ các tin đã có. find(tin): tin trùng đã có (hoặc undefined); add(tin). Tin: { company, title, district, province, desc | descr }. */
+export function dupIndex(jobs = []) {
+  const groups = new Map();
+  const info = (j) => ({ job: j, title: slug(j.title), district: districtKey(j.district), text: null });
+  const text = (x) => (x.text ||= phrases(x.job.descr ?? x.job.desc ?? ''));
+  const group = (j) => { const k = coreName(j.company) + '|' + j.province; if (!groups.has(k)) groups.set(k, []); return groups.get(k); };
+  const same = (a, b) => {
+    const title = a.title === b.title;
+    if (a.district === b.district) return title || sameText(text(a), text(b)) >= 0.8;
+    if (!title) return false;
+    // Khác quận: tiêu đề chung chung ("Tuyển nhân viên bảo vệ") có thể là nhiều chỗ làm khác nhau, nên nội dung phải gần y hệt
+    return sameText(text(a), text(b)) >= (a.title.split('-').length >= 8 ? 0.5 : 0.85);
+  };
+  const add = (j) => { group(j).push(info(j)); };
+  jobs.forEach(add);
+  return { add, find: (j) => { const x = info(j); return group(j).find((y) => same(x, y))?.job; } };
+}
 
 /* ---------------- Chuẩn hoá 1 tin ---------------- */
 export function normalize(raw, url, source) {
@@ -264,7 +287,7 @@ export function normalize(raw, url, source) {
 // seen: { url: 'YYYY-MM-DD' } các link đã xử lý (khỏi tải lại trong 30 ngày). Trả về tin đã chuẩn hoá + thống kê.
 export async function crawl({ provinces, seen = {}, pages = 0, max = 40, only = null, log = () => {} }) {
   PROVINCES = provinces; today = vnDay(); last = 0;
-  const items = [], keys = new Set(), stats = {};
+  const items = [], known = dupIndex(), stats = {};
   for (const src of SOURCES) {
     if (only && !only.some((o) => src.name.startsWith(o))) continue;
     const st = (stats[src.name] = { links: 0, ok: 0, skip: {} });
@@ -291,9 +314,8 @@ export async function crawl({ provinces, seen = {}, pages = 0, max = 40, only = 
       catch (e) { res = { skip: 'Lỗi tải: ' + e.message }; }
       if (!res.skip?.startsWith('Lỗi tải')) seen[url] = today;
       if (res.skip) { bump(res.skip); continue; }
-      const k = jobKey(res);
-      if (keys.has(k)) { bump('Trùng tin ở nguồn khác'); continue; }
-      keys.add(k); items.push(res); st.ok++;
+      if (known.find(res)) { bump('Trùng tin ở nguồn khác'); continue; }
+      known.add(res); items.push(res); st.ok++;
       log(`  + [${src.name}] ${res.title.slice(0, 70)} | ${res.salaryMin}-${res.salaryMax} tr | ${res.district}, ${res.province}`);
     }
   }
