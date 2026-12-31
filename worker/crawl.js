@@ -5,13 +5,27 @@
 // của website, xác định được quận/huyện, còn hạn; nội dung bỏ hết đường link, email.
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const DELAY = 1500;
+const RETRY_WAIT = 5000;
 const vnDay = (ms = Date.now()) => new Date(ms + 7 * 3600e3).toISOString().slice(0, 10);
 let today = vnDay();
 
 /* ---------------- Tải trang lịch sự ---------------- */
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let last = 0;
+// Lỗi tạm thời (quá giờ, mất kết nối, máy chủ nguồn lỗi 5xx) thì nghỉ rồi tải lại, tối đa 2 lần mỗi trang và 6 lần mỗi nguồn.
+// 403, 404, 429 hay robots.txt cấm là trang từ chối: không thử lại.
+let retries = 0;
+const isTemporary = (e) => /^HTTP 5\d\d$/.test(e.message) || e.name === 'TimeoutError' || e.name === 'AbortError' || e.name === 'TypeError' || /timeout|network|connection/i.test(e.message);
 async function get(url) {
+  for (let n = 1; ; n++) {
+    try { return await getOnce(url); }
+    catch (e) {
+      if (!isTemporary(e) || n > 2 || retries <= 0) throw e;
+      retries--; await sleep(n * RETRY_WAIT);
+    }
+  }
+}
+async function getOnce(url) {
   const wait = last + DELAY - Date.now(); if (wait > 0) await sleep(wait);
   last = Date.now();
   if (!(await allowed(url))) throw new Error('robots.txt không cho phép');
@@ -256,6 +270,7 @@ export async function crawl({ provinces, seen = {}, pages = 0, max = 40, only = 
     const st = (stats[src.name] = { links: 0, ok: 0, skip: {} });
     const bump = (r) => (st.skip[r] = (st.skip[r] || 0) + 1);
     const urls = new Set();
+    retries = 6;
     const param = src.name === 'joboko.com' ? '?p=' : '?page=';
     const lists = (src.more || []).map(([u, n]) => [(p) => u + (p > 1 ? param + p : ''), n]).concat([[src.list, pages || src.pages || 2]]);
     for (const [link, count] of lists) for (let p = 1; p <= count; p++) {
@@ -263,7 +278,7 @@ export async function crawl({ provinces, seen = {}, pages = 0, max = 40, only = 
         const found = src.links(await get(link(p)));
         found.forEach((u) => urls.add(u.split('#')[0]));
         if (!found.length) break; // hết trang
-      } catch (e) { st.error = `Trang danh sách ${link(p)}: ${e.message}`; break; } // danh sách này lỗi: vẫn xem các danh sách còn lại
+      } catch (e) { st.error = `Trang danh sách ${link(p)}: ${e.message}`; if (!isTemporary(e)) break; } // lỗi tạm thời: vẫn xem trang sau; bị từ chối: bỏ danh sách này, xem các danh sách còn lại
     }
     st.links = urls.size;
     let n = 0;
