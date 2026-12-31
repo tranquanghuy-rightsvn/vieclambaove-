@@ -9,7 +9,7 @@ import { smartAdmin, smartRuns, linkRuns } from './smart.js';
 import { aiKeyStatus, saveAiKey, askJson } from './ai.js';
 import { VIDEO_CATS, RESERVED_POST_SLUGS, RESERVED_VIDEO_SLUGS } from '../assets/js/structure.js';
 import { markDirty, getKv, setKv, categories, publish, publishStatus, buildData, SLOTS, SOCIALS } from './publish.js';
-import { crawl, statsText, logoFromPage, isOrg } from './crawl.js';
+import { crawl, statsText, logoFromPage, isOrg, jobKey } from './crawl.js';
 
 /* ---------- Nhập tin tổng hợp (dùng cho /import-jobs, /crawl và cron hằng ngày) ---------- */
 export async function importJobs(env, items) {
@@ -17,6 +17,9 @@ export async function importJobs(env, items) {
   const cats = await categories(env);
   const created = [], skipped = [];
   let provincesChanged = false;
+  // Tin đang có trên website (và tin quản trị vừa gỡ trong 30 ngày): không nhập lại cùng tin từ trang khác
+  const have = new Set((await env.DB.prepare(`SELECT j.title, j.district, j.province, c.name AS company FROM jobs j JOIN companies c ON c.id = j.company_id
+    WHERE j.status IN ('live', 'pending', 'hidden') OR (j.status = 'removed' AND j.updated_at > ?)`).bind(t - 30 * DAY).all()).results.map(jobKey));
   for (const it of items) {
     const why = (r) => skipped.push({ title: str(it.title, 90), source: str(it.sourceUrl, 300), reason: r });
     const pv = cats.provinces.find((x) => x.slug === it.province);
@@ -38,6 +41,9 @@ export async function importJobs(env, items) {
     if (expires <= t) { why('Tin gốc đã hết hạn'); continue; }
     // Quận/huyện chưa có trong danh mục: thêm vào tỉnh (giữ đúng địa danh của tin gốc)
     let district = str(it.district, 60) || pv.districts[0];
+    const key = jobKey({ company, title, district, province: pv.slug });
+    if (have.has(key)) { why('Trùng tin đang có trên website'); continue; }
+    have.add(key);
     if (!pv.districts.includes(district)) { pv.districts.push(district); provincesChanged = true; }
     const phone = normPhone(it.companyPhone) ? str(it.companyPhone, 20) : '';
     let co = await env.DB.prepare('SELECT * FROM companies WHERE name = ?').bind(company).first();

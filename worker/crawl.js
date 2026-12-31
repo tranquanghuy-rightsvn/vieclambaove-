@@ -145,6 +145,20 @@ function fromMuaban(html) {
   };
 }
 
+// JobOKO: dữ liệu JobPosting hay ghi địa chỉ trụ sở, nơi làm việc thật nằm ở ô "Nơi làm việc" / "Địa điểm làm việc" trên trang
+function fromJoboko(html) {
+  const jp = jsonLd(html); if (!jp) return null;
+  const raw = fromJobPosting(jp);
+  raw.desc = raw.desc.replace(/\[protected info\]/gi, ' ');
+  const m = html.match(/job-work-places">\s*<ul>\s*<li>([\s\S]*?)<\/li>/) || html.match(/job-more-info">\s*Địa điểm làm việc\s*<br\s*\/?>([\s\S]*?)(?:<br|<\/div>)/);
+  const place = m ? oneLine(m[1]) : '';
+  if (place) {
+    raw.region = place; // "TP.HCM:438 Quốc Lộ 13, Phường Bến Cát (Thị xã Bến Cát, Bình Dương cũ)": bỏ tên tỉnh ở đầu, mở ngoặc ra để đọc được quận/huyện cũ
+    raw.address = place.replace(/^[^:,\d]{2,20}:\s*/, '').replace(/\s*\(([^()]*?)\s+cũ\)/g, ', $1');
+  }
+  return raw;
+}
+
 /* ---------------- Nguồn ---------------- */
 // pages: số trang danh sách xem mỗi lượt (tin mới hay bị đẩy xuống trang 3-5). 123job.vn đã bỏ 28/12/2026: robots.txt cấm trang tìm kiếm và chặn máy quét.
 const SOURCES = [
@@ -153,12 +167,19 @@ const SOURCES = [
   { name: 'muaban.net', pages: 5, list: (p) => `https://muaban.net/viec-lam/an-ninh-bao-ve${p > 1 ? '?page=' + p : ''}`,
     links: (h) => [...h.matchAll(/href="((?:https:\/\/muaban\.net)?\/viec-lam\/an-ninh-bao-ve-[a-z0-9-]+\/[a-z0-9-]+-id\d+)"/g)].map((m) => (m[1].startsWith('http') ? m[1] : 'https://muaban.net' + m[1])), parse: fromMuaban },
   { name: 'careerlink.vn', list: (p) => `https://www.careerlink.vn/viec-lam/k/bao-ve${p > 1 ? '?page=' + p : ''}`,
-    links: (h) => [...h.matchAll(/href="(\/tim-viec-lam\/[^"?#]+\/\d{6,})"/g)].map((m) => 'https://www.careerlink.vn' + m[1]), parse: (h) => { const jp = jsonLd(h); return jp && fromJobPosting(jp); } }
+    links: (h) => [...h.matchAll(/href="(\/tim-viec-lam\/[^"?#]+\/\d{6,})"/g)].map((m) => 'https://www.careerlink.vn' + m[1]), parse: (h) => { const jp = jsonLd(h); return jp && fromJobPosting(jp); } },
+  // JobOKO: trang tìm kiếm lẫn nhiều nghề khác nên chỉ mở link có chữ bảo vệ / an ninh / vệ sĩ
+  { name: 'joboko.com', pages: 5, list: (p) => `https://vn.joboko.com/tim-viec-lam-bao-ve${p > 1 ? '?p=' + p : ''}`,
+    links: (h) => [...h.matchAll(/href="(\/viec-lam-[^"?#]*(?:bao-ve|an-ninh|security|ve-si)[^"?#]*xvi\d+)/g)].map((m) => 'https://vn.joboko.com' + m[1]), parse: fromJoboko }
 ];
 
 // Tên người đăng phải là tổ chức (công ty, cửa hàng, trường...); tên cá nhân thì bỏ để không công khai tên người
 export const isOrg = (name) => /(?<!\p{L})(?:c[oô]ng ty|\bcty\b|tnhh|\bcp\b|c[oổ] ph[aầ]n|t[aậ]p đo[aà]n|ng[aâ]n h[aà]ng|tr[uư][oờ]ng|b[eệ]nh vi[eệ]n|kh[aá]ch s[aạ]n|nh[aà] h[aà]ng|nh[aà] kh[aá]ch|h[oộ] kinh doanh|trung t[aâ]m|chi nh[aá]nh|si[eê]u th[iị]|x[uư][oở]ng|qu[aá]n|c[uử]a h[aà]ng|security|corp\p{L}*|group|\p{L}*bank|\bjsc\b|ltd|co\.|company|school|hotel|resort|bank|vi[eệ]n|b[aả]o v[eệ]|an ninh|v[eệ] s[iĩ]|đ[aạ]i l[yý]|showroom|spa|clinic)(?!\p{L})/iu.test(String(name));
 const goodLogo = (u) => /^https?:\/\//.test(u || '') && !/default|no[-_]?logo|placeholder|avatar|noimage|no-image/i.test(u);
+
+// Khoá nhận ra cùng một tin ở nhiều trang: công ty (bỏ "Công ty TNHH", "CP"...) + tiêu đề + quận + tỉnh, không phân biệt dấu, hoa thường
+const coreName = (s) => slug(s).split('-').join(' ').replace(/\b(cong ty|cty|chi nhanh|trach nhiem huu han|tnhh|co phan|cp|mot thanh vien|1 thanh vien|mtv|1tv)\b/g, ' ').replace(/\s+/g, ' ').trim() || slug(s);
+export const jobKey = (j) => [coreName(j.company), slug(j.title), slug(String(j.district).replace(/\s*\(.*\)/, '')), j.province].join('|');
 
 /* ---------------- Chuẩn hoá 1 tin ---------------- */
 export function normalize(raw, url, source) {
@@ -214,7 +235,7 @@ export async function crawl({ provinces, seen = {}, pages = 0, max = 40, only = 
       catch (e) { res = { skip: 'Lỗi tải: ' + e.message }; }
       if (!res.skip?.startsWith('Lỗi tải')) seen[url] = today;
       if (res.skip) { bump(res.skip); continue; }
-      const k = slug(res.title + ' ' + res.province);
+      const k = jobKey(res);
       if (keys.has(k)) { bump('Trùng tin ở nguồn khác'); continue; }
       keys.add(k); items.push(res); st.ok++;
       log(`  + [${src.name}] ${res.title.slice(0, 70)} | ${res.salaryMin}-${res.salaryMax} tr | ${res.district}, ${res.province}`);
