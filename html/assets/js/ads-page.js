@@ -1,6 +1,6 @@
 // Tài khoản nhà tuyển dụng: Thanh toán (nạp tiền qua mã QR, quản trị xác minh) + Quảng cáo (bấm thẳng vào ô trên trang thật để mua)
 import { $, $$, esc, icon, api, busy, toast, modal, closeModal, company, mono } from './core.js';
-import { PLACES, PLACE_IDS, adPrice, posName, AD_DAYS_MAX, DEP_MIN, vnd } from './ads-data.js';
+import { PLACES, PLACE_IDS, placeUrl, adPrice, posName, AD_DAYS_MAX, DEP_MIN, vnd } from './ads-data.js';
 import { qrSvg, vietQr } from './qr.js';
 
 const PAY = '/trang-quan-ly-tuyen-dung/thanh-toan';
@@ -99,8 +99,8 @@ export function adsView(a) {
   <div class="pick-legend"><span><i class="lg-free"></i>Còn trống, bấm để mua</span><span><i class="lg-mine"></i>Của công ty bạn, bấm để gia hạn</span><span><i class="lg-taken"></i>Đã có công ty mua</span></div>
   <section class="panel-box top-pick"><div class="pb-head"><h2>Công ty bảo vệ tuyển dụng tiêu biểu</h2></div>
     <div class="cogrid">${Array.from({ length: TOP.n }, (_, i) => topCell(a, i + 1)).join('')}</div></section>
-  <section class="formcard ad-other"><h3>Các gói khác</h3><p class="mute">Mở trang hiển thị rồi bấm thẳng vào ô còn trống trên trang đó để mua.</p>
-    <ul>${PLACE_IDS.filter((id) => id !== 'top').map((id) => `<li><span><b>${esc(PLACES[id].name)}</b><small class="mute">${esc(PLACES[id].where)}</small></span><b>${vnd(PLACES[id].price)}/ngày</b><a class="btn btn-soft btn-s" href="${PLACES[id].page}">Mở trang để mua</a></li>`).join('')}</ul></section>`;
+  <section class="formcard ad-other"><h3>Các gói khác</h3><p class="mute">Bấm nút để tới đúng ô quảng cáo trên trang (ô được viền sáng), rồi bấm vào ô còn trống để mua.</p>
+    <ul>${PLACE_IDS.filter((id) => id !== 'top').map((id) => `<li><span><b>${esc(PLACES[id].name)}</b><small class="mute">${esc(PLACES[id].where)}</small></span><b>${vnd(PLACES[id].price)}/ngày</b><a class="btn btn-soft btn-s" href="${placeUrl(id)}">Mở trang để mua</a></li>`).join('')}</ul></section>`;
 }
 
 export function adsMount(root, a, reload) {

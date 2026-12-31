@@ -2,6 +2,7 @@
 import { $, icon, esc, user, store, toggleSave, applyJob, reportJob, quickProfile, toast, SITE, api, syncMe } from './core.js';
 import { onRender, clean, go } from './router.js';
 import { SITE_LOCKED, DOMAIN, TEMP_HOST } from './site-config.js';
+import { PLACE_HASH } from './ads-data.js';
 import { match, headerHtml, footerHtml, notFoundPage, docTitle, DEFAULT_DESC, cleanLinks, noSlash } from './layout.js';
 
 if (location.hostname === TEMP_HOST) location.replace(DOMAIN + location.pathname + location.search + location.hash);
@@ -59,6 +60,7 @@ async function render({ keepScroll = false } = {}) {
   if (!keepScroll) {
     const target = location.hash && document.getElementById(location.hash.slice(1));
     target ? target.scrollIntoView() : window.scrollTo(0, 0);
+    if (location.hash.startsWith(PLACE_HASH)) import('./ad-focus.js').then((m) => m.focusAd(main, location.hash.slice(PLACE_HASH.length), user()?.role === 'employer'));
     if (!first) main.focus({ preventScroll: true });
   }
   first = false;

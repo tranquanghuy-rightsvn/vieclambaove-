@@ -220,7 +220,7 @@ function buyBox(a, place, pos) {
 
 export function attach(main) {
   root = main;
-  load().then(draw, () => {});
+  load().then((a) => { draw(a); document.dispatchEvent(new Event('vlbv:ads')); }, () => {});
   if (bound) return;
   bound = true;
   document.addEventListener('vlbv:leave', () => { trial = null; document.getElementById('buyBar')?.remove(); });
