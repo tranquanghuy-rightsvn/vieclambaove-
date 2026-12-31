@@ -3,7 +3,7 @@ import { roleById } from '../assets/js/structure.js';
 import {
   HttpError, fail, json, now, DAY, body, str, normPhone, normEmail, slugify, sha256, randomToken,
   MAX_LIFE, hashPassword, verifyPassword, checkPassword, createSession, destroySession, currentUser, publicUser,
-  riskCheck, rateLimit, ipHash, getCookie, cookie, noLinks
+  riskCheck, rateLimit, ipHash, vnDay, getCookie, cookie, noLinks
 } from './lib.js';
 import { markDirty, getKv, categories, LIVE_SQL } from './publish.js';
 import { adminApi } from './admin.js';
@@ -312,7 +312,11 @@ async function track(env, req) {
   const col = { view: 'views', call: 'calls', zalo: 'zalos' }[b.type];
   if (!col) fail(400, 'Sai loại.');
   await rateLimit(req, 'track-' + b.type + '-' + Number(b.jobId), 3, 3600);
-  await env.DB.prepare(`UPDATE jobs SET ${col} = ${col} + 1 WHERE id = ? AND status = 'live'`).bind(Number(b.jobId)).run();
+  await env.DB.batch([
+    env.DB.prepare(`UPDATE jobs SET ${col} = ${col} + 1 WHERE id = ? AND status = 'live'`).bind(Number(b.jobId)),
+    env.DB.prepare(`INSERT INTO job_clicks (day, job_id, ${col}) SELECT ?, id, 1 FROM jobs WHERE id = ? AND status = 'live'
+      ON CONFLICT (day, job_id) DO UPDATE SET ${col} = ${col} + 1`).bind(vnDay(), Number(b.jobId))
+  ]);
   return json({ ok: true });
 }
 

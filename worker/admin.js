@@ -1,6 +1,6 @@
 // API quản trị: chỉ trang admin GAS gọi, xác thực bằng khoá bí mật ADMIN_API_KEY
 // (header Authorization: Bearer <key>). Không dùng cookie, không mở cho trình duyệt.
-import { fail, json, now, DAY, MAX_LIFE, body, str, sha256, slugify, hasLink, normPhone, cleanKw, isHtml } from './lib.js';
+import { fail, json, now, DAY, MAX_LIFE, body, str, sha256, slugify, hasLink, normPhone, cleanKw, isHtml, vnDay } from './lib.js';
 import { createCompany, putImage, IMG_TYPES } from './api.js';
 import { adminAds } from './ads.js';
 import { autoPostAdmin, autoCfg, sitePaths, videoHtml, videoSeo } from './auto-post.js';
@@ -146,7 +146,7 @@ async function adminRoute(req, env, url, p) {
   /* ---------- Thống kê ---------- */
   if (p === '/stats' && m === 'GET') {
     const one = (sql, ...a) => env.DB.prepare(sql).bind(...a).first('n');
-    const [live, pending, cand, emp, cos, verified, waitVerify, apps, reports, byProvince] = await Promise.all([
+    const [live, pending, cand, emp, cos, verified, waitVerify, apps, reports, byProvince, all, recent, top] = await Promise.all([
       one('SELECT COUNT(*) n FROM jobs WHERE status = \'live\' AND expires_at > ?', t),
       one('SELECT COUNT(*) n FROM jobs WHERE status = \'pending\''),
       one('SELECT COUNT(*) n FROM users WHERE role = \'candidate\''),
@@ -156,9 +156,15 @@ async function adminRoute(req, env, url, p) {
       one('SELECT COUNT(*) n FROM companies WHERE verify_status = \'pending\''),
       one('SELECT COUNT(*) n FROM applications WHERE created_at > ?', t - 30 * DAY),
       one('SELECT COUNT(DISTINCT job_id) n FROM reports WHERE status = \'open\''),
-      env.DB.prepare('SELECT province, COUNT(*) n FROM jobs WHERE status = \'live\' AND expires_at > ? GROUP BY province ORDER BY n DESC').bind(t).all()
+      env.DB.prepare('SELECT province, COUNT(*) n FROM jobs WHERE status = \'live\' AND expires_at > ? GROUP BY province ORDER BY n DESC').bind(t).all(),
+      env.DB.prepare('SELECT COALESCE(SUM(views), 0) views, COALESCE(SUM(calls), 0) calls, COALESCE(SUM(zalos), 0) zalos FROM jobs').first(),
+      env.DB.prepare(`SELECT day = ?1 AS today, SUM(views) views, SUM(calls) calls, SUM(zalos) zalos FROM job_clicks WHERE day > ?2 GROUP BY day = ?1`).bind(vnDay(t), vnDay(t - 7 * DAY)).all(),
+      env.DB.prepare(`SELECT j.id, j.title, j.status, j.views, j.calls, j.zalos, c.name AS company_name FROM jobs j JOIN companies c ON c.id = j.company_id
+        WHERE j.views + j.calls + j.zalos > 0 ORDER BY j.views + j.calls + j.zalos DESC, j.id DESC LIMIT 20`).all()
     ]);
-    return json({ live, pending, candidates: cand, employers: emp, companies: cos, verified, waitVerify, applications30d: apps, openReports: reports, byProvince: byProvince.results, approveMode: await getKv(env, 'approve_mode', 'auto'), publish: await publishStatus(env) });
+    const sum = (rows) => rows.reduce((o, r) => ({ views: o.views + r.views, calls: o.calls + r.calls, zalos: o.zalos + r.zalos }), { views: 0, calls: 0, zalos: 0 });
+    const clicks = { all, today: sum(recent.results.filter((r) => r.today)), days7: sum(recent.results), top: top.results };
+    return json({ clicks, live, pending, candidates: cand, employers: emp, companies: cos, verified, waitVerify, applications30d: apps, openReports: reports, byProvince: byProvince.results, approveMode: await getKv(env, 'approve_mode', 'auto'), publish: await publishStatus(env) });
   }
 
   /* ---------- Duyệt tin ---------- */

@@ -121,6 +121,9 @@ export function riskCheck(f) {
   return out;
 }
 
+/** Ngày theo giờ VN, dạng YYYY-MM-DD. */
+export const vnDay = (t = Date.now()) => new Date(t + 7 * 3600e3).toISOString().slice(0, 10);
+
 /* ---------- Giới hạn tần suất đơn giản theo IP (dùng Cache API) ---------- */
 export async function rateLimit(req, key, limit, windowSec) {
   const ip = req.headers.get('cf-connecting-ip') || 'local';
