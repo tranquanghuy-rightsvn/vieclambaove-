@@ -1,6 +1,6 @@
 import { esc, icon, crumbs, user } from '../core.js';
 import { allAds, PARTNER_PAGE, ADS_DESK, ADS_LOGIN } from '../partners.js';
-import { PLACES, PLACE_IDS, TOP_ROW_PRICES, AD_DAYS_MAX, vnd } from '../ads-data.js';
+import { PLACES, PLACE_IDS, placeUrl, TOP_ROW_PRICES, AD_DAYS_MAX, vnd } from '../ads-data.js';
 import { EDIT_FREE, EDIT_PRICE } from '../company-page-data.js';
 
 // Mỗi gói: hợp với nhu cầu nào (tên, vị trí, giá lấy từ bảng giá PLACES)
@@ -29,7 +29,7 @@ export default function () {
       <p class="plan-price"><b>${priceOf(id)}</b><span>/ngày</span></p>
       <p>${FIT[id] || ''}</p>
       <ul><li>${icon('pin', 'ico-s')}<span>${esc(p.where)}</span></li><li>${icon('list', 'ico-s')}<span>${p.n} vị trí</span></li></ul>
-      <p class="plan-act">${buyBtn('btn btn-primary btn-s', 'Đăng ký gói')}<a class="btn btn-soft btn-s" href="${p.page}">Xem vị trí</a></p>
+      <p class="plan-act">${buyBtn('btn btn-primary btn-s', 'Đăng ký gói')}<a class="btn btn-soft btn-s" href="${placeUrl(id)}">Xem vị trí</a></p>
     </article>`; };
   const row = (a) => `<article class="pt-row" id="cty-${a.id}">
     <div class="pt-img">${a.img ? `<img src="${esc(a.img)}" alt="${esc(a.name)}" loading="lazy">` : `<span class="spon-ph">${icon('shield')}</span>`}</div>

@@ -28,6 +28,9 @@ export const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 // Khung trang chủ: hình dọc đề xuất
 export const BOX = { w: 760, h: 900 };
 export const PLACE_IDS = Object.keys(PLACES);
+// Link mở trang và cuộn tới đúng khu vực quảng cáo (assets/js/ad-focus.js)
+export const PLACE_HASH = '#vi-tri-';
+export const placeUrl = (place) => PLACES[place].page + PLACE_HASH + place;
 export const adPrice = (place, pos) => (place === 'top' ? TOP_ROW_PRICES[Math.ceil(pos / 6) - 1] : Math.round(PLACES[place].price));
 export const posName = (place, pos) => (place === 'top' ? `Top ${pos}` : PLACES[place]?.strip ? `Dải tuyển dụng ${PLACES[place].short}` : PLACES[place]?.box ? PLACES[place].name : PLACES[place]?.video ? `Ô video ${pos}` : `${PLACES[place]?.short || place} - vị trí ${pos}`);
 // Dải tuyển dụng: 3 phiên bản hình, trang tự chọn theo cỡ màn hình

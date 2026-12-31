@@ -2434,3 +2434,8 @@ mark.ae-hl::after { content: attr(data-n); display: inline-block; margin-left: 3
 .tiles .tile { flex: 1 1 calc((100% - (var(--m) - 1) * var(--g)) / var(--m) - 1px); min-width: 0; box-sizing: border-box; }
 @media (min-width: 961px) { .tiles .tile { flex-basis: calc((100% - (var(--d) - 1) * var(--g)) / var(--d) - 1px); } }
 @media (max-width: 640px) { .tiles { --g: 8px; } }
+
+/* Tới từ nút "Xem vị trí" / "Mở trang để mua": khu vực quảng cáo được viền sáng */
+.ad-spot { outline: 3px solid var(--gold) !important; outline-offset: 4px; box-shadow: 0 0 0 10px var(--gold-wash) !important; scroll-margin: 110px; }
+.spon:not(.spon-wide) .ad-sample { aspect-ratio: auto; }
+.ad-sample { cursor: default; box-sizing: border-box; }
