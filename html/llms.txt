@@ -6,7 +6,7 @@ Việc Làm Bảo Vệ là nền tảng đăng tin tuyển dụng độc lập, 
 
 ## Trang chính
 - [Trang chủ](https://vieclambaove.vn/): tin bảo vệ mới nhất và tuyển gấp
-- [Việc làm bảo vệ](https://vieclambaove.vn/viec-lam-bao-ve): toàn bộ 163 tin đang tuyển, lọc theo tỉnh, ca làm, mức lương
+- [Việc làm bảo vệ](https://vieclambaove.vn/viec-lam-bao-ve): toàn bộ 160 tin đang tuyển, lọc theo tỉnh, ca làm, mức lương
 - [Nhà tuyển dụng](https://vieclambaove.vn/cong-ty-tuyen-dung): danh sách công ty đang tuyển
 - [Tin tức nghề bảo vệ](https://vieclambaove.vn/tin-tuc)
 - [Quảng cáo](https://vieclambaove.vn/quang-cao-cong-ty-bao-ve): các gói quảng cáo và bảng giá cho công ty bảo vệ
@@ -47,6 +47,7 @@ Việc Làm Bảo Vệ là nền tảng đăng tin tuyển dụng độc lập, 
 - [Chỉ huy mục tiêu](https://vieclambaove.vn/viec-lam-bao-ve-chi-huy-muc-tieu)
 
 ## Bài viết
+- [Tuyển bảo vệ thời vụ Tết 2027, thêm thu nhập](https://vieclambaove.vn/tin-tuc/tuyen-bao-ve-thoi-vu-tet-2027-them-thu-nhap): Việc Làm Bảo Vệ tuyển bảo vệ thời vụ Tết 2027: vị trí, điều kiện, quyền lợi, lương ngày lễ và quy trình ứng tuyển 5 bước. Đăng ký ngay!
 - [Lương thực nhận bảo vệ sau bảo hiểm còn bao nhiêu?](https://vieclambaove.vn/tin-tuc/luong-thuc-nhan-bao-ve): Lương thực nhận bảo vệ bị trừ 10,5% bảo hiểm và một số khoản khác. Xem bảng tính theo vùng, ví dụ cụ thể và cách kiểm tra phiếu lương.
 - [Chăm lo đời sống bảo vệ: quà Tết, khám sức khỏe, hỗ trợ](https://vieclambaove.vn/tin-tuc/cham-lo-doi-song-bao-ve): Chăm lo đời sống bảo vệ gồm quà Tết, khám sức khỏe, hỗ trợ khó khăn. Biết khoản nào bắt buộc, khoản nào tùy công ty để hỏi cho đúng.
 - [Lương bảo vệ thời vụ dịp Tết, lễ: tính theo ngày hay giờ?](https://vieclambaove.vn/tin-tuc/luong-bao-ve-thoi-vu): Lương bảo vệ thời vụ dịp Tết và lễ tính theo ngày hay theo giờ? Xem hệ số 300%, lương đêm, ví dụ tính tiền và điều cần hỏi trước khi nhận ca.
